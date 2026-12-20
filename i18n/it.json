@@ -2,6 +2,8 @@
   "meta": {
     "description": "Táxi Araújo: il tuo tassista a Viana do Castelo, in Portogallo, 24 ore su 24. Chiama il +351 926 045 402."
   },
+  "logoAlt": "Táxi Araújo, pagina iniziale",
+  "skip": "Vai al contenuto",
   "nav": {
     "label": "Navigazione principale",
     "home": "HOME",
@@ -9,14 +11,15 @@
     "services": "SERVIZI",
     "photos": "FOTO",
     "contact": "CONTATTI",
-    "language": "Lingua"
+    "language": "Lingua",
+    "menuOpen": "Apri il menu",
+    "menuClose": "Chiudi il menu"
   },
   "phone": {
     "display": "+351 926 045 402",
     "note": "Chiamata verso un numero mobile portoghese"
   },
   "backTop": "Torna su",
-  "newTab": "(si apre in una nuova scheda)",
   "footer": {
     "company": "Azienda",
     "about": "Chi siamo",
@@ -29,7 +32,8 @@
   },
   "home": {
     "title": "Táxi Araújo · Taxi 24 ore su 24 a Viana do Castelo",
-    "tagline": "IL TUO TASSISTA, 24 ORE SU 24!",
+    "tagline": "Il tuo tassista, 24 ore su 24!",
+    "signature": "Fiducia in movimento · 100% elettrico",
     "sendMessage": "INVIACI UN MESSAGGIO",
     "aboutTitle": "Táxi Araújo a Viana do Castelo",
     "about1": "Siamo un’azienda giovane, ma con quasi 20 anni di esperienza nel settore.",

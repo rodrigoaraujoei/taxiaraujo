@@ -5,35 +5,33 @@
         <title>{{t:home.title}}</title>
     </head>
     <body>
-        <section class="header">
 {{> nav}}
+        <main id="main">
+        <section class="header">
             <div class="text-box">
+                <img class="hero-symbol" src="{{base}}brand_assets/logos/svg/simbolo-fundo-escuro.svg" alt="" width="96" height="96">
                 <h1 class="slide-left">TÁXI ARAÚJO</h1>
                 <p class="slide-left">{{t:home.tagline}}</p>
+                <p class="signature slide-left">{{t:home.signature}}</p>
                 <div class="links slide-left">
-                    <a href="tel:+351926045402" class="hero-btn"><i class="fa-solid fa-phone-volume"></i> {{t:phone.display}}</a>
-                    <h5>{{t:phone.note}}</h5>
+                    <a href="tel:+351926045402" class="hero-btn"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{t:phone.display}}</a>
+                    <p class="hero-note">{{t:phone.note}}</p>
                 </div>
-                <div class="">
-                    <br>
-                    <a href="https://www.facebook.com/vianataxiaraujo" target="_blank" class="hero-btn" aria-label="Facebook {{t:newTab}}"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/viana_taxi_araujo/" target="_blank" class="hero-btn" aria-label="Instagram {{t:newTab}}"><i class="fa-brands fa-instagram"></i></a>
-                    <h4>{{t:home.sendMessage}}</h4>
-                    <a href="https://wa.me/351926045402" target="_blank" class="hero-btn"><i class="fa-brands fa-whatsapp"></i> Whatsapp</a>
-                    <a href="https://m.me/374710182725545" target="_blank" class="hero-btn"><i class="fa-brands fa-facebook-messenger"></i> Messenger</a>
+                <div class="hero-social">
+                    <a href="https://www.facebook.com/vianataxiaraujo" class="hero-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/viana_taxi_araujo/" class="hero-btn" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    <p class="hero-label">{{t:home.sendMessage}}</p>
+                    <a href="https://wa.me/351926045402" class="hero-btn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Whatsapp</a>
+                    <a href="https://m.me/374710182725545" class="hero-btn"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i> Messenger</a>
                 </div>
             </div>
-
         </section>
-
-        <!--scrollup-->
-        <a class="gotopbtn" href="#" aria-label="{{t:backTop}}"><i class="fas fa-arrow-up"></i></a>
 
         <!--About-->
         <section class="about-us" id="ABOUT">
             <div class="row">
                 <div class="about-col">
-                    <h1>{{t:home.aboutTitle}}</h1>
+                    <h2 class="section-title">{{t:home.aboutTitle}}</h2>
                     <ul>
                         <li>{{t:home.about1}}</li>
                         <li>{{t:home.about2}}</li>
@@ -86,6 +84,7 @@
                 </div>
             </div>
         </section>
+        </main>
 
 {{> footer}}
 

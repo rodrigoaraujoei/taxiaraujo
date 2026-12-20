@@ -17,10 +17,10 @@ const root = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://www.taxiaraujo.com/';
 
 const languages = [
-  { code: 'pt', htmlLang: 'pt-PT', dir: '', label: 'PT', name: 'Português', flag: 'pt' },
-  { code: 'en', htmlLang: 'en', dir: 'en/', label: 'EN', name: 'English', flag: 'gb' },
-  { code: 'fr', htmlLang: 'fr', dir: 'fr/', label: 'FR', name: 'Français', flag: 'fr' },
-  { code: 'it', htmlLang: 'it', dir: 'it/', label: 'IT', name: 'Italiano', flag: 'it' },
+  { code: 'pt', htmlLang: 'pt-PT', dir: '', label: 'PT', name: 'Português' },
+  { code: 'en', htmlLang: 'en', dir: 'en/', label: 'EN', name: 'English' },
+  { code: 'fr', htmlLang: 'fr', dir: 'fr/', label: 'FR', name: 'Français' },
+  { code: 'it', htmlLang: 'it', dir: 'it/', label: 'IT', name: 'Italiano' },
 ];
 
 const pages = readdirSync(join(root, 'src')).filter((f) => f.endsWith('.html'));
@@ -50,7 +50,7 @@ function langSwitch(current, page) {
     .map((l) => {
       const href = `${up}${l.dir}${page}`;
       const cur = l.code === current.code ? ' aria-current="true"' : '';
-      return `                        <li><a href="${href}" lang="${l.htmlLang}" hreflang="${l.htmlLang}"${cur}><img src="${up}img/flags/${l.flag}.svg" alt="" width="24" height="18"><span class="lang-code">${l.label}</span><span class="sr-only"> ${l.name}</span></a></li>`;
+      return `                        <li><a href="${href}" lang="${l.htmlLang}" hreflang="${l.htmlLang}"${cur}>${l.label}<span class="sr-only">, ${l.name}</span></a></li>`;
     })
     .join('\n');
   return `                    <nav class="lang-switch" aria-label="${escAttr(lookup(dicts[current.code], 'nav.language', current.code, page))}">

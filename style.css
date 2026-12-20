@@ -1,7 +1,7 @@
 *{
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--ta-font-body);
 }
 
 html{
@@ -11,7 +11,7 @@ html{
 .header{
     min-height: 100vh;
     width: 100%;
-    background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url(img/homepage.jpeg);
+    background-image: linear-gradient(rgb(52 46 44 / 0.70),rgb(52 46 44 / 0.70)),url(img/homepage.jpeg);
     background-position: center top;
     background-size: cover;
     position: relative;
@@ -22,7 +22,7 @@ html{
 .sub-header{
     height: 50vh;
     width: 100%;
-    background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url(img/taxi3.png);
+    background-image: linear-gradient(rgb(52 46 44 / 0.70),rgb(52 46 44 / 0.70)),url(img/taxi3.png);
     background-position: center;
     background-size: cover;
     text-align: center;
@@ -66,7 +66,7 @@ nav img{
     content: '';
     width: 0%;
     height: 2px;
-    background: #4dbeff;
+    background: var(--ta-blue);
     display: block;
     margin: auto;
     transition: 0.5s;
@@ -128,11 +128,11 @@ p.slide-left{
 .hero-btn{
     display: inline-block;
     text-decoration: none;
-    color: #fff;
-    border: 1px solid #2596be;
+    color: var(--ta-ink);
+    border: 1px solid var(--ta-blue);
     padding: 12px 34px;
     font-size: 15px;
-    background: #2596be;
+    background: var(--ta-blue);
     position: relative;
     cursor: pointer;
     border-radius: 20px;
@@ -151,7 +151,7 @@ nav .fa{
     }
     .nav-links{
         position: fixed;
-        background:#3d92a1;
+        background: var(--ta-ink);
         height: 100vh;
         width: 200px;
         top: 0;
@@ -186,7 +186,7 @@ h1{
     font-weight: 600;
 }
 p{
-    color: #192330;
+    color: var(--ta-ink);
     font-size: 14px;
     font-weight: 300;
     line-height: 22px;
@@ -212,7 +212,7 @@ p{
 
 .course-col{
     flex-basis: 31%;
-    background: #4dbeff;
+    background: var(--ta-blue);
     border-radius: 10px;
     margin-bottom: 5%;
     padding: 20px 12px;
@@ -279,7 +279,7 @@ p{
 }
 
 .layer:hover{
-    background: rgba(77, 190, 255,0.7);
+    background: rgb(46 163 201 / 0.7);
 }
 
 .layer h3{
@@ -345,7 +345,7 @@ p{
     border-radius: 10px;
     margin-bottom: 5%;
     text-align: left;
-    background: #4dbeff;
+    background: var(--ta-blue);
     padding: 25px;
     cursor: pointer;
     display: flex;
@@ -439,9 +439,9 @@ p{
 }
 
 .red-btn{
-    border: 1px solid #4dbeff;
+    border: 1px solid var(--ta-blue);
     background: transparent;
-    color: #4dbeff;
+    color: var(--ta-blue);
 }
 
 .red-btn:hover{
@@ -478,7 +478,7 @@ p{
 }
 
 .blog-right h3{
-    background: #4dbeff;
+    background: var(--ta-blue);
     color: #fff;
     padding: 7px 0;
     font-size: 16px;
@@ -523,7 +523,7 @@ p{
 
 .contact-col div .fa{
     font-size: 28px;
-    color: #4dbeff;
+    color: var(--ta-blue-deep);
     margin: 10px;
     margin-right: 30px;
 }
@@ -535,7 +535,7 @@ p{
 .contact-col div h5{
     font-size: 20px;
     margin-bottom: 5px;
-    color: #555;
+    color: var(--ta-ink-soft);
     font-weight: 400;
 }
 
@@ -544,7 +544,7 @@ p{
     padding: 15px;
     margin-bottom: 17px;
     outline: none;
-    border: 1px solid #ccc;
+    border: 1px solid var(--ta-ink-soft);
     box-sizing: border-box;
 }
 
@@ -552,12 +552,12 @@ p{
     margin-bottom: 10%;
     flex-basis: 20%;
     text-align: center;
-    color: #555;
+    color: var(--ta-ink-soft);
 }
 
 /* Contador */
 .cont-cont{
-    background-color: #cccccc;
+    background-color: var(--ta-mist);
 }
 
 .rw{
@@ -573,19 +573,19 @@ p{
     padding: 10px;
     padding-top: 50px;
     border-radius: 5px;
-    box-shadow: 0 0 20px -4px #55565c;
+    box-shadow: var(--ta-shadow-2);
 }
 
 h2, span{
     display: inline-block;
     margin: 15px 0;
     font-size: 30px;
-    color: #000;
+    color: var(--ta-ink);
 }
 
 .counter-box .fa{
     font-size: 40px;
-    color: #4dbeff;
+    color: var(--ta-blue-deep);
     display: block;
 }
 
@@ -593,23 +593,23 @@ h2, span{
     position: fixed;
     width: 50px;
     height: 50px;
-    background: #4dbeff;
+    background: var(--ta-blue);
     bottom: 20px;
     right: 30px;
     text-decoration: none;
     text-align: center;
     line-height: 50px;
-    color: white;
+    color: var(--ta-ink);
     font-size: 20px;
 }
 
 @media (max-width:700px) {
     .gotopbtn{
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     bottom: 10px;
     right: 10px;
-    line-height: 40px;
+    line-height: 44px;
     font-size: 15px;
     }
 }
@@ -627,7 +627,7 @@ h2, span{
     margin: 20px;
     padding: 10px;
     border-radius: 8px;
-    background: #4dbeff;
+    background: var(--ta-blue);
     box-shadow: 6px 6px 10px -1px rgba(0,0,0,0.15),
                 -6px -6px 10px -1px rgba(255,255,255,0.7);
 }
@@ -693,7 +693,7 @@ input[type='radio']{
     border-radius: 4px;
     /*box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);*/
     position: relative;
-    border: 1px solid #4dbeff;
+    border: 1px solid var(--ta-blue);
 }
 .fa-paper-plane{
     position: absolute;
@@ -704,7 +704,7 @@ input[type='radio']{
     font-size: 26px;
     padding: 20px;
     border-radius: 50%;
-    border: 1px solid #4dbeff;
+    border: 1px solid var(--ta-blue);
 }
 
 .input-group{
@@ -723,8 +723,8 @@ input[type='radio']{
     border: 0;
     outline: 0;
     padding: 10px 0;
-    border-bottom: 1px solid #999;
-    color: #333;
+    border-bottom: 1px solid var(--ta-ink-soft);
+    color: var(--ta-ink);
     font-size: 16px;
 }
 ::placeholder{
@@ -732,10 +732,10 @@ input[type='radio']{
 }
 
 form button{
-    background: #4dbeff;
-    color: #fff;
+    background: var(--ta-blue);
+    color: var(--ta-ink);
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--ta-blue);
     padding: 10px 40px;
     outline: 0;
     cursor: pointer;
@@ -748,12 +748,12 @@ form button{
     bottom: 12px;
     right: 17px;
     font-size: 14px;
-    color: red;
+    color: #B42318;
 }
 
 #submit-error{
     font-size: 14px;
-    color: red;
+    color: #B42318;
 }
 
 @media (max-width: 767px) {
@@ -795,18 +795,18 @@ ul{
 }
 
 .footer{
-    background-color: #313131;
+    background-color: var(--ta-ink);
     padding: 70px 0;
 }
 
 .footer-col{
-    width: 35%;
+    width: 30%;
     padding: 0 15px;
 }
 
 .footer-col h4{
     font-size: 18px;
-    color: #ffffff;
+    color: var(--ta-white);
     text-decoration: capitalize;
     margin-bottom: 30px;
     font-weight: 500;
@@ -818,7 +818,7 @@ ul{
     position: absolute;
     left: 0;
     bottom: -10px;
-    background-color: #4dbeff;
+    background-color: var(--ta-blue);
     height: 2px;
     box-sizing: border-box;
     width: 50px;
@@ -831,10 +831,10 @@ ul{
 .footer-col ul li a{
     font-size: 16px;
     text-decoration: none;
-    font-weight: 300;
-    color: #cccccc;
+    font-weight: 400;
+    color: var(--ta-on-dark-soft);
     display: block;
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, padding 0.3s ease;
 }
 
 .footer-col ul li a:hover{
@@ -844,20 +844,20 @@ ul{
 
 .footer-col .social-links a{
     display: inline-block;
-    height: 40px;
-    width: 40px;
-    background-color: rgba(255,255,255,0.2);
+    height: 44px;
+    width: 44px;
+    background-color: rgb(255 255 255 / 0.12);
     margin: 0 10px 10px 0;
     text-align: center;
-    line-height: 40px;
+    line-height: 44px;
     border-radius: 50%;
-    color: #ffffff;
-    transition: all 0.5s ease;
+    color: var(--ta-white);
+    transition: color 0.3s ease, background-color 0.3s ease;
 }
 
 .footer-col .social-links a:hover{
-    color: #24262b;
-    background-color: #ffffff;
+    color: var(--ta-ink);
+    background-color: var(--ta-blue);
 }
 
 /* Responsive */
@@ -875,15 +875,16 @@ ul{
 }
 
 .footer-bottom{
-    background: #1f1f1f;
-    color: #cccccc;
+    background: var(--ta-ink);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    color: var(--ta-on-dark-soft);
     width: 100%;
     text-align: center;
     padding: 30px 0;
 }
 
 .footer-bottom p{
-    color: #cccccc;
+    color: var(--ta-on-dark-soft);
 }
 
 .footer-bottom h4{
@@ -893,9 +894,25 @@ ul{
 }
 
 .fa-heart-o{
-    color: #4dbeff;
+    color: var(--ta-blue);
 }
-/* ----------------------- Language switcher -----------------------*/
+/* =====================================================================
+   Nova identidade Táxi Araújo (tokens em brand_assets/brand.css)
+   ===================================================================== */
+
+a{
+    color: var(--ta-blue-deep);
+}
+
+h1, h2, h3, h4, h5,
+.nav-links a,
+.lang-switch a,
+.hero-btn,
+button,
+.skip-link{
+    font-family: var(--ta-font-display);
+}
+
 .sr-only{
     position: absolute;
     width: 1px;
@@ -905,6 +922,276 @@ ul{
     white-space: nowrap;
 }
 
+/* ---------- Skip link ---------- */
+.skip-link{
+    position: absolute;
+    left: 16px;
+    top: -100px;
+    z-index: 1000;
+    background: var(--ta-blue);
+    color: var(--ta-ink);
+    padding: 12px 18px;
+    border-radius: var(--ta-radius-s);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.skip-link:focus{
+    top: 16px;
+}
+
+/* ---------- Header over the hero photo ---------- */
+.site-header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+/* Solid Preto Araújo background once the page scrolls (fades with opacity only) */
+.site-header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--ta-ink);
+    box-shadow: var(--ta-shadow-2);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.site-header.is-scrolled::before{
+    opacity: 1;
+}
+
+.site-header.is-scrolled nav{
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Anchors and keyboard focus are not hidden under the fixed header */
+html{
+    scroll-padding-top: 90px;
+}
+
+.sub-header{
+    box-sizing: border-box;
+    padding-top: calc(4vw + 44px);
+}
+
+nav .logo{
+    display: inline-block;
+    line-height: 0;
+}
+
+nav .logo img{
+    width: 160px;
+    height: 44px;
+}
+
+/* ---------- Hero ---------- */
+.hero-symbol{
+    display: block;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 12px;
+}
+
+.text-box h1{
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.text-box p:not(.signature):not(.hero-note):not(.hero-label){
+    margin: 10px 0 8px;
+}
+
+.text-box p.signature{
+    margin: 0 0 32px;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ta-on-dark-soft);
+}
+
+.text-box p.hero-note,
+.text-box p.hero-label{
+    opacity: 1;
+    margin: 0;
+    padding: 6px 0;
+    line-height: 1.3;
+    color: var(--ta-white);
+    font-family: var(--ta-font-display);
+    font-weight: 600;
+}
+
+.text-box p.hero-note{
+    font-size: 14px;
+}
+
+.text-box p.hero-label{
+    font-size: 16px;
+}
+
+.hero-social{
+    margin-top: 24px;
+}
+
+/* ---------- Buttons: Azul Araújo with Preto Araújo text (4.6:1) ---------- */
+.hero-btn{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    box-sizing: border-box;
+    vertical-align: middle;
+    font-weight: 600;
+    text-decoration: none;
+    margin: 4px 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-btn:hover{
+    background: var(--ta-white);
+    border-color: var(--ta-white);
+    color: var(--ta-ink);
+}
+
+.hero-btn:active,
+.gotopbtn:active,
+form button:active,
+.footer-col .social-links a:active{
+    transform: translateY(1px);
+}
+
+.gotopbtn{
+    z-index: 20;
+    border-radius: var(--ta-radius-s);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gotopbtn:hover,
+form button:hover{
+    background: var(--ta-blue-deep);
+    color: var(--ta-white);
+}
+
+form button{
+    font-weight: 600;
+    font-size: 16px;
+    min-height: 44px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Focus: always visible ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+    outline: 3px solid var(--ta-blue-deep);
+    outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.header :focus-visible,
+.sub-header :focus-visible,
+.footer :focus-visible,
+.footer-bottom :focus-visible{
+    outline-color: var(--ta-white);
+}
+
+.input-group input:focus-visible,
+.input-group textarea:focus-visible,
+.contact-col input:focus-visible,
+.contact-col textarea:focus-visible{
+    outline: 3px solid var(--ta-blue-deep);
+    outline-offset: 2px;
+}
+
+/* White ring + Preto Araújo ring: visible on light and dark backgrounds */
+.gotopbtn:focus-visible,
+.skip-link:focus-visible{
+    outline: 3px solid var(--ta-white);
+    outline-offset: 0;
+    box-shadow: 0 0 0 6px var(--ta-ink);
+}
+
+/* ---------- Text links ---------- */
+.contact-col h5 a{
+    color: var(--ta-blue-deep);
+}
+
+.contact-col h5 a:hover{
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Section titles (were second <h1>) ---------- */
+.section-title{
+    display: block;
+    margin: 0;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--ta-ink);
+}
+
+/* ---------- Footer ---------- */
+.footer-phone{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    color: var(--ta-white);
+    font-family: var(--ta-font-display);
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.footer-phone:hover{
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.footer-col p.footer-note{
+    padding: 0;
+    color: var(--ta-on-dark-soft);
+    font-size: 14px;
+}
+
+.footer-col .social-links a:hover{
+    color: var(--ta-ink);
+}
+
+/* ---------- Mobile menu buttons ---------- */
+.menu-toggle,
+.menu-close{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--ta-radius-s);
+    color: var(--ta-white);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-close:hover{
+    background: rgb(255 255 255 / 0.12);
+}
+
+nav .menu-toggle .fa,
+nav .menu-close .fa{
+    margin: 0;
+}
+
+/* ---------- Language switcher: PT · EN · FR · IT ---------- */
 .nav-links > ul{
     display: inline-block;
 }
@@ -920,33 +1207,37 @@ ul{
 }
 
 .nav-links .lang-switch ul li{
-    padding: 8px 5px;
+    padding: 8px 0;
+}
+
+.nav-links .lang-switch ul li::after{
+    display: none;
+}
+
+.nav-links .lang-switch li + li::before{
+    content: "·" / "";
+    color: rgb(255 255 255 / 0.7);
+    padding: 0 2px;
 }
 
 .lang-switch a{
     display: inline-block;
-    line-height: 0;
+    padding: 4px 6px;
+    color: var(--ta-white);
+    font-size: 15px;
+    text-decoration: none;
 }
 
-/* Flags only: the language code stays for screen readers */
-.lang-switch .lang-code{
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+.lang-switch a:hover{
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-.lang-switch img{
-    width: 24px;
-    height: 18px;
-    border-radius: 2px;
-}
-
-/* Current language: keep the menu underline under its flag */
-.nav-links .lang-switch li:has(a[aria-current="true"])::after{
-    width: 100%;
+.lang-switch a[aria-current="true"]{
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
 /* Medium screens: tighter menu so it fits on one line */
@@ -956,7 +1247,7 @@ ul{
     }
 }
 
-/* Small tablets: flags on their own row under the menu */
+/* Small tablets: languages on their own row under the menu */
 @media(min-width: 701px) and (max-width: 900px){
     .lang-switch{
         display: block;
@@ -964,19 +1255,131 @@ ul{
     }
 }
 
+/* ---------- Mobile ---------- */
 @media(max-width: 700px){
+    .menu-toggle,
+    .menu-close{
+        display: inline-flex;
+    }
+    .menu-close{
+        margin: 10px;
+    }
+    .nav-links{
+        width: 250px;
+        right: -250px;
+        visibility: hidden;
+        transition: right 0.3s ease, visibility 0s linear 0.3s;
+    }
+    .nav-links.is-open{
+        right: 0;
+        visibility: visible;
+        transition: right 0.3s ease;
+    }
     .nav-links > ul{
         display: block;
     }
+    .nav-links ul li a{
+        display: block;
+        padding: 12px 0;
+    }
     .lang-switch{
         display: block;
-        margin: 0 24px;
+        margin: 0 18px;
     }
     .nav-links .lang-switch ul{
+        display: flex;
+        align-items: center;
         padding: 0;
     }
     .nav-links .lang-switch ul li{
-        display: inline-block;
-        padding: 8px 4px;
+        display: flex;
+        align-items: center;
+        padding: 0;
+    }
+    .nav-links .lang-switch ul li a{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 2px;
+    }
+    .footer-col ul li a{
+        padding: 10px 0;
+    }
+    .footer-col ul li:not(:last-child){
+        margin-bottom: 0;
+    }
+}
+
+@media(max-width: 700px){
+    .text-box h1{
+        font-size: 36px;
+        line-height: 1.1;
+    }
+    .text-box p:not(.signature):not(.hero-note):not(.hero-label){
+        font-size: 20px;
+        line-height: 1.3;
+    }
+    .text-box p.signature{
+        font-size: 15px;
+        line-height: 1.4;
+        margin-bottom: 20px;
+    }
+    .hero-symbol{
+        width: 72px;
+        height: 72px;
+    }
+}
+
+/* Hero: the slide-in animation must not cause horizontal scroll */
+.header{
+    overflow: hidden;
+}
+
+/* Contact page on small screens: no horizontal scroll */
+@media (max-width: 767px){
+    .liga{
+        width: auto;
+        margin-left: 0;
+        padding: 0 16px;
+    }
+    .container{
+        margin-left: 0;
+        padding: 0 16px;
+        box-sizing: border-box;
+    }
+    .container form{
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .contact-col div h5{
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    .slide-left{
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+    .text-box p,
+    .links{
+        opacity: 1;
+    }
+    .site-header::before,
+    .nav-links,
+    .nav-links.is-open,
+    .hero-btn,
+    .gotopbtn,
+    form button,
+    .footer-col ul li a,
+    .footer-col .social-links a{
+        transition: none;
     }
 }

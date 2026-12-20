@@ -10,44 +10,52 @@
         <link rel="alternate" hreflang="fr" href="https://www.taxiaraujo.com/fr/album.html">
         <link rel="alternate" hreflang="it" href="https://www.taxiaraujo.com/it/album.html">
         <link rel="alternate" hreflang="x-default" href="https://www.taxiaraujo.com/album.html">
+        <link rel="icon" href="brand_assets/favicon/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="brand_assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="brand_assets/favicon/apple-touch-icon.png">
+        <link rel="manifest" href="brand_assets/site.webmanifest">
+        <meta name="theme-color" content="#342E2C">
+        <meta property="og:image" content="https://www.taxiaraujo.com/brand_assets/social/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <link rel="preload" href="brand_assets/fonts/outfit/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="brand_assets/brand.css">
         <link rel="stylesheet" href="style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,300;0,700;1,700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
         <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
         <script src="https://kit.fontawesome.com/ac46e9b614.js" crossorigin="anonymous"></script>
         <title>Fotos · Táxi Araújo</title>
     </head>
     <body>
-        <section class="sub-header">
+        <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+        <header class="site-header">
             <nav aria-label="Navegação principal">
-                <a href="index.html"><img src="img/thumbnail_logo_Prancheta-1-2.png" alt="Táxi Araújo"></a>
+                <a href="./" class="logo"><img src="brand_assets/logos/svg/logo-horizontal-fundo-escuro.svg" alt="Táxi Araújo, página inicial" width="160" height="44"></a>
                 <div class="nav-links" id="navLinks">
-                    <i class="fa fa-times" onclick="hideMenu()"></i>
+                    <button type="button" class="menu-close" aria-label="Fechar menu"><i class="fa fa-times" aria-hidden="true"></i></button>
                     <ul>
-                        <li><a href="index.html"><i class="fa-solid fa-house"></i> INÍCIO</a></li>
-                        <li><a href="index.html#ABOUT"><i class="fa-solid fa-bookmark"></i> SOBRE NÓS</a></li>
-                        <li><a href="servicos.html"><i class="fa-solid fa-location-arrow"></i> SERVIÇOS</a></li>
-                        <li><a href="album.html"><i class="fa-regular fa-images"></i> FOTOS</a></li>
-                        <li><a href="contactos.html"><i class="fa-solid fa-phone"></i> CONTACTOS</a></li>
+                        <li><a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> INÍCIO</a></li>
+                        <li><a href="index.html#ABOUT"><i class="fa-solid fa-bookmark" aria-hidden="true"></i> SOBRE NÓS</a></li>
+                        <li><a href="servicos.html"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i> SERVIÇOS</a></li>
+                        <li><a href="album.html"><i class="fa-regular fa-images" aria-hidden="true"></i> FOTOS</a></li>
+                        <li><a href="contactos.html"><i class="fa-solid fa-phone" aria-hidden="true"></i> CONTACTOS</a></li>
                     </ul>
                     <nav class="lang-switch" aria-label="Idioma">
                         <ul>
-                        <li><a href="album.html" lang="pt-PT" hreflang="pt-PT" aria-current="true"><img src="img/flags/pt.svg" alt="" width="24" height="18"><span class="lang-code">PT</span><span class="sr-only"> Português</span></a></li>
-                        <li><a href="en/album.html" lang="en" hreflang="en"><img src="img/flags/gb.svg" alt="" width="24" height="18"><span class="lang-code">EN</span><span class="sr-only"> English</span></a></li>
-                        <li><a href="fr/album.html" lang="fr" hreflang="fr"><img src="img/flags/fr.svg" alt="" width="24" height="18"><span class="lang-code">FR</span><span class="sr-only"> Français</span></a></li>
-                        <li><a href="it/album.html" lang="it" hreflang="it"><img src="img/flags/it.svg" alt="" width="24" height="18"><span class="lang-code">IT</span><span class="sr-only"> Italiano</span></a></li>
+                        <li><a href="album.html" lang="pt-PT" hreflang="pt-PT" aria-current="true">PT<span class="sr-only">, Português</span></a></li>
+                        <li><a href="en/album.html" lang="en" hreflang="en">EN<span class="sr-only">, English</span></a></li>
+                        <li><a href="fr/album.html" lang="fr" hreflang="fr">FR<span class="sr-only">, Français</span></a></li>
+                        <li><a href="it/album.html" lang="it" hreflang="it">IT<span class="sr-only">, Italiano</span></a></li>
                         </ul>
                     </nav>
                 </div>
-                <i class="fa fa-bars" onclick="showMenu()"></i>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><i class="fa fa-bars" aria-hidden="true"></i></button>
             </nav>
+        </header>
+        <main id="main">
+        <section class="sub-header">
             <h1>Álbum de Fotos</h1>
         </section>
-
-        <!--scrollup-->
-        <a class="gotopbtn" href="#" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></a>
 
         <!---facilities--->
         <section class="facilities">
@@ -66,6 +74,10 @@
                 </div>
             </div>
         </section>
+        </main>
+
+        <!--scrollup-->
+        <a class="gotopbtn" href="#" aria-label="Voltar ao topo"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
         <!--Footer-->
         <footer class="footer">
@@ -81,31 +93,59 @@
                         </ul>
                     </div>
                     <div class="footer-col">
+                        <h4>Contactos</h4>
+                        <a class="footer-phone" href="tel:+351926045402"><i class="fa fa-phone" aria-hidden="true"></i> 926 045 402</a>
+                        <p class="footer-note">Chamada para rede móvel nacional</p>
+                    </div>
+                    <div class="footer-col">
                         <h4>Segue-nos</h4>
                         <div class="social-links">
-                            <a href="https://www.facebook.com/vianataxiaraujo" target="_blank" aria-label="Facebook (abre num novo separador)"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/viana_taxi_araujo/" target="_blank" aria-label="Instagram (abre num novo separador)"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://wa.me/351926045402" target="_blank" aria-label="WhatsApp (abre num novo separador)"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="https://m.me/374710182725545" target="_blank" aria-label="Messenger (abre num novo separador)"><i class="fa-brands fa-facebook-messenger"></i></a>
+                            <a href="https://www.facebook.com/vianataxiaraujo" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/viana_taxi_araujo/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://wa.me/351926045402" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                            <a href="https://m.me/374710182725545" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
         <div class="footer-bottom">
-            <p>Feito com <i class="fa fa-heart-o"></i> por Rodrigo Araujo</p>
+            <p>Feito com <i class="fa fa-heart-o" aria-hidden="true"></i> por Rodrigo Araujo</p>
         </div>
 
-        <!--JavaScript for Toggle Menu-->
+        <!--Fixed navbar: solid background after scrolling-->
         <script>
-            var navLinks = document.getElementById("navLinks");
+            (function () {
+                var header = document.querySelector('.site-header');
+                function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 10); }
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            })();
+        </script>
 
-            function showMenu(){
-                navLinks.style.right = "0";
-            }
-            function hideMenu(){
-                navLinks.style.right = "-200px";
-            }
+        <!--JavaScript for Toggle Menu (mobile)-->
+        <script>
+            (function () {
+                var panel = document.getElementById('navLinks');
+                var toggle = document.querySelector('.menu-toggle');
+                var closeBtn = document.querySelector('.menu-close');
+
+                function setOpen(open, returnFocus) {
+                    panel.classList.toggle('is-open', open);
+                    toggle.setAttribute('aria-expanded', String(open));
+                    if (open) closeBtn.focus();
+                    else if (returnFocus) toggle.focus();
+                }
+
+                toggle.addEventListener('click', function () { setOpen(true); });
+                closeBtn.addEventListener('click', function () { setOpen(false, true); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false, true);
+                });
+                panel.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) setOpen(false);
+                });
+            })();
         </script>
     </body>
 </html>
