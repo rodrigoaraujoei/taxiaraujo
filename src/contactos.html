@@ -58,7 +58,9 @@
                                 <span id="email-error"></span>
                             </div>
                             <div>
-                                <input type="hidden" name="_next" value="http://127.0.0.1:5500/taxiaraujo_website/index.html">
+                                <input type="hidden" name="_next" value="{{siteUrl}}">
+                                <!--After sending, return to this language's home on whatever address the site is served from-->
+                                <script>document.querySelector('input[name="_next"]').value = new URL('./', location.href).href;</script>
                             </div>
                             <div class="input-group">
                                 <label for="contact-message">{{t:contact.message}}</label>

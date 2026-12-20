@@ -85,6 +85,7 @@ for (const l of languages) {
       .replace(/\{\{t:([\w.]+)\}\}/g, (_, key) => lookup(dict, key, l.code, page))
       .replace(/\{\{lang\}\}/g, l.htmlLang)
       .replace(/\{\{base\}\}/g, l.dir ? '../' : '')
+      .replace(/\{\{siteUrl\}\}/g, SITE + l.dir)
       .replace(/\{\{langSwitch\}\}/g, () => langSwitch(l, page))
       .replace(/\{\{alternates\}\}/g, () => alternates(page))
       .replace(/\{\{formI18n\}\}/g, () =>
