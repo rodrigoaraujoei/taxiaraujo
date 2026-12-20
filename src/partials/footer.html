@@ -45,6 +45,37 @@
             })();
         </script>
 
+        <!--Language dropdown (disclosure)-->
+        <script>
+            (function () {
+                var sw = document.querySelector('.lang-switch');
+                if (!sw) return;
+                var btn = sw.querySelector('.lang-toggle');
+
+                function setOpen(open, returnFocus) {
+                    sw.classList.toggle('is-open', open);
+                    btn.setAttribute('aria-expanded', String(open));
+                    if (open) {
+                        var current = sw.querySelector('.lang-menu [aria-current]') || sw.querySelector('.lang-menu a');
+                        current.focus();
+                    } else if (returnFocus) {
+                        btn.focus();
+                    }
+                }
+
+                btn.addEventListener('click', function () { setOpen(!sw.classList.contains('is-open')); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && sw.classList.contains('is-open')) setOpen(false, true);
+                });
+                document.addEventListener('click', function (e) {
+                    if (sw.classList.contains('is-open') && !sw.contains(e.target)) setOpen(false);
+                });
+                sw.addEventListener('focusout', function (e) {
+                    if (sw.classList.contains('is-open') && e.relatedTarget && !sw.contains(e.relatedTarget)) setOpen(false);
+                });
+            })();
+        </script>
+
         <!--JavaScript for Toggle Menu (mobile)-->
         <script>
             (function () {

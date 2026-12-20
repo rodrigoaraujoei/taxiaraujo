@@ -8,16 +8,22 @@
 {{> nav}}
         <main id="main">
         <section class="header">
-            <div class="text-box">
-                <img class="hero-symbol" src="{{base}}brand_assets/logos/svg/simbolo-fundo-escuro.svg" alt="" width="96" height="96">
-                <h1 class="slide-left">TÁXI ARAÚJO</h1>
-                <p class="slide-left">{{t:home.tagline}}</p>
-                <p class="signature slide-left">{{t:home.signature}}</p>
-                <div class="links slide-left">
-                    <a href="tel:+351926045402" class="hero-btn"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{t:phone.display}}</a>
+            <div class="text-box hero-anim">
+                <svg class="hero-symbol" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true" focusable="false">
+                    <g class="hero-ring">
+                        <path d="M50 14A36 36 0 1 1 24.5 24.5" fill="none" stroke="#2EA3C9" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M34.4 14.6L33 33L16 16Z" fill="#2EA3C9" stroke="#2EA3C9" stroke-width="3" stroke-linejoin="round"/>
+                    </g>
+                    <path class="hero-bolt" d="M55 28L38 53H49L45 72L63 45H52Z" fill="#FFFFFF"/>
+                </svg>
+                <h1 class="reveal reveal-1">TÁXI ARAÚJO</h1>
+                <p class="reveal reveal-2">{{t:home.tagline}}</p>
+                <p class="signature reveal reveal-3">{{t:home.signature}}</p>
+                <div class="links reveal reveal-4">
+                    <a href="tel:+351926045402" class="hero-btn hero-call"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i> {{t:phone.display}}</a>
                     <p class="hero-note">{{t:phone.note}}</p>
                 </div>
-                <div class="hero-social">
+                <div class="hero-social reveal reveal-5">
                     <a href="https://www.facebook.com/vianataxiaraujo" class="hero-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
                     <a href="https://www.instagram.com/viana_taxi_araujo/" class="hero-btn" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
                     <p class="hero-label">{{t:home.sendMessage}}</p>

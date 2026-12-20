@@ -97,7 +97,6 @@ p.slide-left{
 
 .links{
     margin-top: 30px;
-    opacity: 0;
 }
 
 .links.slide-left{
@@ -122,7 +121,6 @@ p.slide-left{
     margin: 10px 0 40px;
     font-size: 27px;
     color: #fff;
-    opacity: 0;
 }
 
 .hero-btn{
@@ -1191,53 +1189,8 @@ nav .menu-close .fa{
     margin: 0;
 }
 
-/* ---------- Language switcher: PT · EN · FR · IT ---------- */
 .nav-links > ul{
     display: inline-block;
-}
-
-.lang-switch{
-    display: inline-block;
-    margin-left: 8px;
-    padding: 0;
-}
-
-.lang-switch ul{
-    display: inline-block;
-}
-
-.nav-links .lang-switch ul li{
-    padding: 8px 0;
-}
-
-.nav-links .lang-switch ul li::after{
-    display: none;
-}
-
-.nav-links .lang-switch li + li::before{
-    content: "·" / "";
-    color: rgb(255 255 255 / 0.7);
-    padding: 0 2px;
-}
-
-.lang-switch a{
-    display: inline-block;
-    padding: 4px 6px;
-    color: var(--ta-white);
-    font-size: 15px;
-    text-decoration: none;
-}
-
-.lang-switch a:hover{
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
-
-.lang-switch a[aria-current="true"]{
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
 }
 
 /* Medium screens: tighter menu so it fits on one line */
@@ -1247,13 +1200,7 @@ nav .menu-close .fa{
     }
 }
 
-/* Small tablets: languages on their own row under the menu */
-@media(min-width: 701px) and (max-width: 900px){
-    .lang-switch{
-        display: block;
-        margin: 0;
-    }
-}
+
 
 /* ---------- Mobile ---------- */
 @media(max-width: 700px){
@@ -1281,28 +1228,6 @@ nav .menu-close .fa{
     .nav-links ul li a{
         display: block;
         padding: 12px 0;
-    }
-    .lang-switch{
-        display: block;
-        margin: 0 18px;
-    }
-    .nav-links .lang-switch ul{
-        display: flex;
-        align-items: center;
-        padding: 0;
-    }
-    .nav-links .lang-switch ul li{
-        display: flex;
-        align-items: center;
-        padding: 0;
-    }
-    .nav-links .lang-switch ul li a{
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 44px;
-        min-height: 44px;
-        padding: 0 2px;
     }
     .footer-col ul li a{
         padding: 10px 0;
@@ -1358,6 +1283,262 @@ nav .menu-close .fa{
     }
 }
 
+/* ---------- Navbar icons (Lucide, inline SVG) ---------- */
+.nav-links > ul > li > a{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-icon{
+    width: 18px;
+    height: 18px;
+    flex: none;
+    opacity: 0.9;
+}
+
+.menu-toggle .ui-icon,
+.menu-close .ui-icon{
+    width: 26px;
+    height: 26px;
+}
+
+/* ---------- Language dropdown (flags) ---------- */
+.lang-switch{
+    position: relative;
+    display: inline-block;
+    margin-left: 12px;
+    padding: 0;
+    vertical-align: middle;
+}
+
+.lang-toggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 6px 10px;
+    background: rgb(255 255 255 / 0.10);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    color: var(--ta-white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.lang-toggle:hover{
+    background: rgb(255 255 255 / 0.20);
+}
+
+.lang-toggle img{
+    width: 22px;
+    height: 16px;
+    border-radius: 2px;
+}
+
+.lang-toggle .lang-code{
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+.lang-chevron{
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+
+.lang-switch.is-open .lang-chevron{
+    transform: rotate(180deg);
+}
+
+.nav-links .lang-menu{
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 190px;
+    margin: 0;
+    padding: 6px;
+    background: var(--ta-white);
+    border-radius: var(--ta-radius-m);
+    box-shadow: var(--ta-shadow-2);
+    text-align: left;
+    z-index: 30;
+}
+
+.lang-switch.is-open .lang-menu{
+    display: block;
+    animation: ta-menu-in 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-links .lang-menu li{
+    display: block;
+    padding: 0;
+}
+
+.nav-links .lang-menu li::after{
+    display: none;
+}
+
+.nav-links .lang-menu a{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: var(--ta-radius-s);
+    color: var(--ta-ink);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-links .lang-menu a:hover{
+    background: var(--ta-mist);
+}
+
+.nav-links .lang-menu a[aria-current="true"]{
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.lang-menu img{
+    width: 24px;
+    height: 18px;
+    border-radius: 2px;
+    flex: none;
+}
+
+.lang-menu .lang-name{
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+.site-header .lang-menu a:focus-visible{
+    outline: 3px solid var(--ta-blue-deep);
+    outline-offset: 0;
+}
+
+@keyframes ta-menu-in{
+    from{ opacity: 0; transform: translateY(-6px); }
+    to{ opacity: 1; transform: none; }
+}
+
+/* Mobile: no dropdown inside the side panel, the list is always visible */
+@media(max-width: 700px){
+    .lang-switch{
+        display: block;
+        margin: 8px 18px 0;
+    }
+    .lang-toggle{
+        display: none;
+    }
+    .nav-links .lang-menu{
+        display: block;
+        position: static;
+        min-width: 0;
+        padding: 8px 0 0;
+        background: transparent;
+        box-shadow: none;
+        border-top: 1px solid rgb(255 255 255 / 0.2);
+        border-radius: 0;
+    }
+    .nav-links .lang-menu a{
+        color: var(--ta-white);
+        padding: 0 8px;
+    }
+    .nav-links .lang-menu a:hover{
+        background: rgb(255 255 255 / 0.08);
+    }
+    .site-header .lang-menu a:focus-visible{
+        outline-color: var(--ta-white);
+    }
+}
+
+/* ---------- Hero animations: one orchestrated entrance ---------- */
+.header::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    transform-origin: 50% 30%;
+    animation: ta-hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-anim{
+    z-index: 1;
+}
+
+.hero-ring{
+    transform-origin: 50% 50%;
+    animation: ta-ring-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.hero-bolt{
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: ta-bolt-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.75s both;
+}
+
+.reveal{
+    animation: ta-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-1{ animation-delay: 0.45s; }
+.reveal-2{ animation-delay: 0.6s; }
+.reveal-3{ animation-delay: 0.72s; }
+.reveal-4{ animation-delay: 0.85s; }
+.reveal-5{ animation-delay: 1s; }
+
+/* The call button's phone icon rings once, after everything has arrived */
+.hero-call .fa-phone-volume{
+    display: inline-block;
+    transform-origin: 50% 50%;
+    animation: ta-ring-call 0.9s ease-in-out 2s 1 both;
+}
+
+.hero-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.25);
+}
+
+@keyframes ta-hero-zoom{
+    from{ transform: scale(1.08); }
+    to{ transform: scale(1); }
+}
+
+@keyframes ta-ring-in{
+    from{ opacity: 0; transform: rotate(-200deg) scale(0.6); }
+    to{ opacity: 1; transform: none; }
+}
+
+@keyframes ta-bolt-in{
+    from{ opacity: 0; transform: scale(0.3); }
+    to{ opacity: 1; transform: none; }
+}
+
+@keyframes ta-fade-up{
+    from{ opacity: 0; transform: translateY(24px); }
+    to{ opacity: 1; transform: none; }
+}
+
+@keyframes ta-ring-call{
+    0%, 100%{ transform: rotate(0); }
+    15%{ transform: rotate(-14deg); }
+    30%{ transform: rotate(14deg); }
+    45%{ transform: rotate(-10deg); }
+    60%{ transform: rotate(10deg); }
+    75%{ transform: rotate(-4deg); }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
     html{
@@ -1367,6 +1548,18 @@ nav .menu-close .fa{
         animation: none;
         opacity: 1;
         transform: none;
+    }
+    .header::before,
+    .hero-ring,
+    .hero-bolt,
+    .reveal,
+    .hero-call .fa-phone-volume,
+    .lang-switch.is-open .lang-menu{
+        animation: none;
+    }
+    .lang-chevron,
+    .lang-toggle{
+        transition: none;
     }
     .text-box p,
     .links{
