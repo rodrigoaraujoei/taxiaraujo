@@ -1,0 +1,52 @@
+/* Táxi Araújo · brand tokens
+   Use: <link rel="stylesheet" href="/brand_assets/brand.css"> (adjust the path)
+   Fonts are self-hosted (no Google request, better for GDPR). */
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/outfit/outfit-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/outfit/outfit-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/outfit/outfit-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Outfit"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("fonts/outfit/outfit-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/inter/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("fonts/inter/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fonts/inter/inter-latin-600-normal.woff2") format("woff2"); }
+/* latin-ext files are included in fonts/ if you ever need extra characters. */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Brand */
+  --ta-blue: #2EA3C9;        /* Azul Araújo: symbol, large titles, surfaces, buttons with dark text */
+  --ta-blue-deep: #1B7A99;   /* Azul Profundo: small text, links on white (4.9:1) */
+  --ta-ink: #342E2C;         /* Preto Araújo: text, dark backgrounds */
+  --ta-mist: #F4F8FA;        /* Névoa: light backgrounds */
+  --ta-white: #FFFFFF;
+
+  /* Support */
+  --ta-ink-soft: #5A5350;    /* secondary text on light (7:1 on white) */
+  --ta-line: #DDE6EA;        /* borders */
+  --ta-on-dark-soft: #D9D3D0;/* secondary text on --ta-ink */
+
+  /* Type */
+  --ta-font-display: "Outfit", system-ui, sans-serif;
+  --ta-font-body: "Inter", system-ui, sans-serif;
+
+  /* Radius, spacing */
+  --ta-radius-s: 8px;
+  --ta-radius-m: 16px;
+  --ta-radius-l: 24px;
+  --ta-shadow-1: 0 1px 2px rgb(52 46 44 / 0.06), 0 2px 8px rgb(52 46 44 / 0.06);
+  --ta-shadow-2: 0 4px 12px rgb(52 46 44 / 0.08), 0 12px 32px rgb(52 46 44 / 0.10);
+}
+
+/* Contrast notes
+   - #2EA3C9 on white = 2.9:1  -> NOT for small text. Use --ta-blue-deep.
+   - White on #2EA3C9 = 2.9:1  -> NOT for small text. Use --ta-ink on blue (4.6:1).
+   - #2EA3C9 on #342E2C = 4.6:1 -> OK for text on dark.
+   - White on #342E2C = 13.8:1 */

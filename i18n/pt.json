@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "description": "Táxi Araújo: o seu motorista de táxi em Viana do Castelo, 24 horas por dia. Ligue 926 045 402."
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "home": "INÍCIO",
+    "about": "SOBRE NÓS",
+    "services": "SERVIÇOS",
+    "photos": "FOTOS",
+    "contact": "CONTACTOS",
+    "language": "Idioma"
+  },
+  "phone": {
+    "display": "926 045 402",
+    "note": "Chamada para rede móvel nacional"
+  },
+  "backTop": "Voltar ao topo",
+  "newTab": "(abre num novo separador)",
+  "footer": {
+    "company": "Empresa",
+    "about": "Sobre Nós",
+    "services": "Serviços",
+    "photos": "Fotos",
+    "contact": "Contactos",
+    "follow": "Segue-nos",
+    "madeWith": "Feito com",
+    "by": "por"
+  },
+  "home": {
+    "title": "Táxi Araújo · Táxi 24h em Viana do Castelo",
+    "tagline": "O SEU MOTORISTA DE TÁXI 24H/DIA!",
+    "sendMessage": "ENVIE UMA MENSAGEM",
+    "aboutTitle": "Táxi Araújo em Viana do Castelo",
+    "about1": "Somos uma empresa jovem mas com a experiência de quase 20 anos nesta área.",
+    "about2": "Dedicamos ao cliente todo o nosso saber adquirido nestes quase 20 anos.",
+    "about3": "Comprometemo-nos com a prestação de um serviço rápido, eficiente e com preços competitivos, por forma a garantir a total satisfação de todos os nossos clientes.",
+    "aboutImgAlt": "Táxi Araújo em frente à estação de comboios de Viana do Castelo",
+    "drivers": "Condutores",
+    "electricCars": "Carros Elétricos Disponíveis",
+    "vans": "Carrinhas 7 Lugares Disponíveis",
+    "available": "Disponível",
+    "customers": "Clientes Satisfeitos"
+  },
+  "services": {
+    "title": "Serviços · Táxi Araújo",
+    "heading": "Serviços",
+    "ours": "Os nossos Serviços",
+    "santiagoTitle": "Caminho de Santiago",
+    "santiagoText": "É peregrino de Santiago de Compostela?<br>Contacte-nos e obtenha 10% de desconto.",
+    "schoolTitle": "Transporte Escolar",
+    "schoolText": "Motoristas credenciados para transporte de crianças com toda a segurança.",
+    "toursTitle": "Circuitos Turísticos",
+    "toursText": "Um transporte cómodo e específico para turistas e que transportam bagagem.",
+    "businessTitle": "Transporte para Empresas",
+    "businessText": "Capacidade profissional para transportes de administradores, gerentes ou diretores, ou outra pessoa com ligação à empresa.",
+    "eventsTitle": "Cerimónias (Casamentos e Festas)",
+    "eventsText": "Este serviço é destinado a qualquer tipo de cerimónia.",
+    "courierTitle": "Serviços de Estafeta",
+    "courierText": "Transporte de objetos/malas/mochilas."
+  },
+  "album": {
+    "title": "Fotos · Táxi Araújo",
+    "heading": "Álbum de Fotos",
+    "faroAlt": "Táxi Araújo numa praça junto ao mar, em Faro",
+    "aveiroAlt": "Táxi Araújo junto às casas às riscas da Costa Nova, em Aveiro",
+    "reguaAlt": "Três táxis Táxi Araújo estacionados numa quinta, na Régua"
+  },
+  "contact": {
+    "title": "Contactos · Táxi Araújo",
+    "heading": "Contacte-nos",
+    "available": "Disponível 24 horas por dia",
+    "name": "Nome completo",
+    "namePh": "Escreva o seu nome",
+    "phone": "Telefone",
+    "phonePh": "912 345 678",
+    "email": "Email",
+    "emailPh": "Escreva o seu email",
+    "message": "A sua mensagem",
+    "messagePh": "Escreva a sua mensagem",
+    "submit": "Enviar"
+  },
+  "form": {
+    "nameRequired": "Preencha o nome.",
+    "nameFull": "Escreva o nome completo.",
+    "phoneRequired": "Preencha o telefone.",
+    "phoneLength": "O telefone deve ter 10 dígitos.",
+    "phoneDigits": "Use apenas números.",
+    "emailRequired": "Preencha o email.",
+    "emailInvalid": "Introduza um email válido.",
+    "messageMore": "Faltam {n} caracteres.",
+    "fixErrors": "Corrija os erros para enviar."
+  }
+}

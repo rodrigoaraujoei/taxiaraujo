@@ -1,0 +1,40 @@
+        <!--Footer-->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-row">
+                    <div class="footer-col">
+                        <h4>{{t:footer.company}}</h4>
+                        <ul>
+                            <li><a href="index.html#ABOUT">{{t:footer.about}}</a></li>
+                            <li><a href="servicos.html">{{t:footer.services}}</a></li>
+                            <li><a href="album.html">{{t:footer.photos}}</a></li>
+                            <li><a href="contactos.html">{{t:footer.contact}}</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>{{t:footer.follow}}</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/vianataxiaraujo" target="_blank" aria-label="Facebook {{t:newTab}}"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/viana_taxi_araujo/" target="_blank" aria-label="Instagram {{t:newTab}}"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://wa.me/351926045402" target="_blank" aria-label="WhatsApp {{t:newTab}}"><i class="fa-brands fa-whatsapp"></i></a>
+                            <a href="https://m.me/374710182725545" target="_blank" aria-label="Messenger {{t:newTab}}"><i class="fa-brands fa-facebook-messenger"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="footer-bottom">
+            <p>{{t:footer.madeWith}} <i class="fa fa-heart-o"></i> {{t:footer.by}} Rodrigo Araujo</p>
+        </div>
+
+        <!--JavaScript for Toggle Menu-->
+        <script>
+            var navLinks = document.getElementById("navLinks");
+
+            function showMenu(){
+                navLinks.style.right = "0";
+            }
+            function hideMenu(){
+                navLinks.style.right = "-200px";
+            }
+        </script>

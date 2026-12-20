@@ -11,8 +11,8 @@ html{
 .header{
     min-height: 100vh;
     width: 100%;
-    background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url(img/taxi4.png);
-    background-position: center;
+    background-image: linear-gradient(rgba(4,9,30,0.7),rgba(4,9,30,0.7)),url(img/homepage.jpeg);
+    background-position: center top;
     background-size: cover;
     position: relative;
 }
@@ -894,4 +894,89 @@ ul{
 
 .fa-heart-o{
     color: #4dbeff;
+}
+/* ----------------------- Language switcher -----------------------*/
+.sr-only{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.nav-links > ul{
+    display: inline-block;
+}
+
+.lang-switch{
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0;
+}
+
+.lang-switch ul{
+    display: inline-block;
+}
+
+.nav-links .lang-switch ul li{
+    padding: 8px 5px;
+}
+
+.lang-switch a{
+    display: inline-block;
+    line-height: 0;
+}
+
+/* Flags only: the language code stays for screen readers */
+.lang-switch .lang-code{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.lang-switch img{
+    width: 24px;
+    height: 18px;
+    border-radius: 2px;
+}
+
+/* Current language: keep the menu underline under its flag */
+.nav-links .lang-switch li:has(a[aria-current="true"])::after{
+    width: 100%;
+}
+
+/* Medium screens: tighter menu so it fits on one line */
+@media(min-width: 701px) and (max-width: 1150px){
+    .nav-links > ul > li{
+        padding: 8px 7px;
+    }
+}
+
+/* Small tablets: flags on their own row under the menu */
+@media(min-width: 701px) and (max-width: 900px){
+    .lang-switch{
+        display: block;
+        margin: 0;
+    }
+}
+
+@media(max-width: 700px){
+    .nav-links > ul{
+        display: block;
+    }
+    .lang-switch{
+        display: block;
+        margin: 0 24px;
+    }
+    .nav-links .lang-switch ul{
+        padding: 0;
+    }
+    .nav-links .lang-switch ul li{
+        display: inline-block;
+        padding: 8px 4px;
+    }
 }
