@@ -44,7 +44,9 @@
     "electricCars": "Electric Cars Available",
     "vans": "7-Seat Vans Available",
     "available": "Available",
-    "customers": "Happy Customers"
+    "customers": "Happy Customers",
+    "customersCount": "10,000",
+    "thousandsSep": ","
   },
   "services": {
     "title": "Services · Táxi Araújo",

@@ -58,8 +58,8 @@
             <div class="text-box hero-anim">
                 <svg class="hero-symbol" viewBox="0 0 100 100" width="96" height="96" aria-hidden="true" focusable="false">
                     <g class="hero-ring">
-                        <path d="M50 14A36 36 0 1 1 24.5 24.5" fill="none" stroke="#2EA3C9" stroke-width="10" stroke-linecap="round"/>
-                        <path d="M34.4 14.6L33 33L16 16Z" fill="#2EA3C9" stroke="#2EA3C9" stroke-width="3" stroke-linejoin="round"/>
+                        <path class="hero-ring-arc" pathLength="100" d="M50 14A36 36 0 1 1 24.5 24.5" fill="none" stroke="#2EA3C9" stroke-width="10" stroke-linecap="round"/>
+                        <path class="hero-ring-head" d="M34.4 14.6L33 33L16 16Z" fill="#2EA3C9" stroke="#2EA3C9" stroke-width="3" stroke-linejoin="round"/>
                     </g>
                     <path class="hero-bolt" d="M55 28L38 53H49L45 72L63 45H52Z" fill="#FFFFFF"/>
                 </svg>
@@ -110,7 +110,7 @@
                 <div class="col">
                     <div class="counter-box">
                         <i class="fa fa-solid fa-taxi fa-beat" style="--fa-animation-duration: 2s;"></i>
-                        <h2 class="counter">1</h2>
+                        <h2 class="counter">2</h2>
                         <h4>Carros Elétricos Disponíveis</h4>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                 <div class="col">
                     <div class="counter-box">
                         <i class="fa fa-solid fa-face-smile-beam fa-beat" style="--fa-animation-duration: 2s;"></i>
-                        <span>+</span><h2 class="counter">1000</h2>
+                        <span>+</span><h2 class="counter-big" data-target="10000" data-sep=".">10.000</h2>
                         <h4>Clientes Satisfeitos</h4>
                     </div>
                 </div>
@@ -252,6 +252,32 @@
                     time: 1000
                 });
             });
+        </script>
+        <!--Counter with a thousands separator per language (10.000 / 10,000 / 10 000)-->
+        <script>
+            (function () {
+                var el = document.querySelector('.counter-big');
+                if (!el || !('IntersectionObserver' in window)) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var finalText = el.textContent;
+                var target = parseInt(el.getAttribute('data-target'), 10);
+                var sep = el.getAttribute('data-sep');
+                function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+                var io = new IntersectionObserver(function (entries) {
+                    if (!entries[0].isIntersecting) return;
+                    io.disconnect();
+                    var start = null, dur = 1000;
+                    function step(t) {
+                        if (start === null) start = t;
+                        var p = Math.min((t - start) / dur, 1);
+                        el.textContent = p < 1 ? fmt(Math.round(target * p)) : finalText;
+                        if (p < 1) requestAnimationFrame(step);
+                    }
+                    el.textContent = '0';
+                    requestAnimationFrame(step);
+                });
+                io.observe(el);
+            })();
         </script>
     </body>
 </html>

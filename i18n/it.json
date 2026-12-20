@@ -44,7 +44,9 @@
     "electricCars": "Auto elettriche disponibili",
     "vans": "Monovolume 7 posti disponibili",
     "available": "Disponibili",
-    "customers": "Clienti soddisfatti"
+    "customers": "Clienti soddisfatti",
+    "customersCount": "10.000",
+    "thousandsSep": "."
   },
   "services": {
     "title": "Servizi · Táxi Araújo",
