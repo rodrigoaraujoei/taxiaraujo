@@ -44,17 +44,24 @@ function lookup(dict, key, lang, page) {
 // Page URL relative to a language folder, and absolute for hreflang.
 const pageUrl = (l, page) => `${l.dir}${page === 'index.html' ? '' : page}`;
 
+const CHEVRON =
+  '<svg class="lang-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
+
+// Language dropdown: the button shows the current flag + code; the list shows
+// each flag + language name written in its own language (lang/hreflang set).
 function langSwitch(current, page) {
   const up = current.dir ? '../' : '';
+  const label = escAttr(lookup(dicts[current.code], 'nav.language', current.code, page));
   const items = languages
     .map((l) => {
       const href = `${up}${l.dir}${page}`;
       const cur = l.code === current.code ? ' aria-current="true"' : '';
-      return `                        <li><a href="${href}" lang="${l.htmlLang}" hreflang="${l.htmlLang}"${cur}><img src="${up}img/flags/${l.flag}.svg" alt="" width="24" height="18"><span class="lang-code">${l.label}</span><span class="sr-only"> ${l.name}</span></a></li>`;
+      return `                            <li><a href="${href}" lang="${l.htmlLang}" hreflang="${l.htmlLang}"${cur}><img src="${up}img/flags/${l.flag}.svg" alt="" width="24" height="18"><span class="lang-name">${l.name}</span></a></li>`;
     })
     .join('\n');
-  return `                    <nav class="lang-switch" aria-label="${escAttr(lookup(dicts[current.code], 'nav.language', current.code, page))}">
-                        <ul>
+  return `                    <nav class="lang-switch" aria-label="${label}">
+                        <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-list"><img src="${up}img/flags/${current.flag}.svg" alt="" width="22" height="16"><span class="lang-code"><span class="sr-only">${label}: </span>${current.label}</span>${CHEVRON}</button>
+                        <ul class="lang-menu" id="lang-list">
 ${items}
                         </ul>
                     </nav>`;

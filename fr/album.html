@@ -10,44 +10,53 @@
         <link rel="alternate" hreflang="fr" href="https://www.taxiaraujo.com/fr/album.html">
         <link rel="alternate" hreflang="it" href="https://www.taxiaraujo.com/it/album.html">
         <link rel="alternate" hreflang="x-default" href="https://www.taxiaraujo.com/album.html">
+        <link rel="icon" href="../brand_assets/favicon/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="../brand_assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+        <link rel="apple-touch-icon" href="../brand_assets/favicon/apple-touch-icon.png">
+        <link rel="manifest" href="../brand_assets/site.webmanifest">
+        <meta name="theme-color" content="#342E2C">
+        <meta property="og:image" content="https://www.taxiaraujo.com/brand_assets/social/og-image.png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <link rel="preload" href="../brand_assets/fonts/outfit/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="stylesheet" href="../brand_assets/brand.css">
         <link rel="stylesheet" href="../style.css">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,300;0,700;1,700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
         <script src="https://code.jquery.com/jquery-2.2.4.min.js" integrity="sha256-BbhdlvQf/xTY9gja0Dq3HiwQF8LaCRTXxZKRutelT44=" crossorigin="anonymous"></script>
         <script src="https://kit.fontawesome.com/ac46e9b614.js" crossorigin="anonymous"></script>
         <title>Photos · Táxi Araújo</title>
     </head>
     <body>
-        <section class="sub-header">
+        <a class="skip-link" href="#main">Aller au contenu</a>
+        <header class="site-header">
             <nav aria-label="Navigation principale">
-                <a href="index.html"><img src="../img/thumbnail_logo_Prancheta-1-2.png" alt="Táxi Araújo"></a>
+                <a href="./" class="logo"><img src="../brand_assets/logos/svg/logo-horizontal-fundo-escuro.svg" alt="Táxi Araújo, page d’accueil" width="160" height="44"></a>
                 <div class="nav-links" id="navLinks">
-                    <i class="fa fa-times" onclick="hideMenu()"></i>
+                    <button type="button" class="menu-close" aria-label="Fermer le menu"><svg class="ui-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
                     <ul>
-                        <li><a href="index.html"><i class="fa-solid fa-house"></i> ACCUEIL</a></li>
-                        <li><a href="index.html#ABOUT"><i class="fa-solid fa-bookmark"></i> À PROPOS</a></li>
-                        <li><a href="servicos.html"><i class="fa-solid fa-location-arrow"></i> SERVICES</a></li>
-                        <li><a href="album.html"><i class="fa-regular fa-images"></i> PHOTOS</a></li>
-                        <li><a href="contactos.html"><i class="fa-solid fa-phone"></i> CONTACT</a></li>
+                        <li><a href="index.html"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>ACCUEIL</a></li>
+                        <li><a href="index.html#ABOUT"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>À PROPOS</a></li>
+                        <li><a href="servicos.html"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2h4"/><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>SERVICES</a></li>
+                        <li><a href="album.html"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/></svg>PHOTOS</a></li>
+                        <li><a href="contactos.html"><svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>CONTACT</a></li>
                     </ul>
                     <nav class="lang-switch" aria-label="Langue">
-                        <ul>
-                        <li><a href="../album.html" lang="pt-PT" hreflang="pt-PT"><img src="../img/flags/pt.svg" alt="" width="24" height="18"><span class="lang-code">PT</span><span class="sr-only"> Português</span></a></li>
-                        <li><a href="../en/album.html" lang="en" hreflang="en"><img src="../img/flags/gb.svg" alt="" width="24" height="18"><span class="lang-code">EN</span><span class="sr-only"> English</span></a></li>
-                        <li><a href="../fr/album.html" lang="fr" hreflang="fr" aria-current="true"><img src="../img/flags/fr.svg" alt="" width="24" height="18"><span class="lang-code">FR</span><span class="sr-only"> Français</span></a></li>
-                        <li><a href="../it/album.html" lang="it" hreflang="it"><img src="../img/flags/it.svg" alt="" width="24" height="18"><span class="lang-code">IT</span><span class="sr-only"> Italiano</span></a></li>
+                        <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="lang-list"><img src="../img/flags/fr.svg" alt="" width="22" height="16"><span class="lang-code"><span class="sr-only">Langue: </span>FR</span><svg class="lang-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+                        <ul class="lang-menu" id="lang-list">
+                            <li><a href="../album.html" lang="pt-PT" hreflang="pt-PT"><img src="../img/flags/pt.svg" alt="" width="24" height="18"><span class="lang-name">Português</span></a></li>
+                            <li><a href="../en/album.html" lang="en" hreflang="en"><img src="../img/flags/gb.svg" alt="" width="24" height="18"><span class="lang-name">English</span></a></li>
+                            <li><a href="../fr/album.html" lang="fr" hreflang="fr" aria-current="true"><img src="../img/flags/fr.svg" alt="" width="24" height="18"><span class="lang-name">Français</span></a></li>
+                            <li><a href="../it/album.html" lang="it" hreflang="it"><img src="../img/flags/it.svg" alt="" width="24" height="18"><span class="lang-name">Italiano</span></a></li>
                         </ul>
                     </nav>
                 </div>
-                <i class="fa fa-bars" onclick="showMenu()"></i>
+                <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navLinks" aria-label="Ouvrir le menu"><svg class="ui-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
             </nav>
+        </header>
+        <main id="main">
+        <section class="sub-header">
             <h1>Album photo</h1>
         </section>
-
-        <!--scrollup-->
-        <a class="gotopbtn" href="#" aria-label="Retour en haut"><i class="fas fa-arrow-up"></i></a>
 
         <!---facilities--->
         <section class="facilities">
@@ -66,6 +75,10 @@
                 </div>
             </div>
         </section>
+        </main>
+
+        <!--scrollup-->
+        <a class="gotopbtn" href="#" aria-label="Retour en haut"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
 
         <!--Footer-->
         <footer class="footer">
@@ -81,31 +94,90 @@
                         </ul>
                     </div>
                     <div class="footer-col">
+                        <h4>Contact</h4>
+                        <a class="footer-phone" href="tel:+351926045402"><i class="fa fa-phone" aria-hidden="true"></i> +351 926 045 402</a>
+                        <p class="footer-note">Appel vers un numéro mobile portugais</p>
+                    </div>
+                    <div class="footer-col">
                         <h4>Suivez-nous</h4>
                         <div class="social-links">
-                            <a href="https://www.facebook.com/vianataxiaraujo" target="_blank" aria-label="Facebook (s’ouvre dans un nouvel onglet)"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/viana_taxi_araujo/" target="_blank" aria-label="Instagram (s’ouvre dans un nouvel onglet)"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://wa.me/351926045402" target="_blank" aria-label="WhatsApp (s’ouvre dans un nouvel onglet)"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="https://m.me/374710182725545" target="_blank" aria-label="Messenger (s’ouvre dans un nouvel onglet)"><i class="fa-brands fa-facebook-messenger"></i></a>
+                            <a href="https://www.facebook.com/vianataxiaraujo" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/viana_taxi_araujo/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://wa.me/351926045402" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                            <a href="https://m.me/374710182725545" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
         <div class="footer-bottom">
-            <p>Fait avec <i class="fa fa-heart-o"></i> par Rodrigo Araujo</p>
+            <p>Fait avec <i class="fa fa-heart-o" aria-hidden="true"></i> par Rodrigo Araujo</p>
         </div>
 
-        <!--JavaScript for Toggle Menu-->
+        <!--Fixed navbar: solid background after scrolling-->
         <script>
-            var navLinks = document.getElementById("navLinks");
+            (function () {
+                var header = document.querySelector('.site-header');
+                function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 10); }
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            })();
+        </script>
 
-            function showMenu(){
-                navLinks.style.right = "0";
-            }
-            function hideMenu(){
-                navLinks.style.right = "-200px";
-            }
+        <!--Language dropdown (disclosure)-->
+        <script>
+            (function () {
+                var sw = document.querySelector('.lang-switch');
+                if (!sw) return;
+                var btn = sw.querySelector('.lang-toggle');
+
+                function setOpen(open, returnFocus) {
+                    sw.classList.toggle('is-open', open);
+                    btn.setAttribute('aria-expanded', String(open));
+                    if (open) {
+                        var current = sw.querySelector('.lang-menu [aria-current]') || sw.querySelector('.lang-menu a');
+                        current.focus();
+                    } else if (returnFocus) {
+                        btn.focus();
+                    }
+                }
+
+                btn.addEventListener('click', function () { setOpen(!sw.classList.contains('is-open')); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && sw.classList.contains('is-open')) setOpen(false, true);
+                });
+                document.addEventListener('click', function (e) {
+                    if (sw.classList.contains('is-open') && !sw.contains(e.target)) setOpen(false);
+                });
+                sw.addEventListener('focusout', function (e) {
+                    if (sw.classList.contains('is-open') && e.relatedTarget && !sw.contains(e.relatedTarget)) setOpen(false);
+                });
+            })();
+        </script>
+
+        <!--JavaScript for Toggle Menu (mobile)-->
+        <script>
+            (function () {
+                var panel = document.getElementById('navLinks');
+                var toggle = document.querySelector('.menu-toggle');
+                var closeBtn = document.querySelector('.menu-close');
+
+                function setOpen(open, returnFocus) {
+                    panel.classList.toggle('is-open', open);
+                    toggle.setAttribute('aria-expanded', String(open));
+                    if (open) closeBtn.focus();
+                    else if (returnFocus) toggle.focus();
+                }
+
+                toggle.addEventListener('click', function () { setOpen(true); });
+                closeBtn.addEventListener('click', function () { setOpen(false, true); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false, true);
+                });
+                panel.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) setOpen(false);
+                });
+            })();
         </script>
     </body>
 </html>

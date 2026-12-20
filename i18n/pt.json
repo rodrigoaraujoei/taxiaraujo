@@ -2,6 +2,8 @@
   "meta": {
     "description": "Táxi Araújo: o seu motorista de táxi em Viana do Castelo, 24 horas por dia. Ligue 926 045 402."
   },
+  "logoAlt": "Táxi Araújo, página inicial",
+  "skip": "Saltar para o conteúdo",
   "nav": {
     "label": "Navegação principal",
     "home": "INÍCIO",
@@ -9,14 +11,15 @@
     "services": "SERVIÇOS",
     "photos": "FOTOS",
     "contact": "CONTACTOS",
-    "language": "Idioma"
+    "language": "Idioma",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu"
   },
   "phone": {
     "display": "926 045 402",
     "note": "Chamada para rede móvel nacional"
   },
   "backTop": "Voltar ao topo",
-  "newTab": "(abre num novo separador)",
   "footer": {
     "company": "Empresa",
     "about": "Sobre Nós",
@@ -29,7 +32,8 @@
   },
   "home": {
     "title": "Táxi Araújo · Táxi 24h em Viana do Castelo",
-    "tagline": "O SEU MOTORISTA DE TÁXI 24H/DIA!",
+    "tagline": "O seu motorista de táxi 24h/dia!",
+    "signature": "Confiança em movimento · 100% elétrico",
     "sendMessage": "ENVIE UMA MENSAGEM",
     "aboutTitle": "Táxi Araújo em Viana do Castelo",
     "about1": "Somos uma empresa jovem mas com a experiência de quase 20 anos nesta área.",
@@ -40,7 +44,9 @@
     "electricCars": "Carros Elétricos Disponíveis",
     "vans": "Carrinhas 7 Lugares Disponíveis",
     "available": "Disponível",
-    "customers": "Clientes Satisfeitos"
+    "customers": "Clientes Satisfeitos",
+    "customersCount": "10.000",
+    "thousandsSep": "."
   },
   "services": {
     "title": "Serviços · Táxi Araújo",

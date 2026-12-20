@@ -1,3 +1,6 @@
+        <!--scrollup-->
+        <a class="gotopbtn" href="#" aria-label="{{t:backTop}}"><i class="fas fa-arrow-up" aria-hidden="true"></i></a>
+
         <!--Footer-->
         <footer class="footer">
             <div class="footer-container">
@@ -12,29 +15,88 @@
                         </ul>
                     </div>
                     <div class="footer-col">
+                        <h4>{{t:footer.contact}}</h4>
+                        <a class="footer-phone" href="tel:+351926045402"><i class="fa fa-phone" aria-hidden="true"></i> {{t:phone.display}}</a>
+                        <p class="footer-note">{{t:phone.note}}</p>
+                    </div>
+                    <div class="footer-col">
                         <h4>{{t:footer.follow}}</h4>
                         <div class="social-links">
-                            <a href="https://www.facebook.com/vianataxiaraujo" target="_blank" aria-label="Facebook {{t:newTab}}"><i class="fa-brands fa-facebook-f"></i></a>
-                            <a href="https://www.instagram.com/viana_taxi_araujo/" target="_blank" aria-label="Instagram {{t:newTab}}"><i class="fa-brands fa-instagram"></i></a>
-                            <a href="https://wa.me/351926045402" target="_blank" aria-label="WhatsApp {{t:newTab}}"><i class="fa-brands fa-whatsapp"></i></a>
-                            <a href="https://m.me/374710182725545" target="_blank" aria-label="Messenger {{t:newTab}}"><i class="fa-brands fa-facebook-messenger"></i></a>
+                            <a href="https://www.facebook.com/vianataxiaraujo" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                            <a href="https://www.instagram.com/viana_taxi_araujo/" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                            <a href="https://wa.me/351926045402" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+                            <a href="https://m.me/374710182725545" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
             </div>
         </footer>
         <div class="footer-bottom">
-            <p>{{t:footer.madeWith}} <i class="fa fa-heart-o"></i> {{t:footer.by}} Rodrigo Araujo</p>
+            <p>{{t:footer.madeWith}} <i class="fa fa-heart-o" aria-hidden="true"></i> {{t:footer.by}} Rodrigo Araujo</p>
         </div>
 
-        <!--JavaScript for Toggle Menu-->
+        <!--Fixed navbar: solid background after scrolling-->
         <script>
-            var navLinks = document.getElementById("navLinks");
+            (function () {
+                var header = document.querySelector('.site-header');
+                function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 10); }
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+            })();
+        </script>
 
-            function showMenu(){
-                navLinks.style.right = "0";
-            }
-            function hideMenu(){
-                navLinks.style.right = "-200px";
-            }
+        <!--Language dropdown (disclosure)-->
+        <script>
+            (function () {
+                var sw = document.querySelector('.lang-switch');
+                if (!sw) return;
+                var btn = sw.querySelector('.lang-toggle');
+
+                function setOpen(open, returnFocus) {
+                    sw.classList.toggle('is-open', open);
+                    btn.setAttribute('aria-expanded', String(open));
+                    if (open) {
+                        var current = sw.querySelector('.lang-menu [aria-current]') || sw.querySelector('.lang-menu a');
+                        current.focus();
+                    } else if (returnFocus) {
+                        btn.focus();
+                    }
+                }
+
+                btn.addEventListener('click', function () { setOpen(!sw.classList.contains('is-open')); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && sw.classList.contains('is-open')) setOpen(false, true);
+                });
+                document.addEventListener('click', function (e) {
+                    if (sw.classList.contains('is-open') && !sw.contains(e.target)) setOpen(false);
+                });
+                sw.addEventListener('focusout', function (e) {
+                    if (sw.classList.contains('is-open') && e.relatedTarget && !sw.contains(e.relatedTarget)) setOpen(false);
+                });
+            })();
+        </script>
+
+        <!--JavaScript for Toggle Menu (mobile)-->
+        <script>
+            (function () {
+                var panel = document.getElementById('navLinks');
+                var toggle = document.querySelector('.menu-toggle');
+                var closeBtn = document.querySelector('.menu-close');
+
+                function setOpen(open, returnFocus) {
+                    panel.classList.toggle('is-open', open);
+                    toggle.setAttribute('aria-expanded', String(open));
+                    if (open) closeBtn.focus();
+                    else if (returnFocus) toggle.focus();
+                }
+
+                toggle.addEventListener('click', function () { setOpen(true); });
+                closeBtn.addEventListener('click', function () { setOpen(false, true); });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false, true);
+                });
+                panel.addEventListener('click', function (e) {
+                    if (e.target.closest('a')) setOpen(false);
+                });
+            })();
         </script>
