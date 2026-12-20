@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "description": "Táxi Araújo: your taxi driver in Viana do Castelo, Portugal, 24 hours a day. Call +351 926 045 402."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "HOME",
+    "about": "ABOUT US",
+    "services": "SERVICES",
+    "photos": "PHOTOS",
+    "contact": "CONTACT",
+    "language": "Language"
+  },
+  "phone": {
+    "display": "+351 926 045 402",
+    "note": "Call to a Portuguese mobile number"
+  },
+  "backTop": "Back to top",
+  "newTab": "(opens in a new tab)",
+  "footer": {
+    "company": "Company",
+    "about": "About us",
+    "services": "Services",
+    "photos": "Photos",
+    "contact": "Contact",
+    "follow": "Follow us",
+    "madeWith": "Made with",
+    "by": "by"
+  },
+  "home": {
+    "title": "Táxi Araújo · 24-hour taxi in Viana do Castelo",
+    "tagline": "YOUR TAXI DRIVER, 24 HOURS A DAY!",
+    "sendMessage": "SEND US A MESSAGE",
+    "aboutTitle": "Táxi Araújo in Viana do Castelo",
+    "about1": "We are a young company, but with almost 20 years of experience in this field.",
+    "about2": "We put everything we have learned in these almost 20 years at our customers’ service.",
+    "about3": "We are committed to a fast, efficient service at competitive prices, so that every customer is fully satisfied.",
+    "aboutImgAlt": "Táxi Araújo taxi in front of Viana do Castelo railway station",
+    "drivers": "Drivers",
+    "electricCars": "Electric Cars Available",
+    "vans": "7-Seat Vans Available",
+    "available": "Available",
+    "customers": "Happy Customers"
+  },
+  "services": {
+    "title": "Services · Táxi Araújo",
+    "heading": "Services",
+    "ours": "Our Services",
+    "santiagoTitle": "Camino de Santiago",
+    "santiagoText": "Walking the Camino to Santiago de Compostela?<br>Contact us and get a 10% discount.",
+    "schoolTitle": "School Transport",
+    "schoolText": "Licensed drivers who take children to and from school safely.",
+    "toursTitle": "Sightseeing Tours",
+    "toursText": "Comfortable transport designed for tourists and their luggage.",
+    "businessTitle": "Business Transport",
+    "businessText": "Professional transport for board members, managers, directors or anyone else linked to your company.",
+    "eventsTitle": "Ceremonies (Weddings and Parties)",
+    "eventsText": "This service is available for any kind of ceremony.",
+    "courierTitle": "Courier Services",
+    "courierText": "Transport of items, suitcases and backpacks."
+  },
+  "album": {
+    "title": "Photos · Táxi Araújo",
+    "heading": "Photo Album",
+    "faroAlt": "Táxi Araújo taxi on a seafront square in Faro",
+    "aveiroAlt": "Táxi Araújo taxi by the striped houses of Costa Nova, Aveiro",
+    "reguaAlt": "Three Táxi Araújo taxis parked at a wine estate in Régua"
+  },
+  "contact": {
+    "title": "Contact · Táxi Araújo",
+    "heading": "Contact us",
+    "available": "Available 24 hours a day",
+    "name": "Full name",
+    "namePh": "Enter your name",
+    "phone": "Phone",
+    "phonePh": "+351 912 345 678",
+    "email": "Email",
+    "emailPh": "Enter your email",
+    "message": "Your message",
+    "messagePh": "Enter your message",
+    "submit": "Send"
+  },
+  "form": {
+    "nameRequired": "Please fill in your name.",
+    "nameFull": "Please write your full name.",
+    "phoneRequired": "Please fill in your phone number.",
+    "phoneLength": "The phone number must have 10 digits.",
+    "phoneDigits": "Use numbers only.",
+    "emailRequired": "Please fill in your email.",
+    "emailInvalid": "Enter a valid email.",
+    "messageMore": "{n} more characters required.",
+    "fixErrors": "Please fix the errors to send."
+  }
+}

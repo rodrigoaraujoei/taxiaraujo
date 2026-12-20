@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "description": "Táxi Araújo: il tuo tassista a Viana do Castelo, in Portogallo, 24 ore su 24. Chiama il +351 926 045 402."
+  },
+  "nav": {
+    "label": "Navigazione principale",
+    "home": "HOME",
+    "about": "CHI SIAMO",
+    "services": "SERVIZI",
+    "photos": "FOTO",
+    "contact": "CONTATTI",
+    "language": "Lingua"
+  },
+  "phone": {
+    "display": "+351 926 045 402",
+    "note": "Chiamata verso un numero mobile portoghese"
+  },
+  "backTop": "Torna su",
+  "newTab": "(si apre in una nuova scheda)",
+  "footer": {
+    "company": "Azienda",
+    "about": "Chi siamo",
+    "services": "Servizi",
+    "photos": "Foto",
+    "contact": "Contatti",
+    "follow": "Seguici",
+    "madeWith": "Fatto con",
+    "by": "da"
+  },
+  "home": {
+    "title": "Táxi Araújo · Taxi 24 ore su 24 a Viana do Castelo",
+    "tagline": "IL TUO TASSISTA, 24 ORE SU 24!",
+    "sendMessage": "INVIACI UN MESSAGGIO",
+    "aboutTitle": "Táxi Araújo a Viana do Castelo",
+    "about1": "Siamo un’azienda giovane, ma con quasi 20 anni di esperienza nel settore.",
+    "about2": "Mettiamo al servizio dei clienti tutta l’esperienza acquisita in quasi 20 anni.",
+    "about3": "Ci impegniamo a offrire un servizio rapido, efficiente e a prezzi competitivi, per garantire la piena soddisfazione di tutti i nostri clienti.",
+    "aboutImgAlt": "Taxi Táxi Araújo davanti alla stazione ferroviaria di Viana do Castelo",
+    "drivers": "Autisti",
+    "electricCars": "Auto elettriche disponibili",
+    "vans": "Monovolume 7 posti disponibili",
+    "available": "Disponibili",
+    "customers": "Clienti soddisfatti"
+  },
+  "services": {
+    "title": "Servizi · Táxi Araújo",
+    "heading": "Servizi",
+    "ours": "I nostri servizi",
+    "santiagoTitle": "Cammino di Santiago",
+    "santiagoText": "Sei un pellegrino diretto a Santiago de Compostela?<br>Contattaci e ottieni il 10% di sconto.",
+    "schoolTitle": "Trasporto scolastico",
+    "schoolText": "Autisti abilitati per trasportare i bambini in tutta sicurezza.",
+    "toursTitle": "Tour turistici",
+    "toursText": "Un trasporto comodo, pensato per i turisti e i loro bagagli.",
+    "businessTitle": "Trasporto aziendale",
+    "businessText": "Servizio professionale per amministratori, manager, direttori o chiunque sia legato all’azienda.",
+    "eventsTitle": "Cerimonie (matrimoni e feste)",
+    "eventsText": "Questo servizio è pensato per qualsiasi tipo di cerimonia.",
+    "courierTitle": "Servizi di corriere",
+    "courierText": "Trasporto di oggetti, valigie e zaini."
+  },
+  "album": {
+    "title": "Foto · Táxi Araújo",
+    "heading": "Album fotografico",
+    "faroAlt": "Taxi Táxi Araújo in una piazza sul mare, a Faro",
+    "aveiroAlt": "Taxi Táxi Araújo davanti alle case a strisce di Costa Nova, ad Aveiro",
+    "reguaAlt": "Tre taxi Táxi Araújo parcheggiati in una tenuta vinicola, a Régua"
+  },
+  "contact": {
+    "title": "Contatti · Táxi Araújo",
+    "heading": "Contattaci",
+    "available": "Disponibili 24 ore su 24",
+    "name": "Nome e cognome",
+    "namePh": "Inserisci il tuo nome",
+    "phone": "Telefono",
+    "phonePh": "+351 912 345 678",
+    "email": "Email",
+    "emailPh": "Inserisci la tua email",
+    "message": "Il tuo messaggio",
+    "messagePh": "Inserisci il tuo messaggio",
+    "submit": "Invia"
+  },
+  "form": {
+    "nameRequired": "Inserisci il tuo nome.",
+    "nameFull": "Inserisci nome e cognome.",
+    "phoneRequired": "Inserisci il tuo numero di telefono.",
+    "phoneLength": "Il numero deve avere 10 cifre.",
+    "phoneDigits": "Usa solo numeri.",
+    "emailRequired": "Inserisci la tua email.",
+    "emailInvalid": "Inserisci un’email valida.",
+    "messageMore": "Mancano ancora {n} caratteri.",
+    "fixErrors": "Correggi gli errori per inviare."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "taxiaraujo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "jquery.counterup.min.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build-i18n.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rodrigoaraujoei/taxiaraujo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rodrigoaraujoei/taxiaraujo/issues"
+  },
+  "homepage": "https://github.com/rodrigoaraujoei/taxiaraujo#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright": "^1.66.1"
+  }
+}
