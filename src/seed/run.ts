@@ -1,0 +1,115 @@
+/**
+ * Fills the database with the initial content. Safe to run more than once: services are
+ * matched by their Portuguese slug and updated, never duplicated.
+ *
+ *   npm run seed
+ *
+ * It does not create users (the first account is made in /admin) and never adds photos,
+ * prices or testimonials: those must be real and are added by hand in the admin.
+ */
+import { getPayload } from 'payload'
+
+import config from '../payload.config'
+import { seedServicos } from './servicos'
+
+const locales = ['pt', 'en', 'fr', 'it'] as const
+
+const richText = (paragraphs: string[]) => ({
+  root: {
+    type: 'root',
+    format: '' as const,
+    indent: 0,
+    version: 1,
+    direction: 'ltr' as const,
+    children: paragraphs.map((text) => ({
+      type: 'paragraph',
+      format: '' as const,
+      indent: 0,
+      version: 1,
+      direction: 'ltr' as const,
+      textFormat: 0,
+      textStyle: '',
+      children: [
+        { type: 'text', text, format: 0, detail: 0, mode: 'normal', style: '', version: 1 },
+      ],
+    })),
+  },
+})
+
+const payload = await getPayload({ config })
+
+for (const s of seedServicos) {
+  const localized = (locale: (typeof locales)[number]) => ({
+    titulo: s.titulo[locale],
+    slug: s.slug[locale],
+    resumo: s.resumo[locale],
+    texto: richText(s.texto[locale]),
+    mensagemWhatsapp: s.mensagemWhatsapp[locale],
+  })
+
+  const existing = await payload.find({
+    collection: 'servicos',
+    where: { slug: { equals: s.slug.pt } },
+    locale: 'pt',
+    limit: 1,
+  })
+
+  const shared = { icone: s.icone, ordem: s.ordem, destaque: s.destaque }
+  const id =
+    existing.docs[0]?.id ??
+    (
+      await payload.create({
+        collection: 'servicos',
+        locale: 'pt',
+        data: { ...shared, ...localized('pt') },
+      })
+    ).id
+
+  for (const locale of locales) {
+    await payload.update({
+      collection: 'servicos',
+      id,
+      locale,
+      data: locale === 'pt' ? { ...shared, ...localized(locale) } : localized(locale),
+    })
+  }
+  payload.logger.info(`Serviço: ${s.titulo.pt}`)
+}
+
+await payload.updateGlobal({
+  slug: 'definicoes',
+  locale: 'pt',
+  data: {
+    telefone: '926 045 402',
+    telefoneInternacional: '+351926045402',
+    whatsapp: '351926045402',
+    email: 'booking@taxiaraujo.com',
+    morada: 'Viana do Castelo, Portugal',
+    linguasFaladas: ['pt', 'en', 'fr', 'it'],
+    redes: {
+      facebook: 'https://www.facebook.com/vianataxiaraujo',
+      instagram: 'https://www.instagram.com/viana_taxi_araujo/',
+    },
+  },
+})
+for (const [locale, morada] of [
+  ['en', 'Viana do Castelo, Portugal'],
+  ['fr', 'Viana do Castelo, Portugal'],
+  ['it', 'Viana do Castelo, Portogallo'],
+] as const) {
+  await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada } })
+}
+payload.logger.info('Definições de contacto')
+
+// Owner's figures (2026-12-21): two electric cars, a Kia EV3 and a Kia e-Niro.
+await payload.updateGlobal({
+  slug: 'frota',
+  data: {
+    veiculosEletricos: 2,
+    veiculos: [{ modelo: 'Kia EV3' }, { modelo: 'Kia e-Niro' }],
+  },
+})
+payload.logger.info('Frota')
+
+payload.logger.info('Dados iniciais carregados.')
+process.exit(0)

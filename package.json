@@ -18,7 +18,9 @@
     "brand:sync": "node scripts/sync-brand.mjs",
     "predev": "node scripts/sync-brand.mjs",
     "prebuild": "node scripts/sync-brand.mjs",
-    "a11y": "node .claude/skills/acessibilidade-web-taxi/scripts/a11y-check.mjs"
+    "a11y": "node .claude/skills/acessibilidade-web-taxi/scripts/a11y-check.mjs",
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
+    "test:access": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/test-access.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",
@@ -32,6 +34,7 @@
     "next": "16.4.6",
     "next-intl": "4.17.4",
     "payload": "3.97.0",
+    "payload-totp": "^3.0.7",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "sharp": "0.35.4"

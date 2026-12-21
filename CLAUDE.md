@@ -76,7 +76,7 @@
 - In Match mode, never add or "improve".
 
 ## 8b. Táxi Araújo rules (from the owner)
-- Never publish the street address (it is a private home). Only "Centro, Viana do Castelo" + a map link to the city.
+- Never publish the street address (it is a private home). Only "Viana do Castelo, Portugal" (IT: "Viana do Castelo, Portogallo") + a map link to the city.
 - Environmental claims: only "100% elétrico" and real numbers from the CMS with a source. Never generic "verde", "eco", "amigo do ambiente" or "sustentável" (EU Directive 2024/825).
 - Never generate or edit fleet/service photos with AI. Exception agreed by the owner: the current hero photo (`legacy/homepage.jpeg`) until a real one replaces it.
 - Testimonials only if real and with the "authorised to publish" box ticked. No invented counters or stats.

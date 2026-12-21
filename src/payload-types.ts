@@ -67,7 +67,13 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    servicos: Servico;
+    fotos: Foto;
+    testemunhos: Testemunho;
+    tarifas: Tarifa;
+    'pedidos-contacto': PedidosContacto;
     users: User;
+    'totp-attempts': TotpAttempt;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -75,7 +81,13 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    servicos: ServicosSelect<false> | ServicosSelect<true>;
+    fotos: FotosSelect<false> | FotosSelect<true>;
+    testemunhos: TestemunhosSelect<false> | TestemunhosSelect<true>;
+    tarifas: TarifasSelect<false> | TarifasSelect<true>;
+    'pedidos-contacto': PedidosContactoSelect<false> | PedidosContactoSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'totp-attempts': TotpAttemptsSelect<false> | TotpAttemptsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -86,8 +98,14 @@ export interface Config {
   };
   fallbackLocale:
     ('false' | 'none' | 'null') | false | null | ('pt' | 'en' | 'fr' | 'it') | ('pt' | 'en' | 'fr' | 'it')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    definicoes: Definicoe;
+    frota: Frota;
+  };
+  globalsSelect: {
+    definicoes: DefinicoesSelect<false> | DefinicoesSelect<true>;
+    frota: FrotaSelect<false> | FrotaSelect<true>;
+  };
   locale: 'pt' | 'en' | 'fr' | 'it';
   widgets: {
     collections: CollectionsWidget;
@@ -117,12 +135,231 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Os serviços que aparecem no site. Escreva primeiro em Português; depois mude a língua no topo da página para traduzir.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "servicos".
+ */
+export interface Servico {
+  id: number;
+  /**
+   * Ex.: "Caminho de Santiago: transporte de mochilas e malas".
+   */
+  titulo: string;
+  /**
+   * Parte final do endereço, ex.: caminho-de-santiago. Se ficar vazio, é criado a partir do título. Evite mudar depois de publicado.
+   */
+  slug?: string | null;
+  /**
+   * Uma ou duas frases para o cartão do serviço na página inicial (máx. 220).
+   */
+  resumo: string;
+  /**
+   * Aparece na página do serviço.
+   */
+  texto?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  icone: 'mochila' | 'encomenda' | 'aviao' | 'coracao' | 'mapa' | 'escola' | 'pasta' | 'tomada' | 'carro';
+  /**
+   * Escolha uma foto já carregada em "Fotos" (ou carregue uma nova). Sem foto, o site mostra "Foto a substituir".
+   */
+  fotoPrincipal?: (number | null) | Foto;
+  /**
+   * Número mais baixo aparece primeiro (1, 2, 3…).
+   */
+  ordem: number;
+  /**
+   * Mostra este serviço em maior destaque.
+   */
+  destaque?: boolean | null;
+  /**
+   * Texto que já aparece escrito quando o cliente carrega em "WhatsApp" na página deste serviço. Traduza para cada língua.
+   */
+  mensagemWhatsapp?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Fotos reais da frota e dos serviços. Nunca use fotos geradas ou alteradas com inteligência artificial, nem fotos que mostrem a casa ou o número da porta.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fotos".
+ */
+export interface Foto {
+  id: number;
+  /**
+   * Descreva o que se vê, numa frase. Ex.: "Kia EV3 branco da Táxi Araújo junto ao rio Lima". Obrigatório em Português; recomendado nas outras línguas.
+   */
+  alt?: string | null;
+  /**
+   * Texto curto que aparece por baixo da foto na galeria.
+   */
+  legenda?: string | null;
+  /**
+   * A foto aparece na galeria deste serviço e no filtro da página Fotos.
+   */
+  servico?: (number | null) | Servico;
+  destaque?: boolean | null;
+  data?: string | null;
+  credito?: string | null;
+  fotoReal: boolean;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    miniatura?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    cartao?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    grande?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    grandeAvif?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * Só opiniões reais de clientes, com autorização para publicar. Nunca invente nem altere o sentido do texto.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testemunhos".
+ */
+export interface Testemunho {
+  id: number;
+  /**
+   * Como o cliente aceitou ser identificado, ex.: "Marie, Lyon".
+   */
+  nome: string;
+  /**
+   * Copie o texto tal como o cliente o escreveu, na língua original.
+   */
+  texto: string;
+  lingua: 'pt' | 'en' | 'fr' | 'it' | 'outra';
+  data: string;
+  /**
+   * Ex.: Google, email, WhatsApp.
+   */
+  origem?: string | null;
+  autorizado: boolean;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Opcional. Preços "a partir de" para trajetos comuns. Se não houver nenhuma, a tabela não aparece no site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tarifas".
+ */
+export interface Tarifa {
+  id: number;
+  servico: number | Servico;
+  /**
+   * Ex.: Viana do Castelo.
+   */
+  origem: string;
+  /**
+   * Ex.: Aeroporto do Porto.
+   */
+  destino: string;
+  /**
+   * Só o número, ex.: 45. O site escreve "a partir de 45 €".
+   */
+  precoAPartirDe: number;
+  /**
+   * Ex.: "Preço para até 4 pessoas. Noite e fins de semana: consulte."
+   */
+  notas?: string | null;
+  ordem?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Pedidos enviados pelo formulário do site. Responda ao cliente e mude o "Estado". Os dados do cliente não se editam.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos-contacto".
+ */
+export interface PedidosContacto {
+  id: number;
+  estado: 'novo' | 'respondido' | 'fechado';
+  nome: string;
+  telefone?: string | null;
+  email?: string | null;
+  servico?: (number | null) | Servico;
+  dataPretendida?: string | null;
+  horaPretendida?: string | null;
+  origem?: string | null;
+  destino?: string | null;
+  passageiros?: number | null;
+  cadeiraRodas?: boolean | null;
+  mensagem?: string | null;
+  /**
+   * Responda nesta língua.
+   */
+  lingua?: ('pt' | 'en' | 'fr' | 'it') | null;
+  consentimento?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Contas de quem entra neste painel. Só o Admin vê e gere esta lista.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
   name: string;
+  /**
+   * A Editora gere fotos, serviços, textos, tarifas, testemunhos e pedidos.
+   */
+  role?: ('admin' | 'editora') | null;
+  totpSecret?: string | null;
+  hasTotp?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -142,6 +379,15 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "totp-attempts".
+ */
+export interface TotpAttempt {
+  id: string;
+  attempts: number;
+  lockUntil?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -166,10 +412,31 @@ export interface PayloadKv {
  */
 export interface PayloadLockedDocument {
   id: number;
-  document?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
+  document?:
+    | ({
+        relationTo: 'servicos';
+        value: number | Servico;
+      } | null)
+    | ({
+        relationTo: 'fotos';
+        value: number | Foto;
+      } | null)
+    | ({
+        relationTo: 'testemunhos';
+        value: number | Testemunho;
+      } | null)
+    | ({
+        relationTo: 'tarifas';
+        value: number | Tarifa;
+      } | null)
+    | ({
+        relationTo: 'pedidos-contacto';
+        value: number | PedidosContacto;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
+      } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
@@ -214,10 +481,148 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "servicos_select".
+ */
+export interface ServicosSelect<T extends boolean = true> {
+  titulo?: T;
+  slug?: T;
+  resumo?: T;
+  texto?: T;
+  icone?: T;
+  fotoPrincipal?: T;
+  ordem?: T;
+  destaque?: T;
+  mensagemWhatsapp?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fotos_select".
+ */
+export interface FotosSelect<T extends boolean = true> {
+  alt?: T;
+  legenda?: T;
+  servico?: T;
+  destaque?: T;
+  data?: T;
+  credito?: T;
+  fotoReal?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        miniatura?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        cartao?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        grande?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        grandeAvif?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testemunhos_select".
+ */
+export interface TestemunhosSelect<T extends boolean = true> {
+  nome?: T;
+  texto?: T;
+  lingua?: T;
+  data?: T;
+  origem?: T;
+  autorizado?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tarifas_select".
+ */
+export interface TarifasSelect<T extends boolean = true> {
+  servico?: T;
+  origem?: T;
+  destino?: T;
+  precoAPartirDe?: T;
+  notas?: T;
+  ordem?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pedidos-contacto_select".
+ */
+export interface PedidosContactoSelect<T extends boolean = true> {
+  estado?: T;
+  nome?: T;
+  telefone?: T;
+  email?: T;
+  servico?: T;
+  dataPretendida?: T;
+  horaPretendida?: T;
+  origem?: T;
+  destino?: T;
+  passageiros?: T;
+  cadeiraRodas?: T;
+  mensagem?: T;
+  lingua?: T;
+  consentimento?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
+  totpSecret?: T;
+  hasTotp?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -235,6 +640,15 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "totp-attempts_select".
+ */
+export interface TotpAttemptsSelect<T extends boolean = true> {
+  id?: T;
+  attempts?: T;
+  lockUntil?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -275,6 +689,128 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Telefone, WhatsApp, email, horário e redes sociais usados em todo o site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "definicoes".
+ */
+export interface Definicoe {
+  id: number;
+  telefone: string;
+  /**
+   * Formato +351926045402 (sem espaços). Usado nos botões "Ligar".
+   */
+  telefoneInternacional: string;
+  /**
+   * Só números, com o 351 à frente, ex.: 351926045402.
+   */
+  whatsapp: string;
+  email: string;
+  /**
+   * Ex.: "Todos os dias, 24 horas". Deixe vazio se não quiser mostrar.
+   */
+  horario?: string | null;
+  /**
+   * Só a cidade. Nunca escreva a rua nem o número da porta (é uma casa particular).
+   */
+  morada: string;
+  linguasFaladas?: ('pt' | 'en' | 'fr' | 'it' | 'es')[] | null;
+  redes?: {
+    facebook?: string | null;
+    instagram?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Números reais da frota. Cada número precisa de fonte e data. Não escreva "verde", "eco" nem "sustentável". Se estiver tudo vazio, a secção não aparece no site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "frota".
+ */
+export interface Frota {
+  id: number;
+  /**
+   * Quantos carros elétricos a empresa tem hoje.
+   */
+  veiculosEletricos?: number | null;
+  /**
+   * Ex.: Kia EV3, 4 lugares. Sem matrículas.
+   */
+  veiculos?:
+    | {
+        modelo: string;
+        lugares?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Ex.: "km percorridos em 2026: 85 000", fonte "contadores dos carros", data 31/12/2026.
+   */
+  numeros?:
+    | {
+        rotulo: string;
+        valor: string;
+        /**
+         * De onde vem o número.
+         */
+        fonte: string;
+        dataFonte: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "definicoes_select".
+ */
+export interface DefinicoesSelect<T extends boolean = true> {
+  telefone?: T;
+  telefoneInternacional?: T;
+  whatsapp?: T;
+  email?: T;
+  horario?: T;
+  morada?: T;
+  linguasFaladas?: T;
+  redes?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "frota_select".
+ */
+export interface FrotaSelect<T extends boolean = true> {
+  veiculosEletricos?: T;
+  veiculos?:
+    | T
+    | {
+        modelo?: T;
+        lugares?: T;
+        id?: T;
+      };
+  numeros?:
+    | T
+    | {
+        rotulo?: T;
+        valor?: T;
+        fonte?: T;
+        dataFonte?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

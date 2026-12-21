@@ -9,7 +9,7 @@ export const site = {
   whatsappNumber: '351926045402',
   email: 'booking@taxiaraujo.com',
   // Owner's decision: the street is never published (it is a private home).
-  // The site only says "centre of Viana do Castelo" and links to the city on the map.
+  // The site only says "Viana do Castelo, Portugal" and links to the city on the map.
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Viana+do+Castelo',
   facebook: 'https://www.facebook.com/vianataxiaraujo',
   instagram: 'https://www.instagram.com/viana_taxi_araujo/',

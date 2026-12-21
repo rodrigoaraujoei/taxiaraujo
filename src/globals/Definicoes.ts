@@ -1,0 +1,100 @@
+import type { GlobalConfig } from 'payload'
+
+import { publicRead } from '../access/roles'
+import { revalidateSite } from '../lib/revalidate'
+
+export const Definicoes: GlobalConfig = {
+  slug: 'definicoes',
+  label: 'Contactos e definições',
+  admin: {
+    group: 'Configuração',
+    description: 'Telefone, WhatsApp, email, horário e redes sociais usados em todo o site.',
+  },
+  access: { read: publicRead },
+  custom: { totp: { disableAccessWrapper: { read: true } } },
+  hooks: { afterChange: [() => revalidateSite()] },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'telefone',
+          type: 'text',
+          label: 'Telefone (como aparece)',
+          required: true,
+          defaultValue: '926 045 402',
+        },
+        {
+          name: 'telefoneInternacional',
+          type: 'text',
+          label: 'Telefone internacional',
+          required: true,
+          defaultValue: '+351926045402',
+          validate: (value: string | null | undefined) =>
+            /^\+\d{9,15}$/.test(value ?? '') ||
+            'Use o formato +351 seguido do número, sem espaços.',
+          admin: { description: 'Formato +351926045402 (sem espaços). Usado nos botões "Ligar".' },
+        },
+      ],
+    },
+    {
+      name: 'whatsapp',
+      type: 'text',
+      label: 'Número de WhatsApp',
+      required: true,
+      defaultValue: '351926045402',
+      validate: (value: string | null | undefined) =>
+        /^\d{9,15}$/.test(value ?? '') || 'Só números, com o código do país, sem + nem espaços.',
+      admin: { description: 'Só números, com o 351 à frente, ex.: 351926045402.' },
+    },
+    {
+      name: 'email',
+      type: 'email',
+      label: 'Email',
+      required: true,
+      defaultValue: 'booking@taxiaraujo.com',
+    },
+    {
+      name: 'horario',
+      type: 'text',
+      label: 'Horário',
+      localized: true,
+      admin: { description: 'Ex.: "Todos os dias, 24 horas". Deixe vazio se não quiser mostrar.' },
+    },
+    {
+      name: 'morada',
+      type: 'text',
+      label: 'Localização',
+      localized: true,
+      required: true,
+      defaultValue: 'Viana do Castelo, Portugal',
+      admin: {
+        description:
+          'Só a cidade. Nunca escreva a rua nem o número da porta (é uma casa particular).',
+      },
+    },
+    {
+      name: 'linguasFaladas',
+      type: 'select',
+      label: 'Línguas em que atendemos',
+      hasMany: true,
+      defaultValue: ['pt', 'en', 'fr', 'it'],
+      options: [
+        { label: 'Português', value: 'pt' },
+        { label: 'English', value: 'en' },
+        { label: 'Français', value: 'fr' },
+        { label: 'Italiano', value: 'it' },
+        { label: 'Español', value: 'es' },
+      ],
+    },
+    {
+      name: 'redes',
+      type: 'group',
+      label: 'Redes sociais',
+      fields: [
+        { name: 'facebook', type: 'text', label: 'Facebook (endereço completo)' },
+        { name: 'instagram', type: 'text', label: 'Instagram (endereço completo)' },
+      ],
+    },
+  ],
+}
