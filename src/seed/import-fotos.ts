@@ -3,7 +3,11 @@
  * with descriptions in the six languages. Safe to run more than once: a file already imported
  * (same original name) is skipped.
  *
- *   FOTOS_DIR="C:/path/to/photos" npx payload run src/seed/import-fotos.ts
+ *   node scripts/esconder-matriculas.mjs "C:/path/to/photos" fotos-para-importar
+ *   FOTOS_DIR=fotos-para-importar npx payload run src/seed/import-fotos.ts
+ *
+ * Always import the output of esconder-matriculas.mjs (number plates pixelated), never the
+ * original folder.
  *
  * Choices agreed with the owner (2026-12-21): photos of the previous (non-electric) fleet only
  * appear in the tourist-trips gallery, captioned as the previous fleet; photos of the family
@@ -295,6 +299,10 @@ const entries: Entry[] = [
   },
 ]
 
+/** "marine.webp" or "marine-1.webp" (a replaced file) both come from marine.jpg. */
+const sameBase = (filename: string | null | undefined, base: string) =>
+  Boolean(filename) && new RegExp(`^${base}(-\\d+)?$`).test(path.parse(filename!).name)
+
 const dir = process.env.FOTOS_DIR
 if (!dir) throw new Error('Set FOTOS_DIR to the folder with the photos.')
 
@@ -323,7 +331,7 @@ for (const e of entries) {
     where: { filename: { like: `${base}` } },
     limit: 50,
   })
-  if (existing.docs.some((d) => d.filename && path.parse(d.filename).name === base)) {
+  if (existing.docs.some((d) => sameBase(d.filename, base))) {
     payload.logger.info(`Already imported: ${e.file}`)
     continue
   }
@@ -363,7 +371,7 @@ if (!turismo.fotoPrincipal) {
     where: { filename: { like: 'aveiro' } },
     limit: 5,
   })
-  const foto = capa.docs.find((d) => d.filename && path.parse(d.filename).name === 'aveiro')
+  const foto = capa.docs.find((d) => sameBase(d.filename, 'aveiro'))
   if (foto) {
     await payload.update({
       collection: 'servicos',
@@ -379,7 +387,7 @@ if (!turismo.fotoPrincipal) {
 const definicoes = await payload.findGlobal({ slug: 'definicoes', depth: 0 })
 if (!definicoes.sobreNos?.foto) {
   const res = await payload.find({ collection: 'fotos', where: { filename: { like: '3' } } })
-  const foto = res.docs.find((d) => d.filename && path.parse(d.filename).name === '3')
+  const foto = res.docs.find((d) => sameBase(d.filename, '3'))
   if (foto) {
     await payload.updateGlobal({
       slug: 'definicoes',
