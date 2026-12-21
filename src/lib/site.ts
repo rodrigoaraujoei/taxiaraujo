@@ -8,12 +8,14 @@ export const site = {
   phoneE164: '+351926045402',
   whatsappNumber: '351926045402',
   email: 'booking@taxiaraujo.com',
-  // Only "centre of Viana do Castelo" is known; the street address is still [TODO].
+  // Owner's decision: the street is never published (it is a private home).
+  // The site only says "centre of Viana do Castelo" and links to the city on the map.
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Viana+do+Castelo',
   facebook: 'https://www.facebook.com/vianataxiaraujo',
   instagram: 'https://www.instagram.com/viana_taxi_araujo/',
   legalName: 'JOSÉ ALEXANDRE PEREIRA DE OLIVEIRA ARAÚJO, LDA',
   licenseNumber: '115874',
+  nif: '515308668',
 } as const
 
 export const telHref = `tel:${site.phoneE164}`

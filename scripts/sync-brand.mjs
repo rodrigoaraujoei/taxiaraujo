@@ -11,7 +11,7 @@ const to = join(root, 'public', 'brand')
 
 rmSync(to, { recursive: true, force: true })
 mkdirSync(to, { recursive: true })
-for (const dir of ['logos/svg', 'favicon', 'social']) {
+for (const dir of ['logos/svg', 'logos/elementos/svg', 'favicon', 'social']) {
   cpSync(join(from, dir), join(to, dir), { recursive: true })
 }
 console.log('brand: brand_assets -> public/brand')

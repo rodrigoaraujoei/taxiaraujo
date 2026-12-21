@@ -8,7 +8,8 @@ Todos os SVG têm o texto convertido em contornos: não dependem de fontes insta
 brand_assets/
 ├── logos/
 │   ├── svg/   logo-horizontal-*, logo-vertical-*, simbolo-*   (usar no site)
-│   └── png/   as mesmas versões em PNG transparente (redes, documentos)
+│   ├── png/   as mesmas versões em PNG transparente (redes, documentos)
+│   └── elementos/  peças soltas: simbolo, nome, assinatura, logo completo com assinatura (ver o README da pasta)
 ├── favicon/   favicon.svg (adapta-se ao modo escuro), favicon-16/32, apple-touch-icon, icon-192/512
 ├── social/    og-image.png (1200x630, partilhas), avatar-1080.png (perfil Instagram/Facebook)
 ├── fonts/     Outfit e Inter em woff2 (licença OFL incluída)
