@@ -12,8 +12,8 @@
  * Choices agreed with the owner (2026-12-21): photos of the previous (non-electric) fleet only
  * appear in the tourist-trips gallery, captioned as the previous fleet; photos of the family
  * home's surroundings, the old logo and a photo of the driver holding a phone are not imported.
- * The electric fleet and a few tourist photos are shown on the home page; the photo of the
- * three electric cars goes in "Sobre nós". All of this can be changed in the admin afterwards.
+ * A few tourist photos are shown on the home page; the electric Kia at Santa Luzia goes in
+ * "Sobre nós". All of this can be changed in the admin afterwards.
  */
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -40,13 +40,27 @@ type Entry = {
   alt: T
   turismo?: boolean
   frotaAnterior?: boolean
+  /** Caption of its own, instead of the "previous fleet" one. */
+  legenda?: T
   destaque?: boolean
+  /** Focal point in % (x, y): where crops stay centred. */
+  foco?: [number, number]
+}
+
+const FROTA_ANTERIOR_AO_FUNDO: T = {
+  pt: 'Ao fundo, viaturas da frota anterior',
+  en: 'Behind it, vehicles from the previous fleet',
+  fr: 'Derrière, des véhicules de l’ancienne flotte',
+  it: 'Dietro, veicoli della flotta precedente',
+  de: 'Dahinter Fahrzeuge der früheren Flotte',
+  es: 'Detrás, vehículos de la flota anterior',
 }
 
 const entries: Entry[] = [
   {
     file: 'sl.jpg',
-    destaque: true,
+    // The car is on the left: keep it whole in the portrait crop of "Sobre nós".
+    foco: [4, 50],
     alt: {
       pt: 'Táxi Kia e-Niro 100% elétrico da Táxi Araújo em frente ao Santuário de Santa Luzia, em Viana do Castelo',
       en: 'Táxi Araújo’s 100% electric Kia e-Niro taxi in front of the Santa Luzia Sanctuary, Viana do Castelo',
@@ -58,6 +72,8 @@ const entries: Entry[] = [
   },
   {
     file: '3.jpg',
+    // Only the Kia in front is electric; the VW and the car behind it are the previous fleet.
+    legenda: FROTA_ANTERIOR_AO_FUNDO,
     alt: {
       pt: 'Três táxis da Táxi Araújo estacionados lado a lado; à frente, um Kia e-Niro 100% elétrico',
       en: 'Three Táxi Araújo taxis parked side by side, with a 100% electric Kia e-Niro in front',
@@ -342,11 +358,12 @@ for (const e of entries) {
     filePath,
     data: {
       alt: e.alt.pt,
-      legenda: e.frotaAnterior ? FROTA_ANTERIOR.pt : undefined,
+      legenda: e.legenda?.pt ?? (e.frotaAnterior ? FROTA_ANTERIOR.pt : undefined),
       servico: e.turismo ? turismo.id : undefined,
       destaque: Boolean(e.destaque),
       credito: 'Alexandre Araújo',
       fotoReal: true,
+      ...(e.foco ? { focalX: e.foco[0], focalY: e.foco[1] } : {}),
     },
   })
   for (const locale of locales.filter((l) => l !== 'pt')) {
@@ -356,7 +373,7 @@ for (const e of entries) {
       locale,
       data: {
         alt: e.alt[locale],
-        legenda: e.frotaAnterior ? FROTA_ANTERIOR[locale] : undefined,
+        legenda: e.legenda?.[locale] ?? (e.frotaAnterior ? FROTA_ANTERIOR[locale] : undefined),
       },
     })
   }
@@ -382,18 +399,18 @@ if (!turismo.fotoPrincipal) {
   }
 }
 
-// "Sobre nós" gets the photo of the electric fleet if it has none yet (its text says the
-// whole fleet is now electric, so it must not show a previous-fleet car).
+// "Sobre nós" gets the electric Kia at Santa Luzia if it has none yet (its text says the fleet
+// is 100% electric, so it must not show a previous-fleet car).
 const definicoes = await payload.findGlobal({ slug: 'definicoes', depth: 0 })
 if (!definicoes.sobreNos?.foto) {
-  const res = await payload.find({ collection: 'fotos', where: { filename: { like: '3' } } })
-  const foto = res.docs.find((d) => sameBase(d.filename, '3'))
+  const res = await payload.find({ collection: 'fotos', where: { filename: { like: 'sl' } } })
+  const foto = res.docs.find((d) => sameBase(d.filename, 'sl'))
   if (foto) {
     await payload.updateGlobal({
       slug: 'definicoes',
       data: { sobreNos: { ...definicoes.sobreNos, foto: foto.id } },
     })
-    payload.logger.info('Photo of "Sobre nós": 3')
+    payload.logger.info('Photo of "Sobre nós": sl')
   }
 }
 

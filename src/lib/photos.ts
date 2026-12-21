@@ -1,5 +1,9 @@
 import type { Foto } from '@/payload-types'
 
+/** CSS object-position from the focal point chosen in the admin (centre by default). */
+export const focusOf = (foto: Pick<Foto, 'focalX' | 'focalY'>) =>
+  `${foto.focalX ?? 50}% ${foto.focalY ?? 50}%`
+
 /**
  * Payload returns absolute URLs when serverURL is set; next/image serves them as local files
  * (localPatterns in next.config), so only the path is kept.
@@ -16,6 +20,8 @@ export type PhotoItem = {
   legenda: string | null
   credito: string | null
   servico: number | null
+  /** Where to keep the crop centred (object-position). */
+  focus: string
   thumb: Size
   large: Size
 }
@@ -40,6 +46,7 @@ export function toPhotoItem(foto: Foto): PhotoItem | null {
     legenda: foto.legenda ?? null,
     credito: foto.credito ?? null,
     servico: typeof foto.servico === 'object' ? (foto.servico?.id ?? null) : (foto.servico ?? null),
+    focus: focusOf(foto),
     thumb,
     large,
   }

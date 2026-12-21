@@ -90,6 +90,8 @@ O site encolhe as fotos sozinho e apaga a localização GPS guardada nelas.
 - **Página inicial**: as fotos com **Mostrar na página inicial** marcado, numa fila que se desliza para o lado.
 - **Sobre nós**: em **Contactos e definições → Sobre nós → Foto**.
 
+Se uma foto aparecer cortada no sítio errado (por exemplo, sem a frente do carro), abra a foto e clique na parte mais importante da imagem: esse é o **ponto de foco**, e o site recorta à volta dele.
+
 Fotos com carros que já não são da frota (Dacia, Toyota): escreva na **Legenda** "Viatura da frota anterior", para ninguém pensar que ainda são da frota elétrica.
 
 ---

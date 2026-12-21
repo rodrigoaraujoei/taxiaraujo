@@ -92,6 +92,7 @@ export function PhotoGallery({
                 height={p.thumb.height}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                 loading="lazy"
+                style={{ objectPosition: p.focus }}
                 className="aspect-square w-full object-cover transition-transform duration-300 ease-spring group-hover:scale-[1.04]"
               />
             </button>

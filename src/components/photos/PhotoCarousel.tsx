@@ -97,6 +97,7 @@ export function PhotoCarousel({ photos }: { photos: PhotoItem[] }) {
                 height={p.thumb.height}
                 sizes="(min-width: 1024px) 31vw, (min-width: 640px) 45vw, 80vw"
                 loading="lazy"
+                style={{ objectPosition: p.focus }}
                 className="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-spring group-hover:scale-[1.04]"
               />
             </button>

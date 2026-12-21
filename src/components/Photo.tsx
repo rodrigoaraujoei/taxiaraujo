@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { localPath } from '@/lib/photos'
+import { focusOf, localPath } from '@/lib/photos'
 import type { Foto } from '@/payload-types'
 
 /** A photo from the CMS (WebP sizes made on upload; next/image adds AVIF). */
@@ -29,6 +29,7 @@ export function CmsPhoto({
       priority={priority}
       loading={priority ? undefined : 'lazy'}
       className={className}
+      style={{ objectPosition: focusOf(foto) }}
     />
   )
 }
