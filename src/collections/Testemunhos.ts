@@ -22,7 +22,7 @@ export const Testemunhos: CollectionConfig = {
     defaultColumns: ['nome', 'lingua', 'data', 'autorizado'],
     group: 'Conteúdo do site',
     description:
-      'Só opiniões reais de clientes, com autorização para publicar. Nunca invente nem altere o sentido do texto.',
+      'Só opiniões reais de clientes. Nunca invente nem altere o sentido do texto. Só aparecem no site os que têm a caixa de autorização marcada.',
   },
   access: { read: readTestemunhos },
   // readTestemunhos already checks the 2FA code itself.
@@ -37,7 +37,7 @@ export const Testemunhos: CollectionConfig = {
       type: 'text',
       label: 'Nome do cliente',
       required: true,
-      admin: { description: 'Como o cliente aceitou ser identificado, ex.: "Marie, Lyon".' },
+      admin: { description: 'O nome como aparece na opinião original.' },
     },
     {
       name: 'texto',
@@ -57,6 +57,8 @@ export const Testemunhos: CollectionConfig = {
         { label: 'English', value: 'en' },
         { label: 'Français', value: 'fr' },
         { label: 'Italiano', value: 'it' },
+        { label: 'Deutsch', value: 'de' },
+        { label: 'Español', value: 'es' },
         { label: 'Outra', value: 'outra' },
       ],
       admin: { position: 'sidebar' },
@@ -75,15 +77,28 @@ export const Testemunhos: CollectionConfig = {
       name: 'origem',
       type: 'text',
       label: 'Onde foi escrito (opcional)',
-      admin: { position: 'sidebar', description: 'Ex.: Google, email, WhatsApp.' },
+      admin: { position: 'sidebar', description: 'Ex.: Facebook, Google, email, WhatsApp.' },
     },
     {
       name: 'autorizado',
       type: 'checkbox',
       label: 'Tenho autorização do cliente para publicar',
-      required: true,
-      validate: (value: boolean | null | undefined) =>
-        value === true || 'Só pode guardar testemunhos com autorização do cliente.',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Sem esta caixa marcada, o testemunho fica guardado aqui mas NÃO aparece no site. Marque só depois de o cliente dizer que sim (guarde essa mensagem).',
+      },
+    },
+    {
+      name: 'nomePublico',
+      type: 'text',
+      label: 'Nome a mostrar no site (opcional)',
+      admin: {
+        position: 'sidebar',
+        description:
+          'Se o cliente preferir, ex.: "Sarah T." ou "Sarah, Reino Unido". Vazio = usa o nome acima.',
+      },
     },
   ],
 }

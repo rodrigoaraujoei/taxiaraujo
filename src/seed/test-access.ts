@@ -31,7 +31,11 @@ const refused = async (fn: () => Promise<unknown>) => {
 
 const stamp = randomBytes(4).toString('hex')
 const password = randomBytes(18).toString('base64url')
-const created = { users: [] as (number | string)[], pedidos: [] as (number | string)[] }
+const created = {
+  users: [] as (number | string)[],
+  pedidos: [] as (number | string)[],
+  testemunhos: [] as (number | string)[],
+}
 
 const makeUser = async (role: 'admin' | 'editora') => {
   const doc = await payload.create({
@@ -113,6 +117,24 @@ try {
       }),
     ),
   )
+
+  const testemunho = await payload.create({
+    collection: 'testemunhos',
+    data: {
+      nome: `Teste ${stamp}`,
+      texto: 'x',
+      lingua: 'pt',
+      data: '2026-01-01',
+      autorizado: false,
+    },
+  })
+  created.testemunhos.push(testemunho.id)
+  const publicTestemunhos = await payload.find({
+    collection: 'testemunhos',
+    overrideAccess: false,
+    where: { id: { equals: testemunho.id } },
+  })
+  check('não vê testemunhos sem autorização', publicTestemunhos.totalDocs === 0)
 
   console.log('\nEditora sem o código 2FA')
   check(
@@ -219,6 +241,14 @@ try {
     ),
   )
 
+  const editoraTestemunhos = await payload.find({
+    collection: 'testemunhos',
+    overrideAccess: false,
+    user: editora,
+    where: { id: { equals: testemunho.id } },
+  })
+  check('vê testemunhos por autorizar no painel', editoraTestemunhos.totalDocs === 1)
+
   console.log('\nAdmin com o código 2FA')
   const allUsers = await payload.find({ collection: 'users', overrideAccess: false, user: admin })
   check('vê todas as contas', allUsers.totalDocs >= 2)
@@ -244,6 +274,7 @@ try {
   created.pedidos = []
 } finally {
   for (const id of created.pedidos) await payload.delete({ collection: 'pedidos-contacto', id })
+  for (const id of created.testemunhos) await payload.delete({ collection: 'testemunhos', id })
   for (const id of created.users) await payload.delete({ collection: 'users', id })
 }
 

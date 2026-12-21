@@ -108,14 +108,27 @@ Não mude o **Endereço da página (slug)** de um serviço já publicado: os lin
 
 ## 7. Testemunhos de clientes
 
-1. Abra **Testemunhos** e carregue em **Criar novo**.
-2. Escreva o **Nome** como o cliente aceitou ser identificado (ex.: _"Marie, Lyon"_).
-3. Copie o **Testemunho** tal como o cliente o escreveu, na língua original. Não corrija o sentido.
-4. Escolha a **Língua** e a **Data**.
-5. Marque **"Tenho autorização do cliente para publicar"**. Sem esta caixa marcada, não é possível guardar.
-6. Carregue em **Guardar**.
+Já estão guardadas no painel **8 opiniões reais do Facebook**. Ainda **não aparecem no site**:
+falta a autorização de cada pessoa.
 
-Só testemunhos reais. Peça sempre autorização ao cliente (pode ser por mensagem) e guarde essa mensagem.
+### Publicar uma opinião do Facebook
+
+1. Peça autorização ao cliente, por exemplo por Messenger:
+   _"Olá! Obrigado pela sua opinião sobre a Táxi Araújo. Podemos mostrá-la no nosso site, com o seu nome?"_
+2. Guarde a resposta (uma captura de ecrã chega).
+3. No painel, abra **Testemunhos** e carregue no nome da pessoa.
+4. Se a pessoa preferir, escreva em **Nome a mostrar no site** algo como _"Sarah T."_.
+5. Marque **"Tenho autorização do cliente para publicar"** e carregue em **Guardar**.
+
+### Acrescentar uma opinião nova
+
+1. Abra **Testemunhos** e carregue em **Criar novo**.
+2. Escreva o **Nome**, copie o **Testemunho** tal como o cliente o escreveu, na língua original, e não corrija o sentido.
+3. Escolha a **Língua**, a **Data** e onde foi escrito (**Facebook**, **Google**, …).
+4. Marque a caixa de autorização só quando o cliente tiver dito que sim.
+5. Carregue em **Guardar**.
+
+Nunca invente opiniões nem as escreva por um cliente: é proibido por lei.
 
 ---
 
@@ -152,6 +165,8 @@ a localização, as línguas em que atendem e as redes sociais.
 
 - **Localização**: só a cidade, **"Viana do Castelo, Portugal"**. Nunca escreva a rua nem o número da porta.
 - **Horário**: se ficar vazio, não aparece no site.
+- **Recomendações no Facebook**: de vez em quando, abra a página do Facebook, copie a percentagem
+  e o número de críticas (ex.: _"100% recomendam (10 críticas)"_) e mude a data **Verificado em**.
 
 ---
 

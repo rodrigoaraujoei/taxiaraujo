@@ -88,6 +88,36 @@ export const Definicoes: GlobalConfig = {
       ],
     },
     {
+      name: 'facebookAvaliacao',
+      type: 'group',
+      label: 'Recomendações no Facebook',
+      admin: {
+        description:
+          'Copie da página do Facebook ("X% recomendam (N críticas)"). Atualize de vez em quando e mude a data. Vazio = não aparece no site.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'percentagem',
+              type: 'number',
+              label: '% que recomendam',
+              min: 0,
+              max: 100,
+            },
+            { name: 'total', type: 'number', label: 'Número de críticas', min: 0 },
+            {
+              name: 'verificadoEm',
+              type: 'date',
+              label: 'Verificado em',
+              admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'redes',
       type: 'group',
       label: 'Redes sociais',

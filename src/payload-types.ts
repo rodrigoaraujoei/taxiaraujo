@@ -267,7 +267,7 @@ export interface Foto {
   };
 }
 /**
- * Só opiniões reais de clientes, com autorização para publicar. Nunca invente nem altere o sentido do texto.
+ * Só opiniões reais de clientes. Nunca invente nem altere o sentido do texto. Só aparecem no site os que têm a caixa de autorização marcada.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testemunhos".
@@ -275,20 +275,27 @@ export interface Foto {
 export interface Testemunho {
   id: number;
   /**
-   * Como o cliente aceitou ser identificado, ex.: "Marie, Lyon".
+   * O nome como aparece na opinião original.
    */
   nome: string;
   /**
    * Copie o texto tal como o cliente o escreveu, na língua original.
    */
   texto: string;
-  lingua: 'pt' | 'en' | 'fr' | 'it' | 'outra';
+  lingua: 'pt' | 'en' | 'fr' | 'it' | 'de' | 'es' | 'outra';
   data: string;
   /**
-   * Ex.: Google, email, WhatsApp.
+   * Ex.: Facebook, Google, email, WhatsApp.
    */
   origem?: string | null;
-  autorizado: boolean;
+  /**
+   * Sem esta caixa marcada, o testemunho fica guardado aqui mas NÃO aparece no site. Marque só depois de o cliente dizer que sim (guarde essa mensagem).
+   */
+  autorizado?: boolean | null;
+  /**
+   * Se o cliente preferir, ex.: "Sarah T." ou "Sarah, Reino Unido". Vazio = usa o nome acima.
+   */
+  nomePublico?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -580,6 +587,7 @@ export interface TestemunhosSelect<T extends boolean = true> {
   data?: T;
   origem?: T;
   autorizado?: T;
+  nomePublico?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -722,6 +730,14 @@ export interface Definicoe {
    */
   morada: string;
   linguasFaladas?: ('pt' | 'en' | 'fr' | 'it' | 'es')[] | null;
+  /**
+   * Copie da página do Facebook ("X% recomendam (N críticas)"). Atualize de vez em quando e mude a data. Vazio = não aparece no site.
+   */
+  facebookAvaliacao?: {
+    percentagem?: number | null;
+    total?: number | null;
+    verificadoEm?: string | null;
+  };
   redes?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -781,6 +797,13 @@ export interface DefinicoesSelect<T extends boolean = true> {
   horario?: T;
   morada?: T;
   linguasFaladas?: T;
+  facebookAvaliacao?:
+    | T
+    | {
+        percentagem?: T;
+        total?: T;
+        verificadoEm?: T;
+      };
   redes?:
     | T
     | {

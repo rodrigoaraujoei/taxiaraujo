@@ -11,6 +11,7 @@ import { getPayload } from 'payload'
 
 import config from '../payload.config'
 import { seedServicos } from './servicos'
+import { seedTestemunhos } from './testemunhos'
 
 const locales = ['pt', 'en', 'fr', 'it'] as const
 
@@ -88,6 +89,8 @@ await payload.updateGlobal({
     morada: 'Viana do Castelo, Portugal',
     horario: 'Todos os dias, 24 horas',
     linguasFaladas: ['pt', 'en', 'fr', 'it'],
+    // Facebook page, checked by the owner on 2026-12-21: "100% recomendam (10 críticas)".
+    facebookAvaliacao: { percentagem: 100, total: 10, verificadoEm: '2026-12-21' },
     redes: {
       facebook: 'https://www.facebook.com/vianataxiaraujo',
       instagram: 'https://www.instagram.com/viana_taxi_araujo/',
@@ -116,6 +119,23 @@ await payload.updateGlobal({
   },
 })
 payload.logger.info('Frota')
+
+// Real Facebook recommendations. Created once and never overwritten, so a box ticked in the
+// admin ("autorizado") is kept. They stay hidden on the site until that box is ticked.
+for (const t of seedTestemunhos) {
+  const found = await payload.find({
+    collection: 'testemunhos',
+    where: { and: [{ nome: { equals: t.nome } }, { origem: { equals: 'Facebook' } }] },
+    limit: 1,
+  })
+  if (found.totalDocs === 0) {
+    await payload.create({
+      collection: 'testemunhos',
+      data: { ...t, origem: 'Facebook', autorizado: false },
+    })
+  }
+}
+payload.logger.info(`Testemunhos do Facebook: ${seedTestemunhos.length} (por autorizar)`)
 
 payload.logger.info('Dados iniciais carregados.')
 process.exit(0)
