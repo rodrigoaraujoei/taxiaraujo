@@ -1,19 +1,22 @@
 /**
  * Fills the database with the initial content. Safe to run more than once: services are
- * matched by their Portuguese slug and updated, never duplicated.
+ * matched by their Portuguese slug, never duplicated, and a service already marked
+ * "Texto confirmado pela empresa" (revisto) is never overwritten.
  *
  *   npm run seed
  *
- * It does not create users (the first account is made in /admin) and never adds photos,
- * prices or testimonials: those must be real and are added by hand in the admin.
+ * It does not create users (the first account is made in /admin) and never adds photos or
+ * prices. Testimonials are the real Facebook ones, hidden until authorised.
  */
 import { getPayload } from 'payload'
 
 import config from '../payload.config'
 import { seedServicos } from './servicos'
+import { servicosDeEs } from './servicos-de-es'
 import { seedTestemunhos } from './testemunhos'
 
-const locales = ['pt', 'en', 'fr', 'it'] as const
+const locales = ['pt', 'en', 'fr', 'it', 'de', 'es'] as const
+type Locale = (typeof locales)[number]
 
 const richText = (paragraphs: string[]) => ({
   root: {
@@ -40,13 +43,19 @@ const richText = (paragraphs: string[]) => ({
 const payload = await getPayload({ config })
 
 for (const s of seedServicos) {
-  const localized = (locale: (typeof locales)[number]) => ({
-    titulo: s.titulo[locale],
-    slug: s.slug[locale],
-    resumo: s.resumo[locale],
-    texto: richText(s.texto[locale]),
-    mensagemWhatsapp: s.mensagemWhatsapp[locale],
-  })
+  const localized = (locale: Locale) => {
+    if (locale === 'de' || locale === 'es') {
+      const x = servicosDeEs[s.key][locale]
+      return { ...x, texto: richText(x.texto) }
+    }
+    return {
+      titulo: s.titulo[locale],
+      slug: s.slug[locale],
+      resumo: s.resumo[locale],
+      texto: richText(s.texto[locale]),
+      mensagemWhatsapp: s.mensagemWhatsapp[locale],
+    }
+  }
 
   const existing = await payload.find({
     collection: 'servicos',
@@ -54,6 +63,11 @@ for (const s of seedServicos) {
     locale: 'pt',
     limit: 1,
   })
+
+  if (existing.docs[0]?.revisto) {
+    payload.logger.info(`Serviço já confirmado, não mexo: ${s.titulo.pt}`)
+    continue
+  }
 
   // revisto: false until the owner's father has checked the example texts in the admin.
   const shared = { icone: s.icone, ordem: s.ordem, destaque: s.destaque, revisto: false }
@@ -102,6 +116,8 @@ for (const [locale, morada, horario] of [
   ['en', 'Viana do Castelo, Portugal', 'Every day, 24 hours'],
   ['fr', 'Viana do Castelo, Portugal', 'Tous les jours, 24\u00a0h/24'],
   ['it', 'Viana do Castelo, Portogallo', 'Tutti i giorni, 24 ore su 24'],
+  ['de', 'Viana do Castelo, Portugal', 'Täglich, rund um die Uhr'],
+  ['es', 'Viana do Castelo, Portugal', 'Todos los días, 24 horas'],
 ] as const) {
   await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada, horario } })
 }

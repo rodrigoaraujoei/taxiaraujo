@@ -47,9 +47,9 @@ Espere, ou peça ao Admin para desbloquear.
 
 ---
 
-## 4. Escrever nas quatro línguas
+## 4. Escrever nas seis línguas
 
-O site está em **Português, English, Français e Italiano**.
+O site está em **Português, English, Français, Italiano, Deutsch e Español**.
 
 1. Escreva sempre primeiro em **Português**.
 2. Carregue em **Guardar**.
@@ -72,7 +72,7 @@ Em francês, ponha um espaço antes de `: ; ! ?` e em `100 %` (ex.: `Bonjour !`)
 5. Para a foto aparecer na página inicial, marque **Mostrar na página inicial**.
 6. Marque a caixa **"Confirmo que é uma foto real…"**.
 7. Carregue em **Guardar**.
-8. Mude a língua (ver ponto 4) e escreva a descrição em English, Français e Italiano.
+8. Mude a língua (ver ponto 4) e escreva a descrição nas outras línguas.
 
 **Nunca publique:**
 
@@ -99,7 +99,7 @@ O site encolhe as fotos sozinho e apaga a localização GPS guardada nelas.
 
 **Os textos iniciais dos serviços são exemplos.** Foram escritos para se ver o site completo,
 mas podem ter informação errada (por exemplo, aeroportos ou etapas do Caminho). Leia cada serviço
-nas 4 línguas, corrija o que não estiver certo e, no fim, marque **"Texto confirmado pela empresa"**.
+nas 6 línguas, corrija o que não estiver certo e, no fim, marque **"Texto confirmado pela empresa"**.
 Na lista de serviços, a coluna com esse nome mostra os que ainda faltam rever. Nunca invente preços.
 
 Não mude o **Endereço da página (slug)** de um serviço já publicado: os links antigos deixam de funcionar.

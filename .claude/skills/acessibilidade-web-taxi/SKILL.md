@@ -1,13 +1,13 @@
 ---
 name: acessibilidade-web-taxi
-description: Accessibility (WCAG 2.2 AA) and multilingual (PT-PT, EN, FR, IT) rules for a taxi company website. Use whenever building, editing or reviewing any page, component, form or copy of the site, and before declaring frontend work done.
+description: Accessibility (WCAG 2.2 AA) and multilingual (PT-PT, EN, FR, IT, DE, ES) rules for a taxi company website. Use whenever building, editing or reviewing any page, component, form or copy of the site, and before declaring frontend work done.
 ---
 
 # Accessibility + multilingual skill (taxi website)
 
-Target: **WCAG 2.2 level AA** (the standard behind EN 301 549 and the European Accessibility Act) in **four languages: PT-PT (default), EN, FR, IT**.
+Target: **WCAG 2.2 level AA** (the standard behind EN 301 549 and the European Accessibility Act) in **six languages: PT-PT (default), EN, FR, IT, DE, ES** (DE and ES added later; `references/strings.md` covers the first four, take DE/ES from `src/i18n/messages/{de,es}.json`).
 
-Users include tourists on phones in the street, older people, people with low vision, wheelchair users and people who cannot or do not want to use a form. The two most important tasks on every page: **call a taxi** and **request a booking**. Both must work by keyboard, by screen reader, at 200% zoom and in all four languages.
+Users include tourists on phones in the street, older people, people with low vision, wheelchair users and people who cannot or do not want to use a form. The two most important tasks on every page: **call a taxi** and **request a booking**. Both must work by keyboard, by screen reader, at 200% zoom and in all site languages.
 
 ## Workflow (every task)
 1. Read `references/strings.md` and reuse those strings. Never invent a new translation for an existing key.
@@ -20,7 +20,7 @@ Users include tourists on phones in the street, older people, people with low vi
 ## 1. Multilingual structure
 - One URL per language: `/` or `/pt/` (PT-PT), `/en/`, `/fr/`, `/it/`. Never switch language only with JS on the same URL.
 - `<html lang="pt-PT">`, `lang="en"`, `lang="fr"`, `lang="it"` on each version. A phrase in another language inside a page gets its own `lang` (e.g. `<span lang="en">`).
-- In `<head>` of every version: `<link rel="alternate" hreflang="pt-PT|en|fr|it" href="...">` for all four, plus `hreflang="x-default"` pointing to PT.
+- In `<head>` of every version: `<link rel="alternate" hreflang="pt-PT|en|fr|it|de|es" href="...">` for all of them, plus `hreflang="x-default"` pointing to PT.
 - Translate everything: visible text, `alt`, `aria-label`, `title`, `<title>`, meta description, form errors, success messages, `placeholder`, PDF/links labels, cookie banner.
 - Do not use machine translation without review. Mark new untranslated keys as `[TODO-FR]` etc. and list them in the report.
 
@@ -36,7 +36,7 @@ Users include tourists on phones in the street, older people, people with low vi
 - FR and IT copy is often 15 to 30% longer than EN. Never fix widths or heights on text containers; test buttons and the menu in FR.
 - FR typography: non-breaking space before `: ; ! ?` and in `100 %`. Quotes « » in FR, « » or " " in PT, " " in EN, « » in IT.
 - Phone in international format everywhere: visible `926 045 402` (PT) or `+351 926 045 402` (EN/FR/IT), link `tel:+351926045402`.
-- Dates and times: 24h clock in all four languages (`14:30`), date `20/12/2026` (PT/FR/IT), `20 Dec 2026` (EN). Prices: `12,50 €` (PT/FR/IT), `€12.50` (EN).
+- Dates and times: 24h clock in all site languages (`14:30`), date `20/12/2026` (PT/FR/IT/ES), `20.12.2026` (DE), `20 Dec 2026` (EN). Prices: `12,50 €` (PT/FR/IT/DE/ES), `€12.50` (EN). DE: formal "Sie", `100 %` with a space. ES: "usted".
 - Tone: PT-PT formal (você implied, "Contacte-nos"), FR "vous", IT "tu" (as in `strings.md`), EN plain.
 
 ## 2. Taxi-specific must-haves
@@ -67,7 +67,7 @@ Users include tourists on phones in the street, older people, people with low vi
 - Text contrast 4.5:1; large text (24px, or 18.66px bold) and UI parts/icons/focus rings 3:1. Brand blue `#2EA3C9` on white is about 2.9:1: use it for large text, icons and surfaces only; use the darker `#1B7A99` (or ink `#342E2C`) for small text and links. White text on `#2EA3C9` also fails for small text.
 - Never convey meaning by colour alone (errors, current page, available/unavailable).
 - Every meaningful image has a translated `alt`; decorative images `alt=""`; logos `alt="Táxi Araújo"`. No text inside images.
-- Video: captions in all four languages, no autoplay with sound; autoplaying motion longer than 5 s needs a pause button.
+- Video: captions in all site languages, no autoplay with sound; autoplaying motion longer than 5 s needs a pause button.
 - Reflow: no horizontal scroll at 320 px width / 400% zoom. Text resizes to 200% without loss.
 - Text spacing: layout survives line-height 1.5, letter-spacing 0.12em, word-spacing 0.16em.
 
@@ -110,11 +110,11 @@ Manual (always):
 - [ ] `prefers-reduced-motion` on: nothing moves on its own.
 
 ## 5. Accessibility statement
-Add a page linked from the footer in all four languages (string `a11y_statement`): target standard (WCAG 2.2 AA), date of last review, known issues, and a contact (email + phone) to report problems.
+Add a page linked from the footer in all site languages (string `a11y_statement`): target standard (WCAG 2.2 AA), date of last review, known issues, and a contact (email + phone) to report problems.
 
 Legal note for the report (do not put on the site as legal advice): the European Accessibility Act has applied since 28 June 2025 to some private services (e.g. e-commerce, some passenger transport services). Microenterprises providing services (fewer than 10 employees and turnover or balance sheet up to 2 M€) are exempt from its service requirements. Whether it applies to this company is the owner's call; building to WCAG 2.2 AA is good practice either way.
 
 ## Done means
-- 0 axe violations in all four languages at both widths.
+- 0 axe violations in all site languages at both widths.
 - Manual checklist ticked.
 - No `[TODO-xx]` strings left, or they are listed for the user.

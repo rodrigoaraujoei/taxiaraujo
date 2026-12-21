@@ -1,6 +1,6 @@
 import { defineRouting } from 'next-intl/routing'
 
-export const locales = ['pt', 'en', 'fr', 'it'] as const
+export const locales = ['pt', 'en', 'fr', 'it', 'de', 'es'] as const
 export type Locale = (typeof locales)[number]
 
 /** Value for <html lang> and hreflang. PT is European Portuguese. */
@@ -9,6 +9,8 @@ export const htmlLang: Record<Locale, string> = {
   en: 'en',
   fr: 'fr',
   it: 'it',
+  de: 'de',
+  es: 'es',
 }
 
 /** Language names, always written in their own language (a11y skill: no flags). */
@@ -17,6 +19,8 @@ export const languageNames: Record<Locale, string> = {
   en: 'English',
   fr: 'Français',
   it: 'Italiano',
+  de: 'Deutsch',
+  es: 'Español',
 }
 
 /**
@@ -36,30 +40,40 @@ export const routing = defineRouting({
       en: '/services',
       fr: '/services',
       it: '/servizi',
+      de: '/leistungen',
+      es: '/servicios',
     },
     '/fotos': {
       pt: '/fotos',
       en: '/photos',
       fr: '/photos',
       it: '/foto',
+      de: '/fotos',
+      es: '/fotos',
     },
     '/contactos': {
       pt: '/contactos',
       en: '/contact',
       fr: '/contact',
       it: '/contatti',
+      de: '/kontakt',
+      es: '/contacto',
     },
     '/acessibilidade': {
       pt: '/acessibilidade',
       en: '/accessibility',
       fr: '/accessibilite',
       it: '/accessibilita',
+      de: '/barrierefreiheit',
+      es: '/accesibilidad',
     },
     '/privacidade': {
       pt: '/privacidade',
       en: '/privacy',
       fr: '/confidentialite',
       it: '/privacy',
+      de: '/datenschutz',
+      es: '/privacidad',
     },
   },
 })

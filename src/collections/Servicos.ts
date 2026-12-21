@@ -127,7 +127,7 @@ export const Servicos: CollectionConfig = {
       admin: {
         position: 'sidebar',
         description:
-          'Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço nas 4 línguas.',
+          'Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço em todas as línguas.',
       },
     },
     {

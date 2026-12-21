@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "siteName": "Táxi Araújo",
+    "description": "Táxi Araújo: su taxista en Viana do Castelo, Portugal, las 24 horas. Llame al +351 926 045 402.",
+    "homeTitle": "Táxi Araújo · Taxi 24 horas en Viana do Castelo"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
+  },
+  "logo": {
+    "homeAlt": "Táxi Araújo, página de inicio",
+    "alt": "Táxi Araújo"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "footerLabel": "Navegación del pie de página",
+    "home": "Inicio",
+    "services": "Servicios",
+    "photos": "Fotos",
+    "contact": "Contacto",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "language": "Idioma",
+    "currentLanguage": "Idioma actual",
+    "languagePrefix": "Idioma: "
+  },
+  "phone": {
+    "display": "+351 926 045 402",
+    "note": "Llamada a un número móvil portugués"
+  },
+  "cta": {
+    "call": "Llamar",
+    "callFull": "Llamar al {phone}",
+    "whatsapp": "WhatsApp",
+    "sendEmail": "Enviar un correo",
+    "directions": "Cómo llegar"
+  },
+  "footer": {
+    "contact": "Contacto",
+    "social": "Redes sociales",
+    "legal": "Información",
+    "email": "Correo electrónico",
+    "address": "Dirección",
+    "addressValue": "Viana do Castelo, Portugal",
+    "signature": "Confianza en movimiento · 100 % eléctrico",
+    "license": "Licencia de taxi n.º 115874"
+  },
+  "pages": {
+    "services": "Servicios",
+    "photos": "Fotos",
+    "contact": "Contacto",
+    "accessibility": "Declaración de accesibilidad",
+    "privacy": "Política de privacidad"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "back": "Volver al inicio"
+  }
+}

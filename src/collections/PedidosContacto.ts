@@ -83,6 +83,8 @@ export const PedidosContacto: CollectionConfig = {
             { label: 'English', value: 'en' },
             { label: 'Français', value: 'fr' },
             { label: 'Italiano', value: 'it' },
+            { label: 'Deutsch', value: 'de' },
+            { label: 'Español', value: 'es' },
           ],
           admin: { position: 'sidebar', description: 'Responda nesta língua.' },
         },

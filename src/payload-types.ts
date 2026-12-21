@@ -97,7 +97,11 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale:
-    ('false' | 'none' | 'null') | false | null | ('pt' | 'en' | 'fr' | 'it') | ('pt' | 'en' | 'fr' | 'it')[];
+    | ('false' | 'none' | 'null')
+    | false
+    | null
+    | ('pt' | 'en' | 'fr' | 'it' | 'de' | 'es')
+    | ('pt' | 'en' | 'fr' | 'it' | 'de' | 'es')[];
   globals: {
     definicoes: Definicoe;
     frota: Frota;
@@ -106,7 +110,7 @@ export interface Config {
     definicoes: DefinicoesSelect<false> | DefinicoesSelect<true>;
     frota: FrotaSelect<false> | FrotaSelect<true>;
   };
-  locale: 'pt' | 'en' | 'fr' | 'it';
+  locale: 'pt' | 'en' | 'fr' | 'it' | 'de' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -186,7 +190,7 @@ export interface Servico {
    */
   destaque?: boolean | null;
   /**
-   * Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço nas 4 línguas.
+   * Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço em todas as línguas.
    */
   revisto?: boolean | null;
   /**
@@ -351,7 +355,7 @@ export interface PedidosContacto {
   /**
    * Responda nesta língua.
    */
-  lingua?: ('pt' | 'en' | 'fr' | 'it') | null;
+  lingua?: ('pt' | 'en' | 'fr' | 'it' | 'de' | 'es') | null;
   consentimento?: boolean | null;
   updatedAt: string;
   createdAt: string;

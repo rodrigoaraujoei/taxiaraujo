@@ -53,13 +53,15 @@ export default buildConfig({
     supportedLanguages: { pt },
     fallbackLanguage: 'pt',
   },
-  // Content is translated into the four site languages; PT is the default.
+  // Content is translated into the six site languages; PT is the default.
   localization: {
     locales: [
       { code: 'pt', label: 'Português' },
       { code: 'en', label: 'English' },
       { code: 'fr', label: 'Français' },
       { code: 'it', label: 'Italiano' },
+      { code: 'de', label: 'Deutsch' },
+      { code: 'es', label: 'Español' },
     ],
     defaultLocale: 'pt',
     fallback: true,

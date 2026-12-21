@@ -5,11 +5,18 @@ import { htmlLang, locales, type AppPathname, type Locale } from '@/i18n/routing
 
 import { site } from './site'
 
-const ogLocale: Record<Locale, string> = { pt: 'pt_PT', en: 'en_GB', fr: 'fr_FR', it: 'it_IT' }
+const ogLocale: Record<Locale, string> = {
+  pt: 'pt_PT',
+  en: 'en_GB',
+  fr: 'fr_FR',
+  it: 'it_IT',
+  de: 'de_DE',
+  es: 'es_ES',
+}
 
 const absolute = (locale: Locale, href: AppPathname) => site.url + getPathname({ locale, href })
 
-/** canonical + hreflang for the four languages + x-default (PT). */
+/** canonical + hreflang for every site language + x-default (PT). */
 export function alternatesFor(locale: Locale, href: AppPathname): Metadata['alternates'] {
   const languages: Record<string, string> = {}
   for (const l of locales) languages[htmlLang[l]] = absolute(l, href)
