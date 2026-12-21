@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/*
+  Brand tokens. Values come from brand_assets/brand.css (the source of truth).
+  The default Tailwind palette is switched off so only brand colours can be used.
+*/
+@theme {
+  --color-*: initial;
+  --color-brand: #2ea3c9; /* Azul Araújo: symbol, large titles, surfaces, buttons with ink text */
+  --color-brand-deep: #1b7a99; /* Azul Profundo: small text and links on white (4.9:1) */
+  --color-ink: #342e2c; /* Preto Araújo: text, dark backgrounds */
+  --color-ink-soft: #5a5350; /* secondary text on light (7:1 on white) */
+  --color-mist: #f4f8fa; /* Névoa: light backgrounds */
+  --color-line: #dde6ea; /* borders */
+  --color-on-dark-soft: #d9d3d0; /* secondary text on ink */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --radius-s: 8px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+
+  /* Depth: base (none), elevated, floating. Tinted with ink, never a flat grey. */
+  --shadow-elevated: 0 1px 2px rgb(52 46 44 / 0.06), 0 2px 8px rgb(52 46 44 / 0.06);
+  --shadow-floating: 0 4px 12px rgb(52 46 44 / 0.08), 0 12px 32px rgb(52 46 44 / 0.1);
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    /* Keeps anchors and focused elements clear of the sticky header. */
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  /* One visible focus style for every interactive element: 3px, 3:1 against white and ink. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  .on-light :focus-visible,
+  .on-light:focus-visible {
+    outline-color: var(--color-brand-deep);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

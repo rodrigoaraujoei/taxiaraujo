@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "siteName": "Táxi Araújo",
+    "description": "Táxi Araújo: o seu motorista de táxi em Viana do Castelo, 24 horas por dia. Ligue 926 045 402.",
+    "homeTitle": "Táxi Araújo · Táxi 24h em Viana do Castelo"
+  },
+  "a11y": {
+    "skip": "Saltar para o conteúdo"
+  },
+  "logo": {
+    "homeAlt": "Táxi Araújo, página inicial",
+    "alt": "Táxi Araújo"
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "footerLabel": "Navegação do rodapé",
+    "home": "Início",
+    "services": "Serviços",
+    "photos": "Fotos",
+    "contact": "Contactos",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu",
+    "language": "Idioma",
+    "currentLanguage": "Idioma atual",
+    "languagePrefix": "Idioma: "
+  },
+  "phone": {
+    "display": "926 045 402",
+    "note": "Chamada para rede móvel nacional"
+  },
+  "cta": {
+    "call": "Ligar",
+    "callFull": "Ligar para {phone}",
+    "whatsapp": "WhatsApp",
+    "sendEmail": "Enviar email",
+    "directions": "Ver direções"
+  },
+  "footer": {
+    "contact": "Contactos",
+    "social": "Redes sociais",
+    "legal": "Informação",
+    "email": "Email",
+    "address": "Morada",
+    "addressValue": "Centro, Viana do Castelo",
+    "signature": "Confiança em movimento · 100% elétrico",
+    "license": "Alvará n.º 115874 · Transporte em táxi"
+  },
+  "pages": {
+    "services": "Serviços",
+    "photos": "Fotos",
+    "contact": "Contactos",
+    "accessibility": "Declaração de acessibilidade",
+    "privacy": "Política de privacidade"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "back": "Voltar ao início"
+  }
+}

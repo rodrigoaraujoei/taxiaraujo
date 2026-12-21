@@ -1,0 +1,21 @@
+/**
+ * Contact data used by the layout until the "Definicoes" global exists (Fase 2).
+ * Source: answers from the owner (2026-12-21). Nothing here is invented.
+ */
+export const site = {
+  name: 'Táxi Araújo',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://taxiaraujo.com').replace(/\/$/, ''),
+  phoneE164: '+351926045402',
+  whatsappNumber: '351926045402',
+  email: 'booking@taxiaraujo.com',
+  // Only "centre of Viana do Castelo" is known; the street address is still [TODO].
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Viana+do+Castelo',
+  facebook: 'https://www.facebook.com/vianataxiaraujo',
+  instagram: 'https://www.instagram.com/viana_taxi_araujo/',
+  legalName: 'JOSÉ ALEXANDRE PEREIRA DE OLIVEIRA ARAÚJO, LDA',
+  licenseNumber: '115874',
+} as const
+
+export const telHref = `tel:${site.phoneE164}`
+export const whatsappHref = `https://wa.me/${site.whatsappNumber}`
+export const mailtoHref = `mailto:${site.email}`

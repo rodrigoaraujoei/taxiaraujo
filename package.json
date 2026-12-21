@@ -1,26 +1,56 @@
 {
   "name": "taxiaraujo",
-  "version": "1.0.0",
-  "description": "",
-  "main": "jquery.counterup.min.js",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site da Táxi Araújo (Viana do Castelo): Next.js + Payload CMS, em PT-PT, EN, FR e IT.",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "node build-i18n.mjs"
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
+    "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
+    "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
+    "brand:sync": "node scripts/sync-brand.mjs",
+    "predev": "node scripts/sync-brand.mjs",
+    "prebuild": "node scripts/sync-brand.mjs",
+    "a11y": "node .claude/skills/acessibilidade-web-taxi/scripts/a11y-check.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/rodrigoaraujoei/taxiaraujo.git"
+  "dependencies": {
+    "@payloadcms/db-postgres": "3.97.0",
+    "@payloadcms/db-sqlite": "3.97.0",
+    "@payloadcms/next": "3.97.0",
+    "@payloadcms/richtext-lexical": "3.97.0",
+    "@payloadcms/translations": "3.97.0",
+    "@payloadcms/ui": "3.97.0",
+    "cross-env": "^7.0.3",
+    "graphql": "^16.8.1",
+    "next": "16.4.6",
+    "next-intl": "4.17.4",
+    "payload": "3.97.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sharp": "0.35.4"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/rodrigoaraujoei/taxiaraujo/issues"
-  },
-  "homepage": "https://github.com/rodrigoaraujoei/taxiaraujo#readme",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "playwright": "^1.66.1"
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.19.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "eslint": "^9.16.0",
+    "eslint-config-next": "16.4.6",
+    "playwright": "^1.66.1",
+    "prettier": "^3.4.2",
+    "prettier-plugin-tailwindcss": "^0.6.14",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.7.3"
+  },
+  "engines": {
+    "node": "^22.23.5 || ^24.22.3 || >=26.13.1"
   }
 }

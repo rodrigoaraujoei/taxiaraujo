@@ -1,0 +1,11 @@
+legacy/
+brand_assets/
+.claude/
+CLAUDE.md
+public/brand/
+src/app/(payload)/
+src/payload-types.ts
+src/migrations/
+temporary screenshots/
+package-lock.json
+.next/
