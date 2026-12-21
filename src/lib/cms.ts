@@ -1,0 +1,118 @@
+import 'server-only'
+
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+
+import { locales, type Locale } from '@/i18n/routing'
+import type { Definicoe, Foto, Frota, Servico, Tarifa, Testemunho } from '@/payload-types'
+
+/**
+ * Read-only access to the CMS for the public pages. Every call runs with access control on
+ * (overrideAccess: false), exactly as an anonymous visitor: unpublished testimonials and the
+ * contact requests can never leak into a page.
+ */
+const payload = cache(() => getPayload({ config }))
+
+const asVisitor = { overrideAccess: false } as const
+
+export const getServicos = cache(async (locale: Locale): Promise<Servico[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'servicos',
+    locale,
+    sort: 'ordem',
+    depth: 1,
+    limit: 50,
+    ...asVisitor,
+  })
+  return docs
+})
+
+export const getServicoBySlug = cache(
+  async (locale: Locale, slug: string): Promise<Servico | null> => {
+    const p = await payload()
+    const { docs } = await p.find({
+      collection: 'servicos',
+      locale,
+      where: { slug: { equals: slug } },
+      depth: 1,
+      limit: 1,
+      ...asVisitor,
+    })
+    return docs[0] ?? null
+  },
+)
+
+/** A slug may come from another language (e.g. a link built before the page hydrated). */
+export const findServicoInAnyLocale = cache(async (slug: string): Promise<Servico | null> => {
+  for (const locale of locales) {
+    const found = await getServicoBySlug(locale, slug)
+    if (found) return found
+  }
+  return null
+})
+
+/** The service's slug in every language, for hreflang and the language switcher. */
+export const getServicoSlugs = cache(async (id: number): Promise<Record<Locale, string>> => {
+  const p = await payload()
+  const entries = await Promise.all(
+    locales.map(async (locale) => {
+      const doc = await p.findByID({ collection: 'servicos', id, locale, depth: 0, ...asVisitor })
+      return [locale, doc.slug ?? ''] as const
+    }),
+  )
+  return Object.fromEntries(entries) as Record<Locale, string>
+})
+
+export const getDefinicoes = cache(async (locale: Locale): Promise<Definicoe> => {
+  const p = await payload()
+  return p.findGlobal({ slug: 'definicoes', locale, ...asVisitor })
+})
+
+export const getFrota = cache(async (locale: Locale): Promise<Frota> => {
+  const p = await payload()
+  return p.findGlobal({ slug: 'frota', locale, ...asVisitor })
+})
+
+/** Only testimonials with the "authorised to publish" box ticked (enforced by access control). */
+export const getTestemunhos = cache(async (): Promise<Testemunho[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'testemunhos',
+    sort: '-data',
+    limit: 12,
+    ...asVisitor,
+  })
+  return docs
+})
+
+export const getFotosDoServico = cache(async (locale: Locale, id: number): Promise<Foto[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'fotos',
+    locale,
+    where: { servico: { equals: id } },
+    sort: '-data',
+    limit: 24,
+    ...asVisitor,
+  })
+  return docs
+})
+
+export const getTarifasDoServico = cache(async (locale: Locale, id: number): Promise<Tarifa[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'tarifas',
+    locale,
+    where: { servico: { equals: id } },
+    sort: 'ordem',
+    limit: 50,
+    ...asVisitor,
+  })
+  return docs
+})
+
+/** Upload relation as a usable photo, or null when it is empty or not populated. */
+export const asFoto = (value: number | Foto | null | undefined): Foto | null =>
+  value && typeof value === 'object' && value.url ? value : null

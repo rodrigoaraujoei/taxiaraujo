@@ -88,6 +88,19 @@ export const Definicoes: GlobalConfig = {
       ],
     },
     {
+      name: 'sobreNos',
+      type: 'group',
+      label: 'Sobre nós (página inicial)',
+      admin: {
+        description:
+          'Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Sem "verde", "eco" nem "sustentável".',
+      },
+      fields: [
+        { name: 'titulo', type: 'text', label: 'Título', localized: true },
+        { name: 'texto', type: 'textarea', label: 'Texto', localized: true },
+      ],
+    },
+    {
       name: 'facebookAvaliacao',
       type: 'group',
       label: 'Recomendações no Facebook',

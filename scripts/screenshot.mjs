@@ -31,6 +31,15 @@ for (const width of widths) {
   )
   page.on('pageerror', (e) => problems.push(`${width}px error: ${e.message}`))
   await page.goto(url, { waitUntil: 'networkidle' })
+  // Scroll through the page so scroll-triggered reveals run before the full-page capture.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 400) {
+      window.scrollTo(0, y)
+      await new Promise((r) => setTimeout(r, 60))
+    }
+    window.scrollTo(0, 0)
+  })
+  await page.waitForTimeout(1500)
   const file = join(dir, `screenshot-${n}${label ? `-${label}` : ''}-${width}.png`)
   await page.screenshot({ path: file, fullPage: true })
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)

@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Página no encontrada",
     "back": "Volver al inicio"
+  },
+  "home": {
+    "heroSubtitle": "Su taxi en Viana do Castelo, las 24 horas.",
+    "spokenLead": "Hablamos",
+    "spokenFull": "Hablamos portugués, inglés, francés e italiano.",
+    "whatsappDefault": "¡Hola! Quisiera pedir un taxi.",
+    "santiagoHeading": "En el Camino de Santiago, su mochila viaja en taxi",
+    "routeLabel": "Camino Portugués por la Costa, de Oporto a Santiago de Compostela",
+    "routeHere": "Estamos aquí",
+    "santiagoMore": "Todo sobre el transporte de mochilas",
+    "servicesHeading": "Otros servicios",
+    "servicesAll": "Ver todos los servicios",
+    "electricHeading": "100 % eléctrico",
+    "electricText": "Toda nuestra flota es 100 % eléctrica: viajes silenciosos y cómodos.",
+    "electricVehicles": "{count, plural, one {# coche 100 % eléctrico} other {# coches 100 % eléctricos}}",
+    "electricSeats": "{count} plazas",
+    "electricSource": "Fuente: {source}, {date}",
+    "reviewsHeading": "Lo que dicen los clientes",
+    "reviewsRecommend": "El {pct} % nos recomienda",
+    "reviewsCount": "{count, plural, one {# opinión en Facebook} other {# opiniones en Facebook}}",
+    "reviewsChecked": "Comprobado el {date}",
+    "reviewsLink": "Leer las opiniones en Facebook",
+    "contactHeading": "¿Necesita un taxi?",
+    "contactText": "Llame o envíe un mensaje por WhatsApp. Respondemos en portugués, inglés, francés e italiano."
+  },
+  "service": {
+    "intro": "Del Camino de Santiago al aeropuerto: elija el servicio y contacte con nosotros.",
+    "breadcrumb": "Ruta de navegación",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Pedir este servicio",
+    "askWhatsapp": "Pedir por WhatsApp",
+    "gallery": "Fotos",
+    "prices": "Precios orientativos",
+    "priceFrom": "Origen",
+    "priceTo": "Destino",
+    "price": "Precio",
+    "fromPrice": "desde {price}",
+    "pricesNote": "Precios orientativos. El precio final se acuerda antes del viaje.",
+    "others": "Otros servicios",
+    "all": "Todos los servicios"
   }
 }

@@ -78,7 +78,7 @@
 ## 8b. Táxi Araújo rules (from the owner)
 - Never publish the street address (it is a private home). Only "Viana do Castelo, Portugal" (IT: "Viana do Castelo, Portogallo") + a map link to the city.
 - Environmental claims: only "100% elétrico" and real numbers from the CMS with a source. Never generic "verde", "eco", "amigo do ambiente" or "sustentável" (EU Directive 2024/825).
-- Never generate or edit fleet/service photos with AI. Exception agreed by the owner: the current hero photo (`legacy/homepage.jpeg`) until a real one replaces it.
+- Never generate or edit fleet/service photos with AI. Exception agreed by the owner: the current hero photo (`src/assets/hero-frota.jpeg`, formerly `legacy/homepage.jpeg`) until a real one replaces it.
 - Testimonials only if real and with the "authorised to publish" box ticked. No invented counters or stats.
 - Services: Caminho de Santiago (mochilas/malas), entregas ao domicílio, aeroporto, casamentos, viagens turísticas, transporte escolar, transporte para empresas. Do not add others.
 - Phone 926 045 402 (`tel:+351926045402`), WhatsApp same number, email booking@taxiaraujo.com. Legal: JOSÉ ALEXANDRE PEREIRA DE OLIVEIRA ARAÚJO, LDA · NIF 515308668 · Alvará 115874.

@@ -5,20 +5,20 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 
 import { Link, usePathname } from '@/i18n/navigation'
-import type { AppPathname } from '@/i18n/routing'
+import type { StaticPathname } from '@/i18n/routing'
 
 import { CallButton } from './CallButton'
 import { Icon } from './Icon'
 import { LanguageList, LanguageMenu } from './LanguageSwitcher'
 
-const items: { href: AppPathname; key: 'home' | 'services' | 'photos' | 'contact' }[] = [
+const items: { href: StaticPathname; key: 'home' | 'services' | 'photos' | 'contact' }[] = [
   { href: '/', key: 'home' },
   { href: '/servicos', key: 'services' },
   { href: '/fotos', key: 'photos' },
   { href: '/contactos', key: 'contact' },
 ]
 
-function isCurrent(pathname: string, href: AppPathname) {
+function isCurrent(pathname: string, href: StaticPathname) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
 }
 

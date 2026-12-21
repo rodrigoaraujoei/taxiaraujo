@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Pagina non trovata",
     "back": "Torna alla home"
+  },
+  "home": {
+    "heroSubtitle": "Il tuo taxi a Viana do Castelo, 24 ore su 24.",
+    "spokenLead": "Parliamo",
+    "spokenFull": "Parliamo portoghese, inglese, francese e italiano.",
+    "whatsappDefault": "Ciao! Vorrei prenotare un taxi.",
+    "santiagoHeading": "Sul Cammino di Santiago, il tuo zaino viaggia in taxi",
+    "routeLabel": "Cammino portoghese della costa, da Porto a Santiago de Compostela",
+    "routeHere": "Siamo qui",
+    "santiagoMore": "Tutto sul trasporto zaini",
+    "servicesHeading": "Altri servizi",
+    "servicesAll": "Vedi tutti i servizi",
+    "electricHeading": "100% elettrico",
+    "electricText": "Tutta la nostra flotta è 100% elettrica: viaggi silenziosi e comodi.",
+    "electricVehicles": "{count, plural, one {# auto 100% elettrica} other {# auto 100% elettriche}}",
+    "electricSeats": "{count} posti",
+    "electricSource": "Fonte: {source}, {date}",
+    "reviewsHeading": "Cosa dicono i clienti",
+    "reviewsRecommend": "Il {pct}% ci consiglia",
+    "reviewsCount": "{count, plural, one {# recensione su Facebook} other {# recensioni su Facebook}}",
+    "reviewsChecked": "Verificato il {date}",
+    "reviewsLink": "Leggi le recensioni su Facebook",
+    "contactHeading": "Ti serve un taxi?",
+    "contactText": "Chiamaci o scrivici su WhatsApp. Rispondiamo in portoghese, inglese, francese e italiano."
+  },
+  "service": {
+    "intro": "Dal Cammino di Santiago all’aeroporto: scegli il servizio e contattaci.",
+    "breadcrumb": "Percorso di navigazione",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Prenota questo servizio",
+    "askWhatsapp": "Prenota su WhatsApp",
+    "gallery": "Foto",
+    "prices": "Prezzi indicativi",
+    "priceFrom": "Partenza",
+    "priceTo": "Arrivo",
+    "price": "Prezzo",
+    "fromPrice": "da {price}",
+    "pricesNote": "Prezzi indicativi. Il prezzo finale si concorda prima del viaggio.",
+    "others": "Altri servizi",
+    "all": "Tutti i servizi"
   }
 }

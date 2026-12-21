@@ -43,6 +43,15 @@ export const routing = defineRouting({
       de: '/leistungen',
       es: '/servicios',
     },
+    // The slug itself is translated in the CMS (Serviços → "Endereço da página").
+    '/servicos/[slug]': {
+      pt: '/servicos/[slug]',
+      en: '/services/[slug]',
+      fr: '/services/[slug]',
+      it: '/servizi/[slug]',
+      de: '/leistungen/[slug]',
+      es: '/servicios/[slug]',
+    },
     '/fotos': {
       pt: '/fotos',
       en: '/photos',
@@ -79,3 +88,6 @@ export const routing = defineRouting({
 })
 
 export type AppPathname = keyof typeof routing.pathnames
+
+/** Pages without parameters (header links, simple pages). */
+export type StaticPathname = Exclude<AppPathname, `${string}[${string}]${string}`>

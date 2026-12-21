@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Página não encontrada",
     "back": "Voltar ao início"
+  },
+  "home": {
+    "heroSubtitle": "O seu táxi em Viana do Castelo, 24 horas por dia.",
+    "spokenLead": "Falamos",
+    "spokenFull": "Falamos português, inglês, francês e italiano.",
+    "whatsappDefault": "Olá! Gostaria de pedir um táxi.",
+    "santiagoHeading": "No Caminho de Santiago, a mochila vai de táxi",
+    "routeLabel": "Caminho Português da Costa, do Porto a Santiago de Compostela",
+    "routeHere": "Estamos aqui",
+    "santiagoMore": "Tudo sobre o transporte de mochilas",
+    "servicesHeading": "Outros serviços",
+    "servicesAll": "Ver todos os serviços",
+    "electricHeading": "100% elétrico",
+    "electricText": "Toda a frota é 100% elétrica: viagens silenciosas e confortáveis.",
+    "electricVehicles": "{count, plural, one {# carro 100% elétrico} other {# carros 100% elétricos}}",
+    "electricSeats": "{count} lugares",
+    "electricSource": "Fonte: {source}, {date}",
+    "reviewsHeading": "O que dizem os clientes",
+    "reviewsRecommend": "{pct}% recomendam",
+    "reviewsCount": "{count, plural, one {# opinião no Facebook} other {# opiniões no Facebook}}",
+    "reviewsChecked": "Verificado em {date}",
+    "reviewsLink": "Ler as opiniões no Facebook",
+    "contactHeading": "Precisa de um táxi?",
+    "contactText": "Ligue ou envie uma mensagem pelo WhatsApp. Respondemos em português, inglês, francês e italiano."
+  },
+  "service": {
+    "intro": "Do Caminho de Santiago ao aeroporto: escolha o serviço e fale connosco.",
+    "breadcrumb": "Caminho de navegação",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Pedir este serviço",
+    "askWhatsapp": "Pedir pelo WhatsApp",
+    "gallery": "Fotos",
+    "prices": "Preços de referência",
+    "priceFrom": "Origem",
+    "priceTo": "Destino",
+    "price": "Preço",
+    "fromPrice": "a partir de {price}",
+    "pricesNote": "Preços indicativos. O preço final é combinado antes da viagem.",
+    "others": "Outros serviços",
+    "all": "Todos os serviços"
   }
 }

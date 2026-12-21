@@ -735,6 +735,13 @@ export interface Definicoe {
   morada: string;
   linguasFaladas?: ('pt' | 'en' | 'fr' | 'it' | 'es')[] | null;
   /**
+   * Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Sem "verde", "eco" nem "sustentável".
+   */
+  sobreNos?: {
+    titulo?: string | null;
+    texto?: string | null;
+  };
+  /**
    * Copie da página do Facebook ("X% recomendam (N críticas)"). Atualize de vez em quando e mude a data. Vazio = não aparece no site.
    */
   facebookAvaliacao?: {
@@ -801,6 +808,12 @@ export interface DefinicoesSelect<T extends boolean = true> {
   horario?: T;
   morada?: T;
   linguasFaladas?: T;
+  sobreNos?:
+    | T
+    | {
+        titulo?: T;
+        texto?: T;
+      };
   facebookAvaliacao?:
     | T
     | {

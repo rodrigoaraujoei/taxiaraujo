@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Seite nicht gefunden",
     "back": "Zur Startseite"
+  },
+  "home": {
+    "heroSubtitle": "Ihr Taxi in Viana do Castelo, rund um die Uhr.",
+    "spokenLead": "Wir sprechen",
+    "spokenFull": "Wir sprechen Portugiesisch, Englisch, Französisch und Italienisch.",
+    "whatsappDefault": "Hallo! Ich möchte ein Taxi bestellen.",
+    "santiagoHeading": "Auf dem Jakobsweg fährt Ihr Rucksack mit dem Taxi",
+    "routeLabel": "Portugiesischer Küstenweg, von Porto nach Santiago de Compostela",
+    "routeHere": "Hier sind wir",
+    "santiagoMore": "Alles zum Gepäcktransport",
+    "servicesHeading": "Weitere Leistungen",
+    "servicesAll": "Alle Leistungen ansehen",
+    "electricHeading": "100 % elektrisch",
+    "electricText": "Unsere ganze Flotte fährt 100 % elektrisch: leise und bequeme Fahrten.",
+    "electricVehicles": "{count, plural, one {# vollelektrisches Auto} other {# vollelektrische Autos}}",
+    "electricSeats": "{count} Sitzplätze",
+    "electricSource": "Quelle: {source}, {date}",
+    "reviewsHeading": "Das sagen unsere Fahrgäste",
+    "reviewsRecommend": "{pct} % empfehlen uns",
+    "reviewsCount": "{count, plural, one {# Bewertung auf Facebook} other {# Bewertungen auf Facebook}}",
+    "reviewsChecked": "Geprüft am {date}",
+    "reviewsLink": "Bewertungen auf Facebook lesen",
+    "contactHeading": "Brauchen Sie ein Taxi?",
+    "contactText": "Rufen Sie an oder schreiben Sie uns per WhatsApp. Wir antworten auf Portugiesisch, Englisch, Französisch und Italienisch."
+  },
+  "service": {
+    "intro": "Vom Jakobsweg bis zum Flughafen: Wählen Sie eine Leistung und melden Sie sich.",
+    "breadcrumb": "Brotkrümelnavigation",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Diese Leistung anfragen",
+    "askWhatsapp": "Per WhatsApp anfragen",
+    "gallery": "Fotos",
+    "prices": "Richtpreise",
+    "priceFrom": "Von",
+    "priceTo": "Nach",
+    "price": "Preis",
+    "fromPrice": "ab {price}",
+    "pricesNote": "Richtpreise. Der Endpreis wird vor der Fahrt vereinbart.",
+    "others": "Weitere Leistungen",
+    "all": "Alle Leistungen"
   }
 }

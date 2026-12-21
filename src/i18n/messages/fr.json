@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Page introuvable",
     "back": "Retour à l’accueil"
+  },
+  "home": {
+    "heroSubtitle": "Votre taxi à Viana do Castelo, 24 h/24.",
+    "spokenLead": "Nous parlons",
+    "spokenFull": "Nous parlons portugais, anglais, français et italien.",
+    "whatsappDefault": "Bonjour ! Je voudrais réserver un taxi.",
+    "santiagoHeading": "Sur le Chemin de Saint-Jacques, votre sac voyage en taxi",
+    "routeLabel": "Chemin portugais de la côte, de Porto à Saint-Jacques-de-Compostelle",
+    "routeHere": "Nous sommes ici",
+    "santiagoMore": "Tout sur le transport de sacs",
+    "servicesHeading": "Autres services",
+    "servicesAll": "Voir tous les services",
+    "electricHeading": "100 % électrique",
+    "electricText": "Toute notre flotte est 100 % électrique : des trajets silencieux et confortables.",
+    "electricVehicles": "{count, plural, one {# voiture 100 % électrique} other {# voitures 100 % électriques}}",
+    "electricSeats": "{count} places",
+    "electricSource": "Source : {source}, {date}",
+    "reviewsHeading": "Ce que disent nos clients",
+    "reviewsRecommend": "{pct} % nous recommandent",
+    "reviewsCount": "{count, plural, one {# avis sur Facebook} other {# avis sur Facebook}}",
+    "reviewsChecked": "Vérifié le {date}",
+    "reviewsLink": "Lire les avis sur Facebook",
+    "contactHeading": "Besoin d’un taxi ?",
+    "contactText": "Appelez-nous ou écrivez-nous sur WhatsApp. Nous répondons en portugais, anglais, français et italien."
+  },
+  "service": {
+    "intro": "Du Chemin de Saint-Jacques à l’aéroport : choisissez votre service et contactez-nous.",
+    "breadcrumb": "Fil d’Ariane",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Réserver ce service",
+    "askWhatsapp": "Réserver sur WhatsApp",
+    "gallery": "Photos",
+    "prices": "Prix indicatifs",
+    "priceFrom": "Départ",
+    "priceTo": "Arrivée",
+    "price": "Prix",
+    "fromPrice": "à partir de {price}",
+    "pricesNote": "Prix indicatifs. Le prix final est convenu avant le trajet.",
+    "others": "Autres services",
+    "all": "Tous les services"
   }
 }

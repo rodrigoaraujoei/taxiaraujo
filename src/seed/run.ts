@@ -13,6 +13,7 @@ import { getPayload } from 'payload'
 import config from '../payload.config'
 import { seedServicos } from './servicos'
 import { servicosDeEs } from './servicos-de-es'
+import { sobreNos } from './sobre-nos'
 import { seedTestemunhos } from './testemunhos'
 
 const locales = ['pt', 'en', 'fr', 'it', 'de', 'es'] as const
@@ -120,6 +121,15 @@ for (const [locale, morada, horario] of [
   ['es', 'Viana do Castelo, Portugal', 'Todos los días, 24 horas'],
 ] as const) {
   await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada, horario } })
+}
+// "Sobre nós": from brand_assets/textos.md (without "sem emissões": environmental claim) and
+// the old site. Example text for the owner's father to confirm ("empresa familiar").
+for (const [locale, titulo, paragrafos] of sobreNos) {
+  await payload.updateGlobal({
+    slug: 'definicoes',
+    locale,
+    data: { sobreNos: { titulo, texto: paragrafos.join('\n\n') } },
+  })
 }
 payload.logger.info('Definições de contacto')
 

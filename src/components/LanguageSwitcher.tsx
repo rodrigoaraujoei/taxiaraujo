@@ -8,19 +8,30 @@ import { Link, usePathname } from '@/i18n/navigation'
 import { htmlLang, languageNames, locales, type Locale } from '@/i18n/routing'
 
 import { Icon } from './Icon'
+import { useAlternateSlugs } from './LanguageAlternates'
 
 /** Links to the same page in each language. Names are written in their own language. */
 function useLanguageLinks() {
   const pathname = usePathname()
   const params = useParams()
   const current = useLocale() as Locale
-  // next-intl needs the dynamic params (e.g. a service slug) to rebuild the path.
+  const slugs = useAlternateSlugs()
+  // next-intl needs the dynamic params (e.g. a service slug) to rebuild the path. A service's
+  // slug is translated too, so the page tells us the slug for each language.
   const { locale: _locale, ...rest } = params as Record<string, string>
-  const href = (Object.keys(rest).length ? { pathname, params: rest } : pathname) as Parameters<
-    typeof Link
-  >[0]['href']
+  type Href = Parameters<typeof Link>[0]['href']
+  const hrefFor = (l: Locale): Href => {
+    if (!Object.keys(rest).length) return pathname as Href
+    const localized = slugs?.[l] ? { ...rest, slug: slugs[l] } : rest
+    return { pathname, params: localized } as Href
+  }
 
-  return locales.map((l) => ({ locale: l, href, name: languageNames[l], current: l === current }))
+  return locales.map((l) => ({
+    locale: l,
+    href: hrefFor(l),
+    name: languageNames[l],
+    current: l === current,
+  }))
 }
 
 /** Desktop: a disclosure button that opens the list of languages. */

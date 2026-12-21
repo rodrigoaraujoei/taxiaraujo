@@ -21,3 +21,7 @@ export const site = {
 export const telHref = `tel:${site.phoneE164}`
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}`
 export const mailtoHref = `mailto:${site.email}`
+
+/** WhatsApp link with a message already written (the visitor can still change it). */
+export const whatsappWithText = (text?: string | null) =>
+  text ? `${whatsappHref}?text=${encodeURIComponent(text)}` : whatsappHref

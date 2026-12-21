@@ -55,5 +55,45 @@
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "home": {
+    "heroSubtitle": "Your taxi in Viana do Castelo, 24 hours a day.",
+    "spokenLead": "We speak",
+    "spokenFull": "We speak Portuguese, English, French and Italian.",
+    "whatsappDefault": "Hello! I would like to book a taxi.",
+    "santiagoHeading": "On the Camino de Santiago, your backpack travels by taxi",
+    "routeLabel": "Portuguese Coastal Way, from Porto to Santiago de Compostela",
+    "routeHere": "We are here",
+    "santiagoMore": "Everything about backpack transfers",
+    "servicesHeading": "Other services",
+    "servicesAll": "See all services",
+    "electricHeading": "100% electric",
+    "electricText": "Our whole fleet is 100% electric: quiet, comfortable rides.",
+    "electricVehicles": "{count, plural, one {# 100% electric car} other {# 100% electric cars}}",
+    "electricSeats": "{count} seats",
+    "electricSource": "Source: {source}, {date}",
+    "reviewsHeading": "What our customers say",
+    "reviewsRecommend": "{pct}% recommend us",
+    "reviewsCount": "{count, plural, one {# review on Facebook} other {# reviews on Facebook}}",
+    "reviewsChecked": "Checked on {date}",
+    "reviewsLink": "Read the reviews on Facebook",
+    "contactHeading": "Need a taxi?",
+    "contactText": "Call or send a WhatsApp message. We answer in Portuguese, English, French and Italian."
+  },
+  "service": {
+    "intro": "From the Camino de Santiago to the airport: choose a service and get in touch.",
+    "breadcrumb": "Breadcrumb",
+    "photoPlaceholder": "Foto a substituir",
+    "ctaHeading": "Book this service",
+    "askWhatsapp": "Book on WhatsApp",
+    "gallery": "Photos",
+    "prices": "Reference prices",
+    "priceFrom": "From",
+    "priceTo": "To",
+    "price": "Price",
+    "fromPrice": "from {price}",
+    "pricesNote": "Prices are a guide. The final price is agreed before the trip.",
+    "others": "Other services",
+    "all": "All services"
   }
 }

@@ -60,9 +60,104 @@
   .on-light:focus-visible {
     outline-color: var(--color-brand-deep);
   }
+  /* On Azul Araújo surfaces the ring is ink (blue on blue would be under 3:1). */
+  .on-brand :focus-visible {
+    outline-color: var(--color-ink);
+  }
 
   [hidden] {
     display: none !important;
+  }
+}
+
+/*
+  Hero entrance (the one orchestrated moment of the site): the ring of the symbol draws itself
+  clockwise, the arrowhead and the bolt pop in, then the text arrives line by line.
+  stroke-dashoffset on a 64-80px SVG is a deliberate, cheap exception to transform/opacity.
+*/
+.hero-ring-arc {
+  stroke-dasharray: 100;
+  animation: ta-ring-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s both;
+}
+.hero-ring-head {
+  transform-box: fill-box;
+  transform-origin: 70% 70%;
+  animation: ta-pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s both;
+}
+.hero-bolt {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: ta-pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;
+}
+.hero-reveal {
+  animation: ta-fade-up 0.7s var(--ease-spring) both;
+}
+.hero-reveal-1 {
+  animation-delay: 0.45s;
+}
+.hero-reveal-2 {
+  animation-delay: 0.6s;
+}
+.hero-reveal-3 {
+  animation-delay: 0.72s;
+}
+.hero-reveal-4 {
+  animation-delay: 0.85s;
+}
+.hero-reveal-5 {
+  animation-delay: 1s;
+}
+
+@keyframes ta-ring-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ta-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ta-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ta-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Reduced motion: nothing moves or draws, the symbol and the text only fade in. */
+  .hero-ring-arc {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .hero-ring,
+  .hero-ring-head,
+  .hero-bolt,
+  .hero-reveal {
+    animation-name: ta-fade !important;
+    animation-duration: 0.6s !important;
+    animation-delay: 0.1s !important;
   }
 }
 
