@@ -561,6 +561,8 @@ p{
 .rw{
     margin-left: 100px;
     margin-right: 100px;
+    justify-content: center;
+    gap: 48px;
 }
 
 .counter-box{
