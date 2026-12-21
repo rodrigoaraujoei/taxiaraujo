@@ -28,7 +28,7 @@ export async function About({
   return (
     <section aria-labelledby="about-title" className="on-light">
       <div
-        className={`${container} grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-20`}
+        className={`${container} grid items-start gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-20`}
       >
         <div className="max-w-2xl">
           <h2 id="about-title" className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
@@ -43,7 +43,7 @@ export async function About({
             </p>
           ))}
         </div>
-        <Reveal>
+        <Reveal className="lg:sticky lg:top-28">
           {foto ? (
             <CmsPhoto
               foto={foto}

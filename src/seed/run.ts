@@ -122,13 +122,13 @@ for (const [locale, morada, horario] of [
 ] as const) {
   await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada, horario } })
 }
-// "Sobre nós": from brand_assets/textos.md (without "sem emissões": environmental claim) and
-// the old site. Example text for the owner's father to confirm ("empresa familiar").
+// "A nossa história": the owner's text (see sobre-nos.ts). The photo chosen in the admin is kept.
+const fotoSobreNos = (await payload.findGlobal({ slug: 'definicoes', depth: 0 })).sobreNos?.foto
 for (const [locale, titulo, paragrafos] of sobreNos) {
   await payload.updateGlobal({
     slug: 'definicoes',
     locale,
-    data: { sobreNos: { titulo, texto: paragrafos.join('\n\n') } },
+    data: { sobreNos: { titulo, texto: paragrafos.join('\n\n'), foto: fotoSobreNos } },
   })
 }
 payload.logger.info('Definições de contacto')
