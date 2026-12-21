@@ -119,6 +119,14 @@
   animation-delay: 1s;
 }
 
+/* Lightbox: the dialog fades in and each photo fades in when it changes. */
+.lightbox[open] {
+  animation: ta-fade 0.2s ease-out;
+}
+.lightbox-photo {
+  animation: ta-fade 0.25s ease-out;
+}
+
 @keyframes ta-ring-draw {
   from {
     stroke-dashoffset: 100;

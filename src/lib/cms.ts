@@ -87,6 +87,35 @@ export const getTestemunhos = cache(async (): Promise<Testemunho[]> => {
   return docs
 })
 
+/** Every photo, for the Fotos page (newest first when dated, otherwise in the order added). */
+export const getFotos = cache(async (locale: Locale): Promise<Foto[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'fotos',
+    locale,
+    depth: 0,
+    sort: ['-data', 'createdAt'],
+    limit: 300,
+    ...asVisitor,
+  })
+  return docs
+})
+
+/** Photos ticked "Mostrar na página inicial", for the home carousel. */
+export const getFotosDestaque = cache(async (locale: Locale): Promise<Foto[]> => {
+  const p = await payload()
+  const { docs } = await p.find({
+    collection: 'fotos',
+    locale,
+    depth: 0,
+    where: { destaque: { equals: true } },
+    sort: ['-data', 'createdAt'],
+    limit: 24,
+    ...asVisitor,
+  })
+  return docs
+})
+
 export const getFotosDoServico = cache(async (locale: Locale, id: number): Promise<Foto[]> => {
   const p = await payload()
   const { docs } = await p.find({

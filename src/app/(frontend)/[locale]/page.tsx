@@ -5,13 +5,15 @@ import { About } from '@/components/home/About'
 import { ContactBand } from '@/components/home/ContactBand'
 import { ElectricSection, hasFleetData } from '@/components/home/ElectricSection'
 import { Hero } from '@/components/home/Hero'
+import { HomePhotos } from '@/components/home/HomePhotos'
 import { Reviews } from '@/components/home/Reviews'
 import { SantiagoRoute } from '@/components/home/SantiagoRoute'
 import { ServiceList } from '@/components/ServiceList'
 import { container } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { getDefinicoes, getFrota, getServicos, getTestemunhos } from '@/lib/cms'
+import { getDefinicoes, getFotosDestaque, getFrota, getServicos, getTestemunhos } from '@/lib/cms'
+import { toPhotoItems } from '@/lib/photos'
 import { pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -26,11 +28,12 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale)
   const t = await getTranslations({ locale })
 
-  const [servicos, definicoes, frota, testemunhos] = await Promise.all([
+  const [servicos, definicoes, frota, testemunhos, destaques] = await Promise.all([
     getServicos(locale),
     getDefinicoes(locale),
     getFrota(locale),
     getTestemunhos(),
+    getFotosDestaque(locale),
   ])
 
   // The highlighted service (Caminho de Santiago) gets its own section; the rest follow.
@@ -66,6 +69,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </section>
       ) : null}
+
+      <HomePhotos locale={locale} photos={toPhotoItems(destaques)} />
 
       {hasFleetData(frota) ? <ElectricSection locale={locale} frota={frota} /> : null}
 

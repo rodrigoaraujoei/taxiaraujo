@@ -1,13 +1,7 @@
 import Image from 'next/image'
 
+import { localPath } from '@/lib/photos'
 import type { Foto } from '@/payload-types'
-
-/**
- * Payload returns absolute URLs when serverURL is set; next/image serves them as local files
- * (localPatterns in next.config), so only the path is kept.
- */
-const localPath = (url: string | null | undefined) =>
-  url ? url.replace(/^https?:\/\/[^/]+/, '') : url
 
 /** A photo from the CMS (WebP sizes made on upload; next/image adds AVIF). */
 export function CmsPhoto({

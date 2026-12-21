@@ -78,7 +78,11 @@
     "reviewsChecked": "Verificato il {date}",
     "reviewsLink": "Leggi le recensioni su Facebook",
     "contactHeading": "Ti serve un taxi?",
-    "contactText": "Chiamaci o scrivici su WhatsApp. Rispondiamo in portoghese, inglese, francese e italiano."
+    "contactText": "Chiamaci o scrivici su WhatsApp. Rispondiamo in portoghese, inglese, francese e italiano.",
+    "photosHeading": "I nostri viaggi in foto",
+    "photosAll": "Vedi tutte le foto",
+    "carouselPrev": "Foto precedenti",
+    "carouselNext": "Altre foto"
   },
   "service": {
     "intro": "Dal Cammino di Santiago all’aeroporto: scegli il servizio e contattaci.",
@@ -95,5 +99,20 @@
     "pricesNote": "Prezzi indicativi. Il prezzo finale si concorda prima del viaggio.",
     "others": "Altri servizi",
     "all": "Tutti i servizi"
+  },
+  "photos": {
+    "intro": "Foto reali dei nostri viaggi e della nostra flotta.",
+    "filterLabel": "Filtra per servizio",
+    "all": "Tutte",
+    "fleet": "La nostra flotta",
+    "count": "{count, plural, one {# foto} other {# foto}}",
+    "empty": "Non ci sono ancora foto.",
+    "open": "Ingrandisci la foto",
+    "close": "Chiudi",
+    "prev": "Foto precedente",
+    "next": "Foto successiva",
+    "position": "{current} di {total}",
+    "dialog": "Foto ingrandita",
+    "credit": "Foto: {name}"
   }
 }

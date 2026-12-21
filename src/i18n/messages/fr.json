@@ -78,7 +78,11 @@
     "reviewsChecked": "Vérifié le {date}",
     "reviewsLink": "Lire les avis sur Facebook",
     "contactHeading": "Besoin d’un taxi ?",
-    "contactText": "Appelez-nous ou écrivez-nous sur WhatsApp. Nous répondons en portugais, anglais, français et italien."
+    "contactText": "Appelez-nous ou écrivez-nous sur WhatsApp. Nous répondons en portugais, anglais, français et italien.",
+    "photosHeading": "Nos trajets en photos",
+    "photosAll": "Voir toutes les photos",
+    "carouselPrev": "Photos précédentes",
+    "carouselNext": "Photos suivantes"
   },
   "service": {
     "intro": "Du Chemin de Saint-Jacques à l’aéroport : choisissez votre service et contactez-nous.",
@@ -95,5 +99,20 @@
     "pricesNote": "Prix indicatifs. Le prix final est convenu avant le trajet.",
     "others": "Autres services",
     "all": "Tous les services"
+  },
+  "photos": {
+    "intro": "Des photos réelles de nos trajets et de notre flotte.",
+    "filterLabel": "Filtrer par service",
+    "all": "Toutes",
+    "fleet": "Notre flotte",
+    "count": "{count, plural, one {# photo} other {# photos}}",
+    "empty": "Pas encore de photos.",
+    "open": "Agrandir la photo",
+    "close": "Fermer",
+    "prev": "Photo précédente",
+    "next": "Photo suivante",
+    "position": "{current} sur {total}",
+    "dialog": "Photo agrandie",
+    "credit": "Photo : {name}"
   }
 }

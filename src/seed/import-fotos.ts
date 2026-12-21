@@ -8,6 +8,8 @@
  * Choices agreed with the owner (2026-12-21): photos of the previous (non-electric) fleet only
  * appear in the tourist-trips gallery, captioned as the previous fleet; photos of the family
  * home's surroundings, the old logo and a photo of the driver holding a phone are not imported.
+ * The electric fleet and a few tourist photos are shown on the home page; the photo of the
+ * three electric cars goes in "Sobre nós". All of this can be changed in the admin afterwards.
  */
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -52,7 +54,6 @@ const entries: Entry[] = [
   },
   {
     file: '3.jpg',
-    destaque: true,
     alt: {
       pt: 'Três táxis da Táxi Araújo estacionados lado a lado; à frente, um Kia e-Niro 100% elétrico',
       en: 'Three Táxi Araújo taxis parked side by side, with a 100% electric Kia e-Niro in front',
@@ -64,6 +65,7 @@ const entries: Entry[] = [
   },
   {
     file: 'araujo.jpg',
+    frotaAnterior: true,
     alt: {
       pt: 'Motorista da Táxi Araújo junto ao táxi, em frente ao Santuário de Santa Luzia',
       en: 'Táxi Araújo driver next to the taxi, in front of the Santa Luzia Sanctuary',
@@ -100,6 +102,7 @@ const entries: Entry[] = [
   {
     file: 'castelo1.jpg',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Paço dos Duques de Bragança e as suas chaminés, em Guimarães, com visitantes no pátio',
       en: 'The Palace of the Dukes of Braganza and its chimneys, Guimarães, with visitors in the courtyard',
@@ -112,6 +115,7 @@ const entries: Entry[] = [
   {
     file: 'aveiro.jpg',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Casas às riscas coloridas e passeio na Costa Nova, em Ílhavo, perto de Aveiro',
       en: 'Colourful striped houses and promenade at Costa Nova, Ílhavo, near Aveiro',
@@ -137,6 +141,7 @@ const entries: Entry[] = [
   {
     file: 'costanova.jpg',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Placa da Praia da Costa Nova junto ao passeio',
       en: 'Praia da Costa Nova beach sign by the promenade',
@@ -149,6 +154,7 @@ const entries: Entry[] = [
   {
     file: 'fatima.jpg',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Recinto do Santuário de Fátima, com a Basílica ao fundo',
       en: 'The Sanctuary of Fátima, with the Basilica in the background',
@@ -161,6 +167,7 @@ const entries: Entry[] = [
   {
     file: 'guarda.png',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Letras gigantes "GUARDA" em frente à Sé da Guarda',
       en: 'Giant "GUARDA" letters in front of Guarda Cathedral',
@@ -173,6 +180,7 @@ const entries: Entry[] = [
   {
     file: 'regua.jpg',
     turismo: true,
+    destaque: true,
     alt: {
       pt: 'Placa da estrada N108 a indicar Régua a 10 km, com o vale do Douro ao fundo',
       en: 'N108 road sign showing Régua 10 km, with the Douro valley behind',
@@ -363,6 +371,21 @@ if (!turismo.fotoPrincipal) {
       data: { fotoPrincipal: foto.id },
     })
     payload.logger.info('Main photo of "Viagens turísticas": aveiro')
+  }
+}
+
+// "Sobre nós" gets the photo of the electric fleet if it has none yet (its text says the
+// whole fleet is now electric, so it must not show a previous-fleet car).
+const definicoes = await payload.findGlobal({ slug: 'definicoes', depth: 0 })
+if (!definicoes.sobreNos?.foto) {
+  const res = await payload.find({ collection: 'fotos', where: { filename: { like: '3' } } })
+  const foto = res.docs.find((d) => d.filename && path.parse(d.filename).name === '3')
+  if (foto) {
+    await payload.updateGlobal({
+      slug: 'definicoes',
+      data: { sobreNos: { ...definicoes.sobreNos, foto: foto.id } },
+    })
+    payload.logger.info('Photo of "Sobre nós": 3')
   }
 }
 

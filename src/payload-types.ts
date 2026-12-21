@@ -740,6 +740,10 @@ export interface Definicoe {
   sobreNos?: {
     titulo?: string | null;
     texto?: string | null;
+    /**
+     * Aparece ao lado do texto. Vazio = espaço "Foto a substituir".
+     */
+    foto?: (number | null) | Foto;
   };
   /**
    * Copie da página do Facebook ("X% recomendam (N críticas)"). Atualize de vez em quando e mude a data. Vazio = não aparece no site.
@@ -813,6 +817,7 @@ export interface DefinicoesSelect<T extends boolean = true> {
     | {
         titulo?: T;
         texto?: T;
+        foto?: T;
       };
   facebookAvaliacao?:
     | T

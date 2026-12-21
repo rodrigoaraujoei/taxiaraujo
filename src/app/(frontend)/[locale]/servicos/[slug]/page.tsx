@@ -8,6 +8,7 @@ import { ContactBand } from '@/components/home/ContactBand'
 import { Icon } from '@/components/Icon'
 import { SetAlternateSlugs } from '@/components/LanguageAlternates'
 import { CmsPhoto, PhotoSlot } from '@/components/Photo'
+import { PhotoGallery } from '@/components/photos/PhotoGallery'
 import { ServiceIcon } from '@/components/ServiceIcon'
 import { ServiceList } from '@/components/ServiceList'
 import { btn, container } from '@/components/ui'
@@ -23,6 +24,7 @@ import {
   getServicoSlugs,
   getTarifasDoServico,
 } from '@/lib/cms'
+import { toPhotoItems } from '@/lib/photos'
 import { pageMetadata } from '@/lib/seo'
 import { telHref, whatsappWithText } from '@/lib/site'
 
@@ -165,22 +167,9 @@ export default async function ServicePage({ params }: Props) {
               <h2 id="gallery-title" className="text-3xl font-bold">
                 {t('service.gallery')}
               </h2>
-              <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
-                {gallery.map((f) => (
-                  <li key={f.id}>
-                    <figure>
-                      <CmsPhoto
-                        foto={f}
-                        sizes="(min-width: 768px) 33vw, 50vw"
-                        className="aspect-square w-full rounded-m object-cover"
-                      />
-                      {f.legenda ? (
-                        <figcaption className="mt-2 text-sm text-ink-soft">{f.legenda}</figcaption>
-                      ) : null}
-                    </figure>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-6">
+                <PhotoGallery photos={toPhotoItems(gallery)} />
+              </div>
             </section>
           ) : null}
 

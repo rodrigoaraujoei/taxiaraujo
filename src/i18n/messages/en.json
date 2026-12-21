@@ -78,7 +78,11 @@
     "reviewsChecked": "Checked on {date}",
     "reviewsLink": "Read the reviews on Facebook",
     "contactHeading": "Need a taxi?",
-    "contactText": "Call or send a WhatsApp message. We answer in Portuguese, English, French and Italian."
+    "contactText": "Call or send a WhatsApp message. We answer in Portuguese, English, French and Italian.",
+    "photosHeading": "Our trips in photos",
+    "photosAll": "See all photos",
+    "carouselPrev": "Previous photos",
+    "carouselNext": "More photos"
   },
   "service": {
     "intro": "From the Camino de Santiago to the airport: choose a service and get in touch.",
@@ -95,5 +99,20 @@
     "pricesNote": "Prices are a guide. The final price is agreed before the trip.",
     "others": "Other services",
     "all": "All services"
+  },
+  "photos": {
+    "intro": "Real photos of our trips and our fleet.",
+    "filterLabel": "Filter by service",
+    "all": "All",
+    "fleet": "Our fleet",
+    "count": "{count, plural, one {# photo} other {# photos}}",
+    "empty": "No photos yet.",
+    "open": "Enlarge photo",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "position": "{current} of {total}",
+    "dialog": "Enlarged photo",
+    "credit": "Photo: {name}"
   }
 }

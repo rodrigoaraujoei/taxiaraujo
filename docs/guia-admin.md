@@ -83,6 +83,15 @@ Em francês, ponha um espaço antes de `: ; ! ?` e em `100 %` (ex.: `Bonjour !`)
 
 O site encolhe as fotos sozinho e apaga a localização GPS guardada nelas.
 
+**Onde aparecem as fotos:**
+
+- **Página Fotos**: todas, com botões para filtrar por serviço. As fotos sem serviço aparecem em "A nossa frota".
+- **Página de cada serviço**: as fotos desse serviço. A **Foto principal** escolhe-se no próprio serviço.
+- **Página inicial**: as fotos com **Mostrar na página inicial** marcado, numa fila que se desliza para o lado.
+- **Sobre nós**: em **Contactos e definições → Sobre nós → Foto**.
+
+Fotos com carros que já não são da frota (Dacia, Toyota): escreva na **Legenda** "Viatura da frota anterior", para ninguém pensar que ainda são da frota elétrica.
+
 ---
 
 ## 6. Mudar um serviço

@@ -1,9 +1,10 @@
 import { getTranslations } from 'next-intl/server'
 
-import { PhotoSlot } from '@/components/Photo'
+import { CmsPhoto, PhotoSlot } from '@/components/Photo'
 import { Reveal } from '@/components/Reveal'
 import { container } from '@/components/ui'
 import type { Locale } from '@/i18n/routing'
+import { asFoto } from '@/lib/cms'
 import type { Definicoe } from '@/payload-types'
 
 /** "Sobre nós" from the CMS (Contactos e definições). Hidden when the text is empty. */
@@ -22,6 +23,7 @@ export async function About({
 
   const t = await getTranslations({ locale, namespace: 'service' })
   const [lead, ...rest] = paragraphs
+  const foto = asFoto(sobreNos.foto)
 
   return (
     <section aria-labelledby="about-title" className="on-light">
@@ -42,10 +44,18 @@ export async function About({
           ))}
         </div>
         <Reveal>
-          <PhotoSlot
-            label={t('photoPlaceholder')}
-            className="aspect-[4/3] w-full lg:aspect-[4/5]"
-          />
+          {foto ? (
+            <CmsPhoto
+              foto={foto}
+              sizes="(min-width: 1024px) 440px, 100vw"
+              className="aspect-[4/3] w-full rounded-l object-cover shadow-floating lg:aspect-[4/5]"
+            />
+          ) : (
+            <PhotoSlot
+              label={t('photoPlaceholder')}
+              className="aspect-[4/3] w-full lg:aspect-[4/5]"
+            />
+          )}
         </Reveal>
       </div>
     </section>

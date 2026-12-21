@@ -78,7 +78,11 @@
     "reviewsChecked": "Geprüft am {date}",
     "reviewsLink": "Bewertungen auf Facebook lesen",
     "contactHeading": "Brauchen Sie ein Taxi?",
-    "contactText": "Rufen Sie an oder schreiben Sie uns per WhatsApp. Wir antworten auf Portugiesisch, Englisch, Französisch und Italienisch."
+    "contactText": "Rufen Sie an oder schreiben Sie uns per WhatsApp. Wir antworten auf Portugiesisch, Englisch, Französisch und Italienisch.",
+    "photosHeading": "Unsere Fahrten in Bildern",
+    "photosAll": "Alle Fotos ansehen",
+    "carouselPrev": "Vorherige Fotos",
+    "carouselNext": "Weitere Fotos"
   },
   "service": {
     "intro": "Vom Jakobsweg bis zum Flughafen: Wählen Sie eine Leistung und melden Sie sich.",
@@ -95,5 +99,20 @@
     "pricesNote": "Richtpreise. Der Endpreis wird vor der Fahrt vereinbart.",
     "others": "Weitere Leistungen",
     "all": "Alle Leistungen"
+  },
+  "photos": {
+    "intro": "Echte Fotos unserer Fahrten und unserer Flotte.",
+    "filterLabel": "Nach Leistung filtern",
+    "all": "Alle",
+    "fleet": "Unsere Flotte",
+    "count": "{count, plural, one {# Foto} other {# Fotos}}",
+    "empty": "Noch keine Fotos.",
+    "open": "Foto vergrößern",
+    "close": "Schließen",
+    "prev": "Vorheriges Foto",
+    "next": "Nächstes Foto",
+    "position": "{current} von {total}",
+    "dialog": "Vergrößertes Foto",
+    "credit": "Foto: {name}"
   }
 }
