@@ -23,7 +23,7 @@ export const Servicos: CollectionConfig = {
   defaultSort: 'ordem',
   admin: {
     useAsTitle: 'titulo',
-    defaultColumns: ['titulo', 'ordem', 'destaque', 'updatedAt'],
+    defaultColumns: ['titulo', 'ordem', 'destaque', 'revisto', 'updatedAt'],
     group: 'Conteúdo do site',
     description:
       'Os serviços que aparecem no site. Escreva primeiro em Português; depois mude a língua no topo da página para traduzir.',
@@ -118,6 +118,17 @@ export const Servicos: CollectionConfig = {
       label: 'Destacar na página inicial',
       defaultValue: false,
       admin: { position: 'sidebar', description: 'Mostra este serviço em maior destaque.' },
+    },
+    {
+      name: 'revisto',
+      type: 'checkbox',
+      label: 'Texto confirmado pela empresa',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço nas 4 línguas.',
+      },
     },
     {
       name: 'mensagemWhatsapp',

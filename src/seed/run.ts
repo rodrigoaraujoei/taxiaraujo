@@ -54,7 +54,8 @@ for (const s of seedServicos) {
     limit: 1,
   })
 
-  const shared = { icone: s.icone, ordem: s.ordem, destaque: s.destaque }
+  // revisto: false until the owner's father has checked the example texts in the admin.
+  const shared = { icone: s.icone, ordem: s.ordem, destaque: s.destaque, revisto: false }
   const id =
     existing.docs[0]?.id ??
     (
@@ -85,6 +86,7 @@ await payload.updateGlobal({
     whatsapp: '351926045402',
     email: 'booking@taxiaraujo.com',
     morada: 'Viana do Castelo, Portugal',
+    horario: 'Todos os dias, 24 horas',
     linguasFaladas: ['pt', 'en', 'fr', 'it'],
     redes: {
       facebook: 'https://www.facebook.com/vianataxiaraujo',
@@ -92,21 +94,25 @@ await payload.updateGlobal({
     },
   },
 })
-for (const [locale, morada] of [
-  ['en', 'Viana do Castelo, Portugal'],
-  ['fr', 'Viana do Castelo, Portugal'],
-  ['it', 'Viana do Castelo, Portogallo'],
+// Owner (2026-12-21): open 24 hours.
+for (const [locale, morada, horario] of [
+  ['en', 'Viana do Castelo, Portugal', 'Every day, 24 hours'],
+  ['fr', 'Viana do Castelo, Portugal', 'Tous les jours, 24\u00a0h/24'],
+  ['it', 'Viana do Castelo, Portogallo', 'Tutti i giorni, 24 ore su 24'],
 ] as const) {
-  await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada } })
+  await payload.updateGlobal({ slug: 'definicoes', locale, data: { morada, horario } })
 }
 payload.logger.info('Definições de contacto')
 
-// Owner's figures (2026-12-21): two electric cars, a Kia EV3 and a Kia e-Niro.
+// Owner's figures (2026-12-21): two electric cars, a Kia EV3 and a Kia e-Niro, 5 seats each.
 await payload.updateGlobal({
   slug: 'frota',
   data: {
     veiculosEletricos: 2,
-    veiculos: [{ modelo: 'Kia EV3' }, { modelo: 'Kia e-Niro' }],
+    veiculos: [
+      { modelo: 'Kia EV3', lugares: 5 },
+      { modelo: 'Kia e-Niro', lugares: 5 },
+    ],
   },
 })
 payload.logger.info('Frota')

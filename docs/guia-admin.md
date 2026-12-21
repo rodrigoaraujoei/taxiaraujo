@@ -97,8 +97,10 @@ O site encolhe as fotos sozinho e apaga a localização GPS guardada nelas.
    - **Destacar na página inicial**: dá mais destaque ao serviço.
 3. Carregue em **Guardar** e traduza (ponto 4).
 
-Os textos que dizem **[TODO: …]** são informação que ainda falta confirmar, como zonas, preços ou
-aeroportos. Substitua-os pela informação certa. Nunca invente números.
+**Os textos iniciais dos serviços são exemplos.** Foram escritos para se ver o site completo,
+mas podem ter informação errada (por exemplo, aeroportos ou etapas do Caminho). Leia cada serviço
+nas 4 línguas, corrija o que não estiver certo e, no fim, marque **"Texto confirmado pela empresa"**.
+Na lista de serviços, a coluna com esse nome mostra os que ainda faltam rever. Nunca invente preços.
 
 Não mude o **Endereço da página (slug)** de um serviço já publicado: os links antigos deixam de funcionar.
 

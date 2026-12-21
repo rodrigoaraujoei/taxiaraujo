@@ -186,6 +186,10 @@ export interface Servico {
    */
   destaque?: boolean | null;
   /**
+   * Os textos iniciais são exemplos. Marque depois de ler e corrigir o serviço nas 4 línguas.
+   */
+  revisto?: boolean | null;
+  /**
    * Texto que já aparece escrito quando o cliente carrega em "WhatsApp" na página deste serviço. Traduza para cada língua.
    */
   mensagemWhatsapp?: string | null;
@@ -492,6 +496,7 @@ export interface ServicosSelect<T extends boolean = true> {
   fotoPrincipal?: T;
   ordem?: T;
   destaque?: T;
+  revisto?: T;
   mensagemWhatsapp?: T;
   updatedAt?: T;
   createdAt?: T;
