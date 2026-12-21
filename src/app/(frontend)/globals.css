@@ -89,6 +89,17 @@
   transform-origin: 50% 50%;
   animation: ta-pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both;
 }
+/* Once drawn, the symbol turns once like a coin; the darker layers behind give it thickness. */
+.hero-coin-stage {
+  perspective: 320px;
+}
+.hero-coin {
+  transform-style: preserve-3d;
+  animation: ta-coin-turn 1.4s var(--ease-spring) 1.75s both;
+}
+.hero-coin-edge {
+  animation: ta-fade 0.2s linear 1.6s both;
+}
 .hero-reveal {
   animation: ta-fade-up 0.7s var(--ease-spring) both;
 }
@@ -136,6 +147,14 @@
     transform: none;
   }
 }
+@keyframes ta-coin-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
 @keyframes ta-fade {
   from {
     opacity: 0;
@@ -150,6 +169,12 @@
   .hero-ring-arc {
     animation: none !important;
     stroke-dashoffset: 0;
+  }
+  .hero-coin {
+    animation: none !important;
+  }
+  .hero-coin-edge {
+    display: none;
   }
   .hero-ring,
   .hero-ring-head,

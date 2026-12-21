@@ -168,11 +168,16 @@ export default async function ServicePage({ params }: Props) {
               <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
                 {gallery.map((f) => (
                   <li key={f.id}>
-                    <CmsPhoto
-                      foto={f}
-                      sizes="(min-width: 768px) 33vw, 50vw"
-                      className="aspect-square w-full rounded-m object-cover"
-                    />
+                    <figure>
+                      <CmsPhoto
+                        foto={f}
+                        sizes="(min-width: 768px) 33vw, 50vw"
+                        className="aspect-square w-full rounded-m object-cover"
+                      />
+                      {f.legenda ? (
+                        <figcaption className="mt-2 text-sm text-ink-soft">{f.legenda}</figcaption>
+                      ) : null}
+                    </figure>
                   </li>
                 ))}
               </ul>

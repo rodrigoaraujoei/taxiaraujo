@@ -1,8 +1,7 @@
 import { getTranslations } from 'next-intl/server'
-import Image from 'next/image'
 
 import { Icon } from '@/components/Icon'
-import { Reveal } from '@/components/Reveal'
+import { SantiagoMap } from '@/components/home/SantiagoMap'
 import { btn, container } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
@@ -30,17 +29,24 @@ const stops = [
   'Santiago de Compostela',
 ].reverse()
 const HERE = 'Viana do Castelo'
-const localName = (stop: string, locale: Locale) =>
-  stop === 'Porto' && locale === 'es' ? 'Oporto' : stop
+/**
+ * Place names stay in their official form (Galician in Galicia, Portuguese in Portugal),
+ * except where a language has its own well-established name for the place.
+ */
+const EXONYMS: Partial<Record<Locale, Record<string, string>>> = {
+  fr: { 'Santiago de Compostela': 'Saint-Jacques-de-Compostelle' },
+  it: { 'Santiago de Compostela': 'Santiago di Compostela' },
+  es: { Porto: 'Oporto' },
+}
+const localName = (stop: string, locale: Locale) => EXONYMS[locale]?.[stop] ?? stop
 
 export async function SantiagoRoute({ locale, servico }: { locale: Locale; servico: Servico }) {
   const t = await getTranslations({ locale })
-  const last = stops.length - 1
 
   return (
     <section aria-labelledby="santiago-title" className="on-light bg-mist">
       <div
-        className={`${container} grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_minmax(0,420px)] lg:gap-20`}
+        className={`${container} grid gap-12 py-16 sm:py-24 lg:grid-cols-[1fr_minmax(0,480px)] lg:gap-20`}
       >
         <div className="max-w-xl self-center">
           <h2
@@ -64,61 +70,16 @@ export async function SantiagoRoute({ locale, servico }: { locale: Locale; servi
           </div>
         </div>
 
-        <Reveal>
-          <p
-            aria-hidden="true"
-            className="mb-2 ml-0.5 flex items-center gap-1 font-display text-sm font-bold text-ink-soft"
-          >
-            <span className="text-brand-deep">▲</span> N
-          </p>
-          <ol
-            aria-label={t('home.routeLabel')}
-            className="relative ml-2 border-l-4 border-brand py-1 pl-8"
-          >
-            {stops.map((stop, i) => {
-              const here = stop === HERE
-              const end = i === 0 || i === last
-              return (
-                <li key={stop} className={`relative ${here ? 'my-5' : 'py-1.5'}`}>
-                  {here ? (
-                    <>
-                      <Image
-                        src="/brand/logos/svg/simbolo-fundo-claro.svg"
-                        alt=""
-                        width={40}
-                        height={40}
-                        unoptimized
-                        className="absolute top-1/2 -left-[3.25rem] size-10 -translate-y-1/2 rounded-full bg-white shadow-elevated"
-                      />
-                      <span className="block font-display text-2xl font-extrabold">
-                        {localName(stop, locale)}
-                      </span>
-                      <span className="mt-1 inline-block rounded-full bg-ink px-3 py-0.5 text-sm font-semibold text-white">
-                        {t('home.routeHere')}
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-1/2 -translate-y-1/2 rounded-full border-4 border-brand bg-white ${
-                          end ? '-left-[2.6rem] size-5' : '-left-[2.4rem] size-3.5'
-                        }`}
-                      />
-                      <span
-                        className={
-                          end ? 'font-display text-lg font-bold' : 'text-base text-ink-soft'
-                        }
-                      >
-                        {localName(stop, locale)}
-                      </span>
-                    </>
-                  )}
-                </li>
-              )
-            })}
-          </ol>
-        </Reveal>
+        <SantiagoMap
+          routeLabel={t('home.routeLabel')}
+          hereLabel={t('home.routeHere')}
+          stops={stops.map((stop, i) => ({
+            key: stop,
+            name: localName(stop, locale),
+            here: stop === HERE,
+            end: i === 0 || i === stops.length - 1,
+          }))}
+        />
       </div>
     </section>
   )

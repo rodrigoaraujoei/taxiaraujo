@@ -93,7 +93,8 @@ export const getFotosDoServico = cache(async (locale: Locale, id: number): Promi
     collection: 'fotos',
     locale,
     where: { servico: { equals: id } },
-    sort: '-data',
+    // Newest first when dated; otherwise in the order they were added (the owner's order).
+    sort: ['-data', 'createdAt'],
     limit: 24,
     ...asVisitor,
   })
