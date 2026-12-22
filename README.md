@@ -91,7 +91,10 @@ O `migrate:create` não precisa de ligação à base de dados: compara com a mig
 1. Crie um projeto no Railway na região **EU West (Amsterdão)**: a política de privacidade diz que os dados ficam na União Europeia.
 2. Adicione uma base de dados **Postgres**.
 3. Adicione um **Storage Bucket**, para as fotos. Sem ele, as fotos enviadas perdem-se a cada deploy.
-4. Adicione o serviço do site a partir do GitHub (este repositório). O `railway.json` já define o build e o arranque (`payload migrate`, depois `next start`).
+4. Adicione o serviço do site a partir do GitHub (este repositório). Em **Settings → Source**, escolha o branch onde está o site Next.js. O `railway.json` já define o build e o arranque (`payload migrate`, depois `next start`).
+5. Em **Settings → Networking**, carregue em **Generate Domain** para ter um endereço `….up.railway.app` de teste.
+
+No Railway, o build não tem acesso à base de dados (a rede privada só existe com o site a correr). Por isso o `railway.json` faz o build com `SKIP_DB_AT_BUILD=1`: as páginas não são geradas no build, mas na primeira visita, e ficam guardadas em cache. Quando alguém grava no painel, a cache é renovada.
 
 ### Variáveis do serviço do site
 
@@ -120,7 +123,7 @@ npm run seed                 # serviços, textos e testemunhos
 $env:FOTOS_DIR = "fotos-para-importar"; npx payload run src/seed/import-fotos.ts
 ```
 
-Feche o terminal no fim: as variáveis desaparecem com ele. Depois, em `https://taxiaraujo.com/admin`:
+Feche o terminal no fim: as variáveis desaparecem com ele. Depois carregue em **Restart** no serviço do site, no Railway: o conteúdo carregado a partir do PC não renova a cache das páginas que já tenham sido abertas. Por fim, em `https://taxiaraujo.com/admin`:
 
 1. Crie a conta de administrador e ative o 2FA.
 2. Em **Testemunhos**, assinale "Autorizado a publicar" nos testemunhos que o dono autorizou. O seed cria-os todos escondidos.

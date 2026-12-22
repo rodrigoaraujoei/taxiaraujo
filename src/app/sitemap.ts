@@ -4,8 +4,9 @@ import { locales, type StaticPathname } from '@/i18n/routing'
 import { getServicos, getServicoSlugs } from '@/lib/cms'
 import { absoluteUrl, languagesFor, type PageHref } from '@/lib/seo'
 
-// Rebuilt at most once an hour, so new services appear without a deploy.
-export const revalidate = 3600
+// Built on each request (cheap, and the database is not reachable while building on Railway),
+// so new services appear without a deploy.
+export const dynamic = 'force-dynamic'
 
 const pages: StaticPathname[] = [
   '/',

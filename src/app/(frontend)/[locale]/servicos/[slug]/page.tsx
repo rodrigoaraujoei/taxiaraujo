@@ -27,12 +27,14 @@ import {
 } from '@/lib/cms'
 import { toPhotoItems } from '@/lib/photos'
 import { serviceJsonLd } from '@/lib/jsonld'
+import { skipDbAtBuild } from '@/lib/build'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
 import { telHref, whatsappWithText } from '@/lib/site'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  if (skipDbAtBuild) return []
   const locale = hasLocale(routing.locales, params?.locale) ? params.locale : routing.defaultLocale
   const servicos = await getServicos(locale)
   return servicos.filter((s) => s.slug).map((s) => ({ slug: s.slug as string }))

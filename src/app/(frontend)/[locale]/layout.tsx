@@ -7,6 +7,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { SiteHeader } from '@/components/SiteHeader'
 import { htmlLang, routing, type Locale } from '@/i18n/routing'
+import { skipDbAtBuild } from '@/lib/build'
 import { site } from '@/lib/site'
 
 import { inter, outfit } from '../fonts'
@@ -15,6 +16,7 @@ import '../globals.css'
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> }
 
 export function generateStaticParams() {
+  if (skipDbAtBuild) return []
   return routing.locales.map((locale) => ({ locale }))
 }
 
