@@ -5,6 +5,7 @@ import heroPhoto from '@/assets/hero-frota.jpeg'
 import { HeroSymbol } from '@/components/home/HeroSymbol'
 import { Icon } from '@/components/Icon'
 import { btn, container } from '@/components/ui'
+import { Signature } from '@/components/Signature'
 import type { Locale } from '@/i18n/routing'
 import { telHref, whatsappWithText } from '@/lib/site'
 
@@ -38,7 +39,7 @@ export async function Hero({ locale }: { locale: Locale }) {
           {t('home.heroSubtitle')}
         </p>
         <p className="hero-reveal hero-reveal-3 mt-3 font-display text-lg font-semibold text-white">
-          {t('footer.signature')}
+          <Signature text={t('footer.signature')} />
         </p>
 
         <div className="hero-reveal hero-reveal-4 mt-8 flex flex-col gap-3 sm:flex-row">

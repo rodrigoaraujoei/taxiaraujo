@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation'
 import { mailtoHref, site, telHref, whatsappHref } from '@/lib/site'
 
 import { Icon, type IconName } from './Icon'
+import { Signature } from './Signature'
 
 function FooterLink({
   href,
@@ -42,7 +43,9 @@ export function SiteFooter() {
             unoptimized
             className="h-11 w-auto"
           />
-          <p className="max-w-xs text-on-dark-soft">{t('footer.signature')}</p>
+          <p className="max-w-xs text-on-dark-soft">
+            <Signature text={t('footer.signature')} />
+          </p>
         </div>
 
         <section aria-labelledby="footer-contact">
