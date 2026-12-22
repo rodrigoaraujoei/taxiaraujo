@@ -230,7 +230,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"telefone_internacional" varchar DEFAULT '+351926045402' NOT NULL,
   	"whatsapp" varchar DEFAULT '351926045402' NOT NULL,
   	"email" varchar DEFAULT 'booking@taxiaraujo.com' NOT NULL,
-  	"sobre_nos_foto_id" integer,
   	"facebook_avaliacao_percentagem" numeric,
   	"facebook_avaliacao_total" numeric,
   	"facebook_avaliacao_verificado_em" timestamp(3) with time zone,
@@ -299,7 +298,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."payload_preferences"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_preferences_rels" ADD CONSTRAINT "payload_preferences_rels_users_fk" FOREIGN KEY ("users_id") REFERENCES "public"."users"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "definicoes_linguas_faladas" ADD CONSTRAINT "definicoes_linguas_faladas_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."definicoes"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "definicoes" ADD CONSTRAINT "definicoes_sobre_nos_foto_id_fotos_id_fk" FOREIGN KEY ("sobre_nos_foto_id") REFERENCES "public"."fotos"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "definicoes_locales" ADD CONSTRAINT "definicoes_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."definicoes"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "frota_veiculos" ADD CONSTRAINT "frota_veiculos_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."frota"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "frota_numeros" ADD CONSTRAINT "frota_numeros_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."frota"("id") ON DELETE cascade ON UPDATE no action;
@@ -359,7 +357,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_migrations_created_at_idx" ON "payload_migrations" USING btree ("created_at");
   CREATE INDEX "definicoes_linguas_faladas_order_idx" ON "definicoes_linguas_faladas" USING btree ("order");
   CREATE INDEX "definicoes_linguas_faladas_parent_idx" ON "definicoes_linguas_faladas" USING btree ("parent_id");
-  CREATE INDEX "definicoes_sobre_nos_sobre_nos_foto_idx" ON "definicoes" USING btree ("sobre_nos_foto_id");
   CREATE UNIQUE INDEX "definicoes_locales_locale_parent_id_unique" ON "definicoes_locales" USING btree ("_locale","_parent_id");
   CREATE INDEX "definicoes_locales_parent_id_idx" ON "definicoes_locales" USING btree ("_parent_id");
   CREATE INDEX "frota_veiculos_order_idx" ON "frota_veiculos" USING btree ("_order");

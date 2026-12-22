@@ -12,8 +12,8 @@
  * Choices agreed with the owner (2026-12-21): photos of the previous (non-electric) fleet only
  * appear in the tourist-trips gallery, captioned as the previous fleet; photos of the family
  * home's surroundings, the old logo and a photo of the driver holding a phone are not imported.
- * A few tourist photos are shown on the home page; the electric Kia at Santa Luzia goes in
- * "Sobre nós". All of this can be changed in the admin afterwards.
+ * A few tourist photos are shown on the home page. All of this can be changed in the admin
+ * afterwards.
  */
 import { existsSync } from 'node:fs'
 import path from 'node:path'
@@ -59,7 +59,7 @@ const FROTA_ANTERIOR_AO_FUNDO: T = {
 const entries: Entry[] = [
   {
     file: 'sl.jpg',
-    // The car is on the left: keep it whole in the portrait crop of "Sobre nós".
+    // The car is on the left: keep it whole in narrow crops.
     foco: [4, 50],
     alt: {
       pt: 'Táxi Kia e-Niro 100% elétrico da Táxi Araújo em frente ao Santuário de Santa Luzia, em Viana do Castelo',
@@ -396,21 +396,6 @@ if (!turismo.fotoPrincipal) {
       data: { fotoPrincipal: foto.id },
     })
     payload.logger.info('Main photo of "Viagens turísticas": aveiro')
-  }
-}
-
-// "Sobre nós" gets the electric Kia at Santa Luzia if it has none yet (its text says the fleet
-// is 100% electric, so it must not show a previous-fleet car).
-const definicoes = await payload.findGlobal({ slug: 'definicoes', depth: 0 })
-if (!definicoes.sobreNos?.foto) {
-  const res = await payload.find({ collection: 'fotos', where: { filename: { like: 'sl' } } })
-  const foto = res.docs.find((d) => sameBase(d.filename, 'sl'))
-  if (foto) {
-    await payload.updateGlobal({
-      slug: 'definicoes',
-      data: { sobreNos: { ...definicoes.sobreNos, foto: foto.id } },
-    })
-    payload.logger.info('Photo of "Sobre nós": sl')
   }
 }
 
