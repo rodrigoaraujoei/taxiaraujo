@@ -2392,6 +2392,12 @@
           "notNull": true,
           "default": "'booking@taxiaraujo.com'"
         },
+        "sobre_nos_foto_id": {
+          "name": "sobre_nos_foto_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
         "facebook_avaliacao_percentagem": {
           "name": "facebook_avaliacao_percentagem",
           "type": "numeric",
@@ -2435,8 +2441,38 @@
           "notNull": false
         }
       },
-      "indexes": {},
-      "foreignKeys": {},
+      "indexes": {
+        "definicoes_sobre_nos_sobre_nos_foto_idx": {
+          "name": "definicoes_sobre_nos_sobre_nos_foto_idx",
+          "columns": [
+            {
+              "expression": "sobre_nos_foto_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "definicoes_sobre_nos_foto_id_fotos_id_fk": {
+          "name": "definicoes_sobre_nos_foto_id_fotos_id_fk",
+          "tableFrom": "definicoes",
+          "tableTo": "fotos",
+          "columnsFrom": [
+            "sobre_nos_foto_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -2952,6 +2988,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "719caf69-f1e8-44c0-bc8e-8e41138772df",
+  "id": "1d1b2395-3c2e-4ee2-bf8e-efe6fdb297f4",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

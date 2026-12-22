@@ -47,7 +47,7 @@ export default async function HomePage({ params }: Props) {
       <JsonLd data={businessJsonLd(locale, { description: t('meta.description') })} />
       <Hero locale={locale} />
 
-      <About sobreNos={definicoes.sobreNos} />
+      <About locale={locale} sobreNos={definicoes.sobreNos} />
 
       {featured ? <SantiagoRoute locale={locale} servico={featured} /> : null}
 

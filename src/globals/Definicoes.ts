@@ -98,6 +98,15 @@ export const Definicoes: GlobalConfig = {
       fields: [
         { name: 'titulo', type: 'text', label: 'Título', localized: true },
         { name: 'texto', type: 'textarea', label: 'Texto', localized: true },
+        {
+          name: 'foto',
+          type: 'upload',
+          relationTo: 'fotos',
+          label: 'Foto',
+          admin: {
+            description: 'Aparece por baixo do título. Vazio = espaço "Foto a substituir".',
+          },
+        },
       ],
     },
     {
