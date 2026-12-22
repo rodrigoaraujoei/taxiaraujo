@@ -1,10 +1,10 @@
-// Hides number plates by pixelating fixed areas of each photo (plain image processing with
-// sharp, no AI: nothing is generated or redrawn, only those rectangles are coarsened).
+// Hides number plates by covering fixed areas of each photo with a solid black rectangle (plain
+// image processing with sharp, no AI: nothing is generated or redrawn).
 //
 //   node scripts/esconder-matriculas.mjs <source folder> <output folder> [--only-listed]
 //
 // Every file of the source folder is written to the output folder; files listed below get
-// their plates pixelated. With --only-listed only the listed files are written (used for the
+// their plates covered. With --only-listed only the listed files are written (used for the
 // hero photo in src/assets, rewritten in place). The originals are never changed unless the
 // output folder is the source folder.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -39,16 +39,12 @@ async function hidePlates(input, boxes) {
     const top = Math.max(0, top0)
     const w = Math.min(w0, width - left)
     const h = Math.min(h0, height - top)
-    // Blocks about a third of the plate's height: no character survives.
-    const block = Math.max(8, Math.round(h / 3))
-    const small = await sharp(input)
-      .extract({ left, top, width: w, height: h })
-      .resize(Math.max(1, Math.round(w / block)), Math.max(1, Math.round(h / block)), {
-        kernel: 'cubic',
-      })
+    const block = await sharp({
+      create: { width: w, height: h, channels: 3, background: { r: 0, g: 0, b: 0 } },
+    })
+      .png()
       .toBuffer()
-    const pixelated = await sharp(small).resize(w, h, { kernel: 'nearest' }).toBuffer()
-    overlays.push({ input: pixelated, left, top })
+    overlays.push({ input: block, left, top })
   }
   return image.composite(overlays)
 }

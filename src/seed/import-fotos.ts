@@ -6,7 +6,7 @@
  *   node scripts/esconder-matriculas.mjs "C:/path/to/photos" fotos-para-importar
  *   FOTOS_DIR=fotos-para-importar npx payload run src/seed/import-fotos.ts
  *
- * Always import the output of esconder-matriculas.mjs (number plates pixelated), never the
+ * Always import the output of esconder-matriculas.mjs (number plates covered in black), never the
  * original folder.
  *
  * Choices agreed with the owner (2026-12-21): photos of the previous (non-electric) fleet only

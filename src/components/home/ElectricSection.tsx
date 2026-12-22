@@ -26,7 +26,7 @@ export async function ElectricSection({ locale, frota }: { locale: Locale; frota
           <Icon name="zap" className="size-10 text-brand" />
           <h2
             id="electric-title"
-            className="mt-4 text-5xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl"
+            className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-balance text-white sm:text-5xl lg:text-6xl"
           >
             {t('electricHeading')}
           </h2>

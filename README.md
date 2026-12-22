@@ -34,7 +34,7 @@ Na primeira visita a `/admin`, crie a conta de administrador. Depois ative o có
 As fotos originais nunca entram no Git. Para as importar:
 
 ```bash
-# 1. Esconder as matrículas (pixeliza zonas fixas; não é IA)
+# 1. Esconder as matrículas (tapa zonas fixas com um retângulo preto; não é IA)
 node scripts/esconder-matriculas.mjs "C:/caminho/para/as/fotos" fotos-para-importar
 # 2. Importar com as descrições nas 6 línguas (pode correr mais de uma vez: não duplica)
 FOTOS_DIR=fotos-para-importar npx payload run src/seed/import-fotos.ts
