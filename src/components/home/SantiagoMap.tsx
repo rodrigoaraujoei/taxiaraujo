@@ -228,7 +228,7 @@ export function SantiagoMap({
     <div ref={ref} className="[perspective:1400px]">
       <motion.div
         style={{ rotateX: tilt, transformOrigin: '50% 100%' }}
-        className="relative aspect-[2/3] w-full overflow-hidden rounded-l bg-[#e4f1f6] shadow-floating"
+        className="relative aspect-[2/3] w-full overflow-hidden rounded-(--radius-l) bg-[#e4f1f6] shadow-floating"
       >
         <svg
           viewBox={`0 0 ${W} ${H}`}

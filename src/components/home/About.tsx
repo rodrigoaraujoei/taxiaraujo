@@ -46,7 +46,7 @@ export async function About({
               <CmsPhoto
                 foto={foto}
                 sizes="(min-width: 1024px) 440px, 100vw"
-                className="aspect-[4/3] w-full rounded-l object-cover shadow-floating lg:aspect-[4/5]"
+                className="aspect-[4/3] w-full rounded-(--radius-l) object-cover shadow-floating lg:aspect-[4/5]"
               />
             ) : (
               <PhotoSlot
@@ -56,7 +56,7 @@ export async function About({
             )}
           </Reveal>
         </div>
-        <div className="max-w-[68ch] lg:pt-2">
+        <div className="max-w-[68ch]">
           {rest.map((p, i) => (
             <p key={p} className={`text-lg text-ink-soft ${i ? 'mt-5' : ''}`}>
               {p}

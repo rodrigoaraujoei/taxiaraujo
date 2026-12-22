@@ -165,7 +165,7 @@ export default async function ServicePage({ params }: Props) {
                 foto={principal}
                 priority
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className="aspect-[4/3] w-full rounded-l object-cover shadow-elevated"
+                className="aspect-[4/3] w-full rounded-(--radius-l) object-cover shadow-elevated"
               />
             ) : (
               <PhotoSlot label={t('service.photoPlaceholder')} className="aspect-[4/3] w-full" />

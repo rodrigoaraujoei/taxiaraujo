@@ -104,7 +104,7 @@ export default async function ContactPage({ params }: Props) {
             </dl>
 
             {/* On a computer: scan with the phone to open WhatsApp. Not shown on phones. */}
-            <div className="mt-10 hidden rounded-l bg-mist p-6 md:flex md:items-center md:gap-6 lg:block">
+            <div className="mt-10 hidden rounded-(--radius-l) bg-mist p-6 md:flex md:items-center md:gap-6 lg:block">
               {/* Generated here from the WhatsApp link (no user input), so inlining is safe. */}
               <div
                 role="img"

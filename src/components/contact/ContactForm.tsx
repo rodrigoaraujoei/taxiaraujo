@@ -60,7 +60,7 @@ export function ContactForm({
 
   if (state.status === 'success') {
     return (
-      <div className="rounded-l bg-mist p-6 sm:p-8" role="status">
+      <div className="rounded-(--radius-l) bg-mist p-6 sm:p-8" role="status">
         <h3 ref={done} tabIndex={-1} className="text-2xl font-bold outline-none">
           {t('successHeading')}
         </h3>

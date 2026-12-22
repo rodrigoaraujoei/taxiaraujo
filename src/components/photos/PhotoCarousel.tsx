@@ -87,7 +87,7 @@ export function PhotoCarousel({ photos }: { photos: PhotoItem[] }) {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setOpen(i)}
-              className="group relative block w-full overflow-hidden rounded-l bg-mist"
+              className="group relative block w-full overflow-hidden rounded-(--radius-l) bg-mist"
             >
               <span className="sr-only">{t('photos.open')}: </span>
               <Image
