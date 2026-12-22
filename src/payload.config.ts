@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { pt } from '@payloadcms/translations/languages/pt'
 import path from 'path'
@@ -31,6 +32,9 @@ const databaseUrl = process.env.DATABASE_URL || 'file:./taxiaraujo.db'
 const db = databaseUrl.startsWith('postgres')
   ? postgresAdapter({
       pool: { connectionString: databaseUrl },
+      // Never change the production schema on the fly (e.g. when running a seed from the PC):
+      // only migrations do that.
+      push: false,
       migrationDir: path.resolve(dirname, 'migrations'),
     })
   : sqliteAdapter({ client: { url: databaseUrl } })
@@ -53,6 +57,28 @@ const email = process.env.SMTP_HOST
       },
     })
   : undefined
+
+/**
+ * Photo files. On Railway they go to a Storage Bucket (S3-compatible) when S3_BUCKET is set:
+ * the server's own disk is wiped on every deploy. Without it, files stay on disk (./fotos, or
+ * UPLOADS_DIR on a Railway volume). See README, "Fotos em produção".
+ */
+const photoStorage = s3Storage({
+  enabled: Boolean(process.env.S3_BUCKET),
+  // Same database columns with or without a bucket, so one set of migrations fits both.
+  alwaysInsertFields: true,
+  collections: { fotos: true },
+  bucket: process.env.S3_BUCKET || '',
+  config: {
+    endpoint: process.env.S3_ENDPOINT || undefined,
+    region: process.env.S3_REGION || 'auto',
+    forcePathStyle: process.env.S3_FORCE_PATH_STYLE === 'true',
+    credentials: {
+      accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+      secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+    },
+  },
+})
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
@@ -95,6 +121,7 @@ export default buildConfig({
   email,
   sharp,
   plugins: [
+    photoStorage,
     // 2FA with an authenticator app (Google Authenticator, Microsoft Authenticator…).
     // Every account must set it up after the first login. Keep this plugin last.
     payloadTotp({

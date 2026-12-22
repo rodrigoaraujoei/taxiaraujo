@@ -48,7 +48,7 @@ export default async function PhotosPage({ params }: Props) {
             {t('pages.photos')}
           </h1>
           <p className="mt-4 mb-10 max-w-2xl text-lg text-ink-soft">{t('photos.intro')}</p>
-          <PhotoGallery photos={photos} filters={filters.length > 1 ? filters : []} />
+          <PhotoGallery photos={photos} filters={filters.length > 1 ? filters : []} eager={4} />
         </div>
       </section>
       <ContactBand locale={locale} horario={definicoes.horario} />

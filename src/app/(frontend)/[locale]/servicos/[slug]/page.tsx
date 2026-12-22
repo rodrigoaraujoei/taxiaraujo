@@ -9,6 +9,7 @@ import { Icon } from '@/components/Icon'
 import { SetAlternateSlugs } from '@/components/LanguageAlternates'
 import { CmsPhoto, PhotoSlot } from '@/components/Photo'
 import { PhotoGallery } from '@/components/photos/PhotoGallery'
+import { JsonLd } from '@/components/JsonLd'
 import { ServiceIcon } from '@/components/ServiceIcon'
 import { ServiceList } from '@/components/ServiceList'
 import { btn, container } from '@/components/ui'
@@ -25,7 +26,8 @@ import {
   getTarifasDoServico,
 } from '@/lib/cms'
 import { toPhotoItems } from '@/lib/photos'
-import { pageMetadata } from '@/lib/seo'
+import { serviceJsonLd } from '@/lib/jsonld'
+import { absoluteUrl, pageMetadata } from '@/lib/seo'
 import { telHref, whatsappWithText } from '@/lib/site'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
@@ -95,6 +97,20 @@ export default async function ServicePage({ params }: Props) {
   return (
     <>
       <SetAlternateSlugs slugs={slugs} />
+      <JsonLd
+        data={serviceJsonLd(locale, {
+          name: servico.titulo,
+          description: servico.resumo,
+          url: absoluteUrl(locale, () => ({
+            pathname: '/servicos/[slug]',
+            params: { slug: slugs[locale] || slug },
+          })),
+          parents: [
+            { name: t('nav.home'), url: absoluteUrl(locale, '/') },
+            { name: t('nav.services'), url: absoluteUrl(locale, '/servicos') },
+          ],
+        })}
+      />
 
       <article className="on-light">
         <div className={`${container} pt-8 pb-16 sm:pb-24`}>

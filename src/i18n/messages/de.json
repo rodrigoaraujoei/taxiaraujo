@@ -166,5 +166,9 @@
     "successText": "Danke, {name}. Wir haben Ihre Anfrage erhalten und antworten so bald wie möglich. In dringenden Fällen rufen Sie {phone} an.",
     "sendAnother": "Weitere Anfrage senden",
     "floatLabel": "WhatsApp-Nachricht senden"
+  },
+  "legal": {
+    "updated": "Zuletzt aktualisiert:",
+    "toc": "Auf dieser Seite"
   }
 }

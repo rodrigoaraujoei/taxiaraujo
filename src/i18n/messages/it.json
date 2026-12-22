@@ -166,5 +166,9 @@
     "successText": "Grazie, {name}. Abbiamo ricevuto la tua richiesta e ti risponderemo appena possibile. Se è urgente, chiama il {phone}.",
     "sendAnother": "Invia un’altra richiesta",
     "floatLabel": "Invia un messaggio WhatsApp"
+  },
+  "legal": {
+    "updated": "Ultimo aggiornamento:",
+    "toc": "In questa pagina"
   }
 }

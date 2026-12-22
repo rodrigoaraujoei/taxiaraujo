@@ -28,12 +28,19 @@ const hrefFor = (href: PageHref, locale: Locale): Href =>
 const absolute = (locale: Locale, href: PageHref) =>
   site.url + getPathname({ locale, href: hrefFor(href, locale) })
 
-/** canonical + hreflang for every site language + x-default (PT). */
-export function alternatesFor(locale: Locale, href: PageHref): Metadata['alternates'] {
+export const absoluteUrl = absolute
+
+/** hreflang map (every site language + x-default = PT), for <head> and the sitemap. */
+export function languagesFor(href: PageHref): Record<string, string> {
   const languages: Record<string, string> = {}
   for (const l of locales) languages[htmlLang[l]] = absolute(l, href)
   languages['x-default'] = absolute('pt', href)
-  return { canonical: absolute(locale, href), languages }
+  return languages
+}
+
+/** canonical + hreflang for every site language + x-default (PT). */
+export function alternatesFor(locale: Locale, href: PageHref): Metadata['alternates'] {
+  return { canonical: absolute(locale, href), languages: languagesFor(href) }
 }
 
 export function pageMetadata(

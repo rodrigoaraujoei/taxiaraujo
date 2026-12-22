@@ -1,3 +1,4 @@
+import path from 'path'
 import type { CollectionConfig } from 'payload'
 
 import { publicRead } from '../access/roles'
@@ -21,6 +22,9 @@ export const Fotos: CollectionConfig = {
     afterDelete: [() => revalidateSite()],
   },
   upload: {
+    // Files go to ./fotos on the PC. On Railway, UPLOADS_DIR points at a persistent volume
+    // (e.g. /data): without it, every deploy would wipe the uploaded photos.
+    staticDir: process.env.UPLOADS_DIR ? path.join(process.env.UPLOADS_DIR, 'fotos') : 'fotos',
     mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
     // Large originals from phones are shrunk; EXIF (incl. GPS location) is removed by sharp.
     resizeOptions: { width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true },

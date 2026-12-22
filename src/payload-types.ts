@@ -224,6 +224,8 @@ export interface Foto {
   data?: string | null;
   credito?: string | null;
   fotoReal: boolean;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -524,6 +526,8 @@ export interface FotosSelect<T extends boolean = true> {
   data?: T;
   credito?: T;
   fotoReal?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

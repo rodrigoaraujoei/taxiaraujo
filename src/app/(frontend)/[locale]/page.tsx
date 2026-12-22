@@ -8,12 +8,14 @@ import { Hero } from '@/components/home/Hero'
 import { HomePhotos } from '@/components/home/HomePhotos'
 import { Reviews } from '@/components/home/Reviews'
 import { SantiagoRoute } from '@/components/home/SantiagoRoute'
+import { JsonLd } from '@/components/JsonLd'
 import { ServiceList } from '@/components/ServiceList'
 import { container } from '@/components/ui'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { getDefinicoes, getFotosDestaque, getFrota, getServicos, getTestemunhos } from '@/lib/cms'
 import { toPhotoItems } from '@/lib/photos'
+import { businessJsonLd } from '@/lib/jsonld'
 import { pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: Locale }> }
@@ -42,6 +44,7 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={businessJsonLd(locale, { description: t('meta.description') })} />
       <Hero locale={locale} />
 
       <About locale={locale} sobreNos={definicoes.sobreNos} />

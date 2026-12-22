@@ -30,6 +30,8 @@ export type FormState = {
 const MIN_FILL_MS = 3000
 const LIMIT = 5
 const WINDOW_MS = 10 * 60 * 1000
+/** How long requests are kept (privacy policy, decided by the owner on 2026-12-22). */
+const RETENTION_MONTHS = 12
 /** Requests per address in the last 10 minutes (one server; enough for a small site). */
 const recent = new Map<string, number[]>()
 
@@ -148,6 +150,20 @@ export async function sendContactRequest(_prev: FormState, form: FormData): Prom
         consentimento: true,
       },
     })
+
+    // Privacy policy: requests are kept for 12 months, then deleted. Done here (on each new
+    // request) so no scheduled job is needed; a failure here never blocks the new request.
+    try {
+      const limit = new Date()
+      limit.setMonth(limit.getMonth() - RETENTION_MONTHS)
+      await payload.delete({
+        collection: 'pedidos-contacto',
+        overrideAccess: true,
+        where: { createdAt: { less_than: limit.toISOString() } },
+      })
+    } catch (error) {
+      payload.logger.error({ err: error, msg: 'Could not delete old contact requests' })
+    }
 
     // Notification to the company. A failed email never loses the request: it is in the admin.
     try {

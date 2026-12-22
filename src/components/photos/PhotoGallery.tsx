@@ -22,9 +22,12 @@ const chip =
 export function PhotoGallery({
   photos,
   filters = [],
+  eager = 0,
 }: {
   photos: PhotoItem[]
   filters?: PhotoFilter[]
+  /** How many photos are on screen at first (load them straight away, not lazily). */
+  eager?: number
 }) {
   const t = useTranslations('photos')
   const labelId = useId()
@@ -91,7 +94,8 @@ export function PhotoGallery({
                 width={p.thumb.width}
                 height={p.thumb.height}
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                loading="lazy"
+                loading={i < eager ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 && eager ? 'high' : undefined}
                 style={{ objectPosition: p.focus }}
                 className="aspect-square w-full object-cover transition-transform duration-300 ease-spring group-hover:scale-[1.04]"
               />
