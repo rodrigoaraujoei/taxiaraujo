@@ -178,6 +178,10 @@ a localização, as línguas em que atendem e as redes sociais.
 
 - **Localização**: só a cidade, **"Viana do Castelo, Portugal"**. Nunca escreva a rua nem o número da porta.
 - **Horário**: se ficar vazio, não aparece no site.
+- **Sobre nós**: o texto de "A nossa história". Deixe uma linha em branco entre parágrafos; o
+  primeiro parágrafo aparece em destaque. Para pôr palavras a negrito, escreva-as entre dois
+  asteriscos de cada lado, por exemplo `**compromisso 100% elétrico**`. Use pouco: uma ou duas
+  expressões no texto todo.
 - **Recomendações no Facebook**: de vez em quando, abra a página do Facebook, copie a percentagem
   e o número de críticas (ex.: _"100% recomendam (10 críticas)"_) e mude a data **Verificado em**.
 

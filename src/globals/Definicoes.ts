@@ -93,7 +93,7 @@ export const Definicoes: GlobalConfig = {
       label: 'Sobre nós (página inicial)',
       admin: {
         description:
-          'Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Sem "verde", "eco" nem "sustentável".',
+          'Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Para pôr palavras a negrito, escreva-as entre dois asteriscos: **compromisso 100% elétrico**. Sem "verde", "eco" nem "sustentável".',
       },
       fields: [
         { name: 'titulo', type: 'text', label: 'Título', localized: true },

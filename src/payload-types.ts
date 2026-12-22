@@ -739,7 +739,7 @@ export interface Definicoe {
   morada: string;
   linguasFaladas?: ('pt' | 'en' | 'fr' | 'it' | 'es')[] | null;
   /**
-   * Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Sem "verde", "eco" nem "sustentável".
+   * Texto curto sobre a empresa. Separe os parágrafos com uma linha em branco. Para pôr palavras a negrito, escreva-as entre dois asteriscos: **compromisso 100% elétrico**. Sem "verde", "eco" nem "sustentável".
    */
   sobreNos?: {
     titulo?: string | null;

@@ -7,6 +7,19 @@ import type { Locale } from '@/i18n/routing'
 import { asFoto } from '@/lib/cms'
 import type { Definicoe } from '@/payload-types'
 
+/** Text between double asterisks ("**compromisso 100% elétrico**") is shown in bold. */
+function withBold(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-ink">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  )
+}
+
 /**
  * "Sobre nós" from the CMS (Contactos e definições). Hidden when the text is empty.
  * Title, first paragraph and photo on the left, the rest of the story on the right, so both
@@ -39,7 +52,7 @@ export async function About({
             {sobreNos.titulo}
           </h2>
           <p className="mt-6 max-w-xl font-display text-2xl leading-snug font-semibold text-balance">
-            {lead}
+            {withBold(lead)}
           </p>
           <Reveal className="mt-10">
             {foto ? (
@@ -59,7 +72,7 @@ export async function About({
         <div className="max-w-[68ch]">
           {rest.map((p, i) => (
             <p key={p} className={`text-lg text-ink-soft ${i ? 'mt-5' : ''}`}>
-              {p}
+              {withBold(p)}
             </p>
           ))}
         </div>
