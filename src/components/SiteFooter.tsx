@@ -116,7 +116,7 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-sm text-on-dark-soft sm:px-6 md:flex-row md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 pt-6 pb-24 text-sm text-on-dark-soft sm:px-6 md:flex-row md:justify-between md:pb-24 lg:pb-6">
           <p>
             © {year} {site.legalName} · NIF {site.nif}
           </p>

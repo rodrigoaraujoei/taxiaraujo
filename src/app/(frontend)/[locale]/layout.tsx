@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 
 import { SiteFooter } from '@/components/SiteFooter'
+import { WhatsAppFloat } from '@/components/WhatsAppFloat'
 import { SiteHeader } from '@/components/SiteHeader'
 import { htmlLang, routing, type Locale } from '@/i18n/routing'
 import { site } from '@/lib/site'
@@ -66,6 +67,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             {children}
           </main>
           <SiteFooter />
+          <WhatsAppFloat locale={locale as Locale} />
         </NextIntlClientProvider>
       </body>
     </html>

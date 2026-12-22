@@ -1,4 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { pt } from '@payloadcms/translations/languages/pt'
@@ -33,6 +34,25 @@ const db = databaseUrl.startsWith('postgres')
       migrationDir: path.resolve(dirname, 'migrations'),
     })
   : sqliteAdapter({ client: { url: databaseUrl } })
+
+/**
+ * Email (notifications of contact requests). Only on when SMTP_HOST is set (.env locally,
+ * Railway variables in production); otherwise Payload writes emails to the console.
+ * Hostinger: smtp.hostinger.com, port 465 (SSL).
+ */
+const smtpPort = Number(process.env.SMTP_PORT || 465)
+const email = process.env.SMTP_HOST
+  ? nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+      defaultFromName: 'Táxi Araújo',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      },
+    })
+  : undefined
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
@@ -72,6 +92,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db,
+  email,
   sharp,
   plugins: [
     // 2FA with an authenticator app (Google Authenticator, Microsoft Authenticator…).

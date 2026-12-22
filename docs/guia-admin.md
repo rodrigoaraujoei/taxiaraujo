@@ -167,6 +167,8 @@ Os pedidos que os clientes enviam pelo formulário do site aparecem em **Cliente
 
 Os dados do cliente não se podem alterar. Só o Admin pode apagar pedidos.
 
+Cada pedido novo também chega por email ao endereço de **Contactos e definições** (booking@taxiaraujo.com). O email tem um link direto para o pedido no painel. Se o cliente deixou um email, basta responder ao email recebido e a resposta vai para o cliente.
+
 ---
 
 ## 10. Contactos e definições

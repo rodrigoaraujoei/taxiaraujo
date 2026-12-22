@@ -12,6 +12,7 @@
   --color-ink-soft: #5a5350; /* secondary text on light (7:1 on white) */
   --color-mist: #f4f8fa; /* Névoa: light backgrounds */
   --color-line: #dde6ea; /* borders */
+  --color-danger: #b3261e; /* form errors only (6.5:1 on white) */
   --color-on-dark-soft: #d9d3d0; /* secondary text on ink */
   --color-white: #ffffff;
   --color-transparent: transparent;
