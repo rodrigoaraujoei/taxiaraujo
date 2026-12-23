@@ -34,14 +34,14 @@ const esc = (s: unknown) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
-/** Plain text of a Lexical rich text value: one paragraph per block, blank line between. */
+/** Plain text of a Lexical rich text value: one line per paragraph (pasting makes each a paragraph). */
 type LexicalNode = { text?: string; children?: LexicalNode[] }
 const lexicalText = (value: unknown): string => {
   const root = (value as { root?: LexicalNode } | null)?.root
   if (!root?.children) return ''
   const textOf = (n: LexicalNode): string =>
     n.text ?? (n.children ? n.children.map(textOf).join('') : '')
-  return root.children.map(textOf).join('\n\n')
+  return root.children.map(textOf).join('\n')
 }
 
 let fieldId = 0
@@ -147,7 +147,7 @@ for (const s of servicosPt) {
     ${localizedRows('Título', pick('titulo'))}
     ${localizedRows('Endereço da página (slug)', pick('slug'))}
     ${localizedRows('Resumo', pick('resumo'))}
-    ${localizedRows('Texto completo', pick('texto', lexicalText), 'Cole tudo de uma vez: cada linha em branco passa a novo parágrafo.')}
+    ${localizedRows('Texto completo', pick('texto', lexicalText), 'Cole tudo de uma vez: cada linha passa a ser um parágrafo.')}
     ${localizedRows('Mensagem WhatsApp pré-escrita', pick('mensagemWhatsapp'))}
     ${plain('Ícone', String(s.icone ?? ''))}
     ${row('Ordem', s.ordem)}

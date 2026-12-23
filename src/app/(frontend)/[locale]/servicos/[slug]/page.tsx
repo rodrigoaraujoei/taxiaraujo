@@ -28,6 +28,7 @@ import {
 import { toPhotoItems } from '@/lib/photos'
 import { serviceJsonLd } from '@/lib/jsonld'
 import { skipDbAtBuild } from '@/lib/build'
+import { withoutEmptyParagraphs } from '@/lib/richtext'
 import { absoluteUrl, pageMetadata } from '@/lib/seo'
 import { telHref, whatsappWithText } from '@/lib/site'
 
@@ -176,7 +177,7 @@ export default async function ServicePage({ params }: Props) {
 
           {servico.texto ? (
             <div className="mt-14 max-w-[68ch] text-lg [&_a]:text-brand-deep [&_a]:underline [&_h2]:mt-10 [&_h2]:text-3xl [&_h2]:font-bold [&_h3]:mt-8 [&_h3]:text-2xl [&_h3]:font-bold [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
-              <RichText data={servico.texto} />
+              <RichText data={withoutEmptyParagraphs(servico.texto)} />
             </div>
           ) : null}
 
