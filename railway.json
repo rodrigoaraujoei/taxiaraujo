@@ -5,7 +5,7 @@
     "buildCommand": "SKIP_DB_AT_BUILD=1 npm run build"
   },
   "deploy": {
-    "startCommand": "npm run payload migrate && npm run start",
+    "startCommand": "npm run start",
     "healthcheckPath": "/",
     "restartPolicyType": "ON_FAILURE"
   }

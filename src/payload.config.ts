@@ -19,6 +19,7 @@ import { Testemunhos } from './collections/Testemunhos'
 import { Users } from './collections/Users'
 import { Definicoes } from './globals/Definicoes'
 import { Frota } from './globals/Frota'
+import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -31,11 +32,14 @@ const databaseUrl = process.env.DATABASE_URL || 'file:./taxiaraujo.db'
  */
 const db = databaseUrl.startsWith('postgres')
   ? postgresAdapter({
-      pool: { connectionString: databaseUrl },
+      // Fail with a clear error in the logs instead of waiting forever for an unreachable database.
+      pool: { connectionString: databaseUrl, connectionTimeoutMillis: 15_000 },
       // Never change the production schema on the fly (e.g. when running a seed from the PC):
       // only migrations do that.
       push: false,
       migrationDir: path.resolve(dirname, 'migrations'),
+      // Pending migrations run when the site starts in production (no separate CLI step).
+      prodMigrations: migrations,
     })
   : sqliteAdapter({ client: { url: databaseUrl } })
 
