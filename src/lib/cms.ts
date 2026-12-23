@@ -40,7 +40,27 @@ export const getServicoBySlug = cache(
       limit: 1,
       ...asVisitor,
     })
-    return docs[0] ?? null
+    if (docs[0]) return docs[0]
+    // A service not yet translated shows its Portuguese slug and text in every language
+    // (localization fallback), but the query above only matches slugs stored in this locale.
+    if (locale === 'pt') return null
+    const { docs: pt } = await p.find({
+      collection: 'servicos',
+      locale: 'pt',
+      where: { slug: { equals: slug } },
+      depth: 0,
+      limit: 1,
+      ...asVisitor,
+    })
+    if (!pt[0]) return null
+    const doc = await p.findByID({
+      collection: 'servicos',
+      id: pt[0].id,
+      locale,
+      depth: 1,
+      ...asVisitor,
+    })
+    return doc.slug === slug ? doc : null
   },
 )
 
