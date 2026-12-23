@@ -32,3 +32,6 @@ temporary screenshots/
 *.pem
 npm-debug.log*
 AGENTS.md
+
+# Content export for typing into the admin by hand (src/seed/exportar-conteudo.ts)
+/conteudo-para-o-painel.html
